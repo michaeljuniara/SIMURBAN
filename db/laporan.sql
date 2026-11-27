@@ -131,7 +131,7 @@ INSERT INTO laporan_bencana (
     'ringan', 'terverifikasi', NULL, '2254561965602113', '71.72.04.1003', 5);
 
 INSERT INTO laporan_penanganan_bencana (
-    laporan_bencana, id_petugas, tanggal, deskripsi,
+    id_laporan_bencana, id_petugas, tanggal, deskripsi,
     korban_luka, korban_meninggal, korban_hilang ) VALUES
     (1, 1, '2026-04-09', 'BPBD Lumajang mengevakuasi 320 warga ke posko pengungsian dan membersihkan material abu vulkanik.', 4, 0, 0),
     (2, 2, '2026-06-13', 'Dinas Kesehatan Kota Bandung mengevakuasi seluruh siswa terdampak ke RSUD dan mengamankan sampel pangan.', 28, 0, 0),
