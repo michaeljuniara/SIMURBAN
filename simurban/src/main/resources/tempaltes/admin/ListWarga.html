@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Daftar Warga</title>
+        <link rel="stylesheet" href="../Assests/ListWarga.css">
+    </head>
+    <body>
+
+        <header id="navbar">
+            <div id="navbar-isi">
+                <div id="brand-grup">
+                    <span id="logo">SIMURBAN</span>
+                </div>
+
+                <a href="../Profile.html" id="tombol-profil" aria-label="Profil Pengguna">
+                    <img src="/Assets/Images/Profile-icon.png" alt="Profil">
+                </a>
+            </div>
+        </header>
+
+        <main id="container-utama">
+            <nav id="menu-navigasi">
+                <a href="#" id="tombol-menu-aktif">Akun Warga</a>
+                <a href="../Admin/ListPetugas.html" id="tombol-menu-akun-petugas">Akun Petugas</a>
+            </nav>
+
+            <section id="container-warga">
+                <div id="header-warga">
+                    <div id="judul-grup-warga">
+                        <h1>Daftar Akun Warga</h1>
+                    </div>
+
+                    <div id="aksi-header">
+                        <input type="text" id="cari-warga" placeholder="Cari nama atau domisili...">
+                    </div>
+                </div>
+
+                <div id="ringkasan-warga">
+                    <div id="stat-total">
+                        <span id="label-stat-total">Total Warga</span>
+                        <strong id="angka-stat-total">4</strong>
+                    </div>
+                    <div id="stat-aktif">
+                        <span id="label-stat-aktif">Status Aktif</span>
+                        <strong id="angka-stat-aktif">3</strong>
+                    </div>
+                    <div id="stat-nonaktif">
+                        <span id="label-stat-nonaktif">Status Nonaktif</span>
+                        <strong id="angka-stat-nonaktif">1</strong>
+                    </div>
+                </div>
+
+                <div id="pembungkus-tabel">
+                    <table id="tabel-warga">
+                        <thead>
+                            <tr>
+                                <th>Warga</th>
+                                <th>NIK</th>
+                                <th>Domisili</th>
+                                <th>Status</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr id="baris-warga-1">
+                                <td>
+                                    <div id="profil-warga-1">
+                                        <span id="avatar-1">BS</span>
+                                        <div>
+                                            <p id="nama-1">Budi Santoso</p>
+                                            <span id="email-1">budi.santoso@email.com</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>3273011205950001</td>
+                                <td><span id="wilayah-1">Bandung</span></td>
+                                <td><span id="status-aktif-1">Aktif</span></td>
+                                <td>
+                                    <div id="aksi-1">
+                                        <a href="Profil.html" id="detail-1">Detail</a>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <tr id="baris-warga-2">
+                                <td>
+                                    <div id="profil-warga-2">
+                                        <span id="avatar-2">SA</span>
+                                        <div>
+                                            <p id="nama-2">Siti Aminah</p>
+                                            <span id="email-2">siti.aminah@email.com</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>3174022108960004</td>
+                                <td><span id="wilayah-2">Jakarta</span></td>
+                                <td><span id="status-aktif-2">Aktif</span></td>
+                                <td>
+                                    <div id="aksi-2">
+                                        <a href="Profil.html" id="detail-2">Detail</a>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <tr id="baris-warga-3">
+                                <td>
+                                    <div id="profil-warga-3">
+                                        <span id="avatar-3">AW</span>
+                                        <div>
+                                            <p id="nama-3">Andi Wijaya</p>
+                                            <span id="email-3">andi.wijaya@email.com</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>3578031503940002</td>
+                                <td><span id="wilayah-3">Surabaya</span></td>
+                                <td><span id="status-aktif-3">Aktif</span></td>
+                                <td>
+                                    <div id="aksi-3">
+                                        <a href="Profil.html" id="detail-3">Detail</a>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <tr id="baris-warga-4">
+                                <td>
+                                    <div id="profil-warga-4">
+                                        <span id="avatar-4">RK</span>
+                                        <div>
+                                            <p id="nama-4">Rina Kusuma</p>
+                                            <span id="email-4">rina.kusuma@email.com</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>3471040911970003</td>
+                                <td><span id="wilayah-4">Yogyakarta</span></td>
+                                <td><span id="status-nonaktif-4">Nonaktif</span></td>
+                                <td>
+                                    <div id="aksi-4">
+                                        <a href="Profil.html" id="detail-4">Detail</a>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div id="footer-warga">
+                    <a href="Beranda.html" id="button-kembali">&larr; Kembali</a>
+                    <span id="info-jumlah">Menampilkan 4 akun warga</span>
+                </div>
+            </section>
+        </main>
+
+    </body>
+</html>
