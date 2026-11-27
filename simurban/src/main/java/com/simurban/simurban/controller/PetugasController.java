@@ -1,4 +1,4 @@
-package com.simurban.simurban;
+package com.simurban.simurban.controller;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -30,4 +30,5 @@ public class PetugasController {
     public String tampilkanFormPenanganan() {
         return "petugas/FormLaporanPenanganan";
     }
+
 }

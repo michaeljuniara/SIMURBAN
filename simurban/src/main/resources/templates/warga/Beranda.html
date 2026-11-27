@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+
+<head>
+    <title>Beranda</title>
+    <link rel="stylesheet" href="/petugas/Beranda.css">
+</head>
+
+<body>
+
+    <header id="navbar">
+        <div id="navbar-isi">
+            <div id="brand-grup">
+                <span id="logo">SIMURBAN</span>
+            </div>
+            <a href="#popup-login" id="tombol-profil" aria-label="Profil Pengguna">
+                <img src="../../static/petugas/Images/Profile-icon.png" alt="Profil">
+            </a>
+        </div>
+    </header>
+
+    <main id="container-utama">
+        <nav id="menu-navigasi">
+            <a href="/laporan-bencana" id="tombol-menu">
+                <span>Laporan Bencana</span>
+            </a>
+
+            <a href="/pengumuman" id="tombol-menu">
+                <span>Pengumuman</span>
+            </a>
+
+            <a href="/laporan-terverifikasi" id="tombol-menu">
+                <span>Laporan Terverifikasi</span>
+            </a>
+
+            <a href="/laporan-penanganan" id="tombol-menu">
+                <span>Laporan Penanganan</span>
+            </a>
+        </nav>
+
+        <section id="container-peta">
+            <div id="kotak-judul-peta">
+                <h2>Peta Keparahan Bencana</h2>
+            </div>
+
+            <div id="frame-peta">
+                <div id="kontrol-zoom">
+                    <button type="button" id="zoom-in" aria-label="Perbesar">+</button>
+                    <button type="button" id="zoom-out" aria-label="Perkecil">&minus;</button>
+                </div>
+                  <img th:src="@{/lain/map.svg}" alt="Peta Indonesia" id="peta-indonesia">
+            </div>
+        </section>
+
+        <script src="/Assets/Beranda.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+
+<head>
+    <title>Beranda</title>
+    <link rel="stylesheet" href="/petugas/Beranda.css">
+</head>
+
+<body>
+
+    <header id="navbar">
+        <div id="navbar-isi">
+            <div id="brand-grup">
+                <span id="logo">SIMURBAN</span>
+            </div>
+            <a href="#popup-login" id="tombol-profil" aria-label="Profil Pengguna">
+                <img src="../../static/petugas/Images/Profile-icon.png" alt="Profil">
+            </a>
+        </div>
+    </header>
+
+    <main id="container-utama">
+        <nav id="menu-navigasi">
+            <a th:href="@{/admin/listakunwarga}" id="tombol-menu">
+                Akun Warga
+            </a>
+            <a th:href="@{/admin/listakunpetugas}" id="tombol-menu">
+                Akun Petugas
+            </a>
+        </nav>
+
+        <section id="container-peta">
+            <div id="kotak-judul-peta">
+                <h2>Peta Keparahan Bencana</h2>
+            </div>
+
+            <div id="frame-peta">
+                <div id="kontrol-zoom">
+                    <button type="button" id="zoom-in" aria-label="Perbesar">+</button>
+                    <button type="button" id="zoom-out" aria-label="Perkecil">&minus;</button>
+                </div>
+                <img th:src="@{/lain/map.svg}" alt="Peta Indonesia" id="peta-indonesia">
+
+              
+            </div>
+        </section>
+
+        <script src="/Assets/Beranda.js"></script>
+</body>
+
+</html>

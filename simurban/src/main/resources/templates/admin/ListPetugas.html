@@ -2,7 +2,7 @@
 <html>
     <head>
         <title>Daftar Petugas</title>
-        <link rel="stylesheet" href="../Assests/ListPetugas.css">
+        <link rel="stylesheet" href="/admin/ListPetugas.css">
     </head>
     <body>
 
@@ -20,8 +20,8 @@
 
         <main id="container-utama">
             <nav id="menu-navigasi">
-                <a href="../Admin/ListWarga.html" id="tombol-menu-akun-warga">Akun Warga</a>
-                <a href="../Admin/ListPetugas.html" id="tombol-menu-aktif">Akun Petugas</a>
+                <a th:href="@{/admin/listakunwarga}" id="tombol-menu-akun-warga">Akun Warga</a>
+                <a th:href="@{/admin/listakunpetugas}" id="tombol-menu-aktif">Akun Petugas</a>
             </nav>
 
             <section id="container-petugas">
