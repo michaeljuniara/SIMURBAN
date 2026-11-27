@@ -171,6 +171,7 @@ a {
 
 /* ================= BERITA UTAMA (HEADLINE) ================= */
 #berita-utama {
+    border-top: #18181b;
     background-color: #ffffff;
     border: 1px solid #e4e4e7;
     border-radius: 16px;

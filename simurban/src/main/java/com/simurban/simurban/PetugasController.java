@@ -25,4 +25,9 @@ public class PetugasController {
     public String laporanPenanganan() {
         return "petugas/LaporanPenanganan";
     }
+
+    @GetMapping("/FormLaporanPenanganan")
+    public String tampilkanFormPenanganan() {
+        return "petugas/FormLaporanPenanganan";
+    }
 }
