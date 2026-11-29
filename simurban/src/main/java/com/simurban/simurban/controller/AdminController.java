@@ -6,28 +6,34 @@ import org.springframework.web.bind.annotation.GetMapping;
 @Controller
 public class AdminController {
 
-    @GetMapping("/ListWarga")
-    public String pengumuman() {
+    @GetMapping("/admin")
+    public String admin() {
+        return "admin/Beranda";
+    }
+
+    @GetMapping("/list-warga")
+    public String listWarga() {
         return "admin/ListWarga";
     }
 
-    @GetMapping("/ListPetugas")
-    public String laporanTerverifikasi() {
+    @GetMapping("/list-petugas")
+    public String listPetugas() {
         return "admin/ListPetugas";
     }
 
-    @GetMapping("/admin/listakunpetugas")
+    @GetMapping("admin/list-akun-petugas")
     public String listAkunPetugas() {
         return "admin/ListPetugas";
     }
 
-    @GetMapping("/admin/listakunwarga")
+    @GetMapping("/admin/list-akun-warga")
     public String listAkunWarga() {
         return "admin/ListWarga";
     }
 
-    @GetMapping("/admin/listakunwarga/detailakunwarga")
+    @GetMapping("/admin/list-akun-warga/detail-akun-warga")
     public String detailAkunWarga() {
         return "admin/ListWarga";
     }
+
 }

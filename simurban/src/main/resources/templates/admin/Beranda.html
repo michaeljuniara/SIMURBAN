@@ -2,49 +2,42 @@
 
 <head>
     <title>Beranda</title>
-    <link rel="stylesheet" href="/petugas/Beranda.css">
+    <link rel="stylesheet" th:href="@{css/Beranda.css}">
 </head>
 
 <body>
-
     <header id="navbar">
         <div id="navbar-isi">
             <div id="brand-grup">
                 <span id="logo">SIMURBAN</span>
             </div>
             <a href="#popup-login" id="tombol-profil" aria-label="Profil Pengguna">
-                <img src="../../static/petugas/Images/Profile-icon.png" alt="Profil">
+                <img th:src="@{img/Profile-icon.png}" alt="Profil">
             </a>
         </div>
     </header>
-
     <main id="container-utama">
         <nav id="menu-navigasi">
-            <a th:href="@{/admin/listakunwarga}" id="tombol-menu">
-                Akun Warga
+            <a th:href="@{/admin/list-akun-warga}" class="tombol-menu">
+                List Akun Warga
             </a>
-            <a th:href="@{/admin/listakunpetugas}" id="tombol-menu">
-                Akun Petugas
+            <a th:href="@{/admin/list-akun-petugas}" class="tombol-menu">
+               List Akun Petugas
             </a>
         </nav>
-
-        <section id="container-peta">
-            <div id="kotak-judul-peta">
+        <section id="container">
+            <div id="header">
                 <h2>Peta Keparahan Bencana</h2>
             </div>
-
             <div id="frame-peta">
                 <div id="kontrol-zoom">
                     <button type="button" id="zoom-in" aria-label="Perbesar">+</button>
                     <button type="button" id="zoom-out" aria-label="Perkecil">&minus;</button>
                 </div>
-                <img th:src="@{/lain/map.svg}" alt="Peta Indonesia" id="peta-indonesia">
-
-              
+                <img th:src="@{img/map.svg}" alt="Peta Indonesia" id="gambar-peta">
             </div>
         </section>
-
-        <script src="/Assets/Beranda.js"></script>
+        <script th:src="@{/js/Beranda.js}"></script>
 </body>
 
 </html>

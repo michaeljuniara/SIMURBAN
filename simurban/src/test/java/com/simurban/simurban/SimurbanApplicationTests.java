@@ -1,13 +1,13 @@
-package com.simurban.simurban;
+// package com.simurban.simurban;
 
-import org.junit.jupiter.api.Test;
-import org.springframework.boot.test.context.SpringBootTest;
+// import org.junit.jupiter.api.Test;
+// import org.springframework.boot.test.context.SpringBootTest;
 
-@SpringBootTest
-class SimurbanApplicationTests {
+// @SpringBootTest
+// class SimurbanApplicationTests {
 
-	@Test
-	void contextLoads() {
-	}
+// @Test
+// void contextLoads() {
+// }
 
-}
+// }

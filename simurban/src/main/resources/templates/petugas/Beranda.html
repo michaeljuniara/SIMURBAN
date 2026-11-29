@@ -2,37 +2,36 @@
 
 <head>
     <title>Beranda</title>
-    <link rel="stylesheet" href="/petugas/Beranda.css">
+    <link rel="stylesheet" th:href="@{css/Beranda.css}">
 </head>
 
 <body>
-
     <header id="navbar">
         <div id="navbar-isi">
             <div id="brand-grup">
                 <span id="logo">SIMURBAN</span>
             </div>
             <a href="#popup-login" id="tombol-profil" aria-label="Profil Pengguna">
-                <img src="../../static/petugas/Images/Profile-icon.png" alt="Profil">
+                <img th:@{src="img/Profile-icon.png}" alt="Profil">
             </a>
         </div>
     </header>
 
     <main id="container-utama">
         <nav id="menu-navigasi">
-            <a href="/laporan-bencana" id="tombol-menu">
+            <a th:href="@{/laporan-bencana}" class="tombol-menu">
                 <span>Laporan Bencana</span>
             </a>
 
-            <a href="/pengumuman" id="tombol-menu">
+            <a th:href="@{/pengumuman}" class="tombol-menu">
                 <span>Pengumuman</span>
             </a>
 
-            <a href="/laporan-terverifikasi" id="tombol-menu">
+            <a th:href="@{/laporan-terverifikasi}" class="tombol-menu">
                 <span>Laporan Terverifikasi</span>
             </a>
 
-            <a href="/laporan-penanganan" id="tombol-menu">
+            <a th:href="@{/laporan-penanganan}" class="tombol-menu">
                 <span>Laporan Penanganan</span>
             </a>
         </nav>
@@ -47,11 +46,11 @@
                     <button type="button" id="zoom-in" aria-label="Perbesar">+</button>
                     <button type="button" id="zoom-out" aria-label="Perkecil">&minus;</button>
                 </div>
-                  <img th:src="@{/lain/map.svg}" alt="Peta Indonesia" id="peta-indonesia">
+                <img th:src="@{img/map.svg}" alt="Peta Indonesia" id="gambar-peta">
             </div>
         </section>
 
-        <script src="/Assets/Beranda.js"></script>
+        <script th:src="@{/js/Beranda.js}"></script>
 </body>
 
 </html>

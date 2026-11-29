@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pengumuman</title>
-    <link rel="stylesheet" href="/petugas/Pengumuman.css">
+    <link rel="stylesheet" th:href="@{/css/Pengumuman.css}">
 </head>
 
 <body>
@@ -38,34 +38,35 @@
                 <h1>Pengumuman</h1>
             </div>
             <button type="button" id="buat-pengumuman">Buat Pengumuman</button>
-        
 
 
-        <article id="berita-utama">
-            <div id="gambar-utama">
 
-            </div>
+            <article id="berita-utama">
+                <div id="gambar-utama">
 
-            <div id="isi-utama">
-                <div id="meta-berita">
-
-                    <span id="tanggal-berita">23 November 2026</span>
                 </div>
 
-                <h2>Kebakaran Hutan</h2>
+                <div id="isi-utama">
+                    <div id="meta-berita">
 
-                <p id="ringkasan-utama">
-                    Lorem ipsum teks pengisi berita utama mengenai kejadian kebakaran hutan di wilayah Jakarta. Paragraf
-                    ini berfungsi sebagai contoh isi artikel untuk menampilkan ringkasan kronologi kejadian, langkah
-                    penanganan awal, serta imbauan resmi bagi warga di sekitar lokasi terdampak.
-                </p>
+                        <span id="tanggal-berita">23 November 2026</span>
+                    </div>
 
-                <a href="#" id="baca-selengkapnya">Baca Selengkapnya &rarr;</a>
-            </div>
-        </article>
+                    <h2>Kebakaran Hutan</h2>
+
+                    <p id="ringkasan-utama">
+                        Lorem ipsum teks pengisi berita utama mengenai kejadian kebakaran hutan di wilayah Jakarta.
+                        Paragraf
+                        ini berfungsi sebagai contoh isi artikel untuk menampilkan ringkasan kronologi kejadian, langkah
+                        penanganan awal, serta imbauan resmi bagi warga di sekitar lokasi terdampak.
+                    </p>
+
+                    <a href="#" id="baca-selengkapnya">Baca Selengkapnya &rarr;</a>
+                </div>
+            </article>
 
         </div>
-        
+
         <footer id="footer-pengumuman">
             <a href="/" id="button-kembali">&larr; Kembali</a>
         </footer>

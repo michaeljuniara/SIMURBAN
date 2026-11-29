@@ -6,27 +6,32 @@ import org.springframework.web.bind.annotation.GetMapping;
 @Controller
 public class PetugasController {
 
-    @GetMapping("/laporan-bencana")
+    @GetMapping("/petugas")
+    public String petugas() {
+        return "petugas/Beranda";
+    }
+
+    @GetMapping("/petugas/laporan-bencana")
     public String laporanBencana() {
         return "petugas/LaporanBencana";
     }
 
-    @GetMapping("/pengumuman")
+    @GetMapping("/petugas/pengumuman")
     public String pengumuman() {
         return "petugas/Pengumuman";
     }
 
-    @GetMapping("/laporan-terverifikasi")
+    @GetMapping("/petugas/laporan-terverifikasi")
     public String laporanTerverifikasi() {
         return "petugas/LaporanTerverifikasi";
     }
 
-    @GetMapping("/laporan-penanganan")
+    @GetMapping("/petugas/laporan-penanganan")
     public String laporanPenanganan() {
         return "petugas/LaporanPenanganan";
     }
 
-    @GetMapping("/FormLaporanPenanganan")
+    @GetMapping("/petugas/form-laporan-penanganan")
     public String tampilkanFormPenanganan() {
         return "petugas/FormLaporanPenanganan";
     }

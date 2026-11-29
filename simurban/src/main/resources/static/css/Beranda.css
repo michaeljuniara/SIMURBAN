@@ -1,0 +1,177 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: #F5F4F0;
+    color: #18181b;
+    min-height: 100vh;
+}
+
+/* ================= NAVBAR ATAS ================= */
+#navbar {
+    background-color: #ffffff;
+    border-bottom: 1px solid #e4e4e7;
+    padding: 14px 24px;
+}
+
+#navbar-isi {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#brand-grup {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+
+#logo {
+    font-size: 20px;
+    font-weight: 400;
+    letter-spacing: 0.5px;
+    color: #18181b;
+}
+
+#tombol-profil {
+    display: grid;
+    place-items: center;
+    text-decoration: none;
+    cursor: pointer;
+    padding: 6px;
+    border-radius: 10px;
+    border: 1px solid #e4e4e7;
+    background-color: #ffffff;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+#tombol-profil:hover {
+    background-color: #f4f2f7;
+    border-color: #d5cfe0;
+}
+
+#tombol-profil img {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+    display: block;
+}
+
+/* ================= CONTAINER UTAMA ================= */
+#container-utama {
+    width: 100%;
+    max-width: 1120px;
+    margin: 22px auto 56px;
+    padding: 0 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+/* ================= MENU NAVIGASI ================= */
+#menu-navigasi {
+    width: 100%;
+    background-color: #ffffff;
+    border: 1px solid #e4e4e7;
+    border-radius: 14px;
+    padding: 10px 14px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.tombol-menu {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #f4f2f7;
+    color: #3f3852;
+    border: 1px solid #e4dff0;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 18px;
+    border-radius: 10px;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+#tombol-menu-aktif,
+.tombol-menu:hover {
+    background-color: #65558f;
+    color: #ffffff;
+    border-color: #65558f;
+}
+
+/* ================= KARTU PETA ================= */
+#container {
+    width: 100%;
+    background-color: #ffffff;
+    border: 1px solid #e4e4e7;
+    border-radius: 16px;
+    padding: 20px 24px;
+}
+
+#header h2 {
+    font-size: 17px;
+    font-weight: 700;
+    color: #18181b;
+}
+
+#frame-peta {
+    position: relative;
+    width: 100%;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #dce5f2;
+    background-color: #b9d8fc;
+}
+
+#kontrol-zoom {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    display: flex;
+    flex-direction: column;
+    background-color: #ffffff;
+    border: 1px solid #d4d4d8;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    z-index: 5;
+}
+
+#zoom-in,
+#zoom-out {
+    width: 30px;
+    height: 30px;
+    background-color: #ffffff;
+    border: none;
+    font-size: 16px;
+    font-weight: 600;
+    color: #3f3f46;
+    cursor: pointer;
+}
+
+#zoom-in {
+    border-bottom: 1px solid #e4e4e7;
+}
+
+#zoom-in:hover,
+#zoom-out:hover {
+    background-color: #f4f2f7;
+    color: #65558f;
+}
+
+#gambar-peta {
+    width: 100%;
+    height: auto;
+    display: block;
+}
