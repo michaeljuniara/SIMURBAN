@@ -3,7 +3,7 @@
 
 <head>
     <title>Detail Pelaporan Terverifikasi</title>
-    <link rel="stylesheet" th:href="@{/css/LaporanBencana.css}">
+    <link rel="stylesheet" th:href="@{/css/LaporanTerverifikasi.css}">
 </head>
 
 <body>
@@ -15,17 +15,17 @@
             </div>
 
             <a href="../Profile.html" id="tombol-profil" aria-label="Profil Pengguna">
-                <img src="../../static/petugas/Images/Profile-icon.png" alt="Profil">
+                <img th:src="@{/img/Profile-icon.png}" alt="Profil">
             </a>
         </div>
     </header>
 
     <main id="container-utama">
         <nav id="menu-navigasi">
-            <a href="/laporan-bencana" id="tombol-menu-verifikasi">Laporan Bencana</a>
-            <a href="/pengumuman" id="tombol-menu-pengumuman">Pengumuman</a>
-            <a href="/laporan-terverifikasi" id="tombol-menu-aktif">Laporan Terverifikasi</a>
-            <a href="/laporan-penanganan" id="tombol-menu-pengumuman">Laporan Penanganan</a>
+            <a th:href="@{/petugas/laporan-bencana}" id="tombol-menu-verifikasi">Laporan Bencana</a>
+            <a th:href="@{/petugas/pengumuman}" id="tombol-menu-pengumuman">Pengumuman</a>
+            <a th:href="@{/petugas/laporan-terverifikasi}" id="tombol-menu-aktif">Laporan Terverifikasi</a>
+            <a th:href="@{/petugas/laporan-penanganan}" id="tombol-menu-pengumuman">Laporan Penanganan</a>
         </nav>
 
         <section id="container-detail">
@@ -84,7 +84,7 @@
                 <a href="/" id="button-kembali">&larr; Kembali</a>
 
                 <div id="grup-aksi">
-                    <a href="/FormLaporanPenanganan">
+                    <a href="/petugas/form-laporan-penanganan">
                         <button type="button" id="button-verifikasi">Buat Laporan Penanganan</button>
                     </a>
                 </div>

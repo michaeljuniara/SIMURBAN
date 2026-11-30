@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Laporan Penanganan Bencana - SIMURBAN</title>
 
-    <link rel="stylesheet" href="/petugas/FormLaporanPenanganan.css">
+    <link rel="stylesheet" th:href="@{/css/FormLaporanPenanganan.css}">
 </head>
 
 <body>
@@ -16,8 +16,9 @@
             <div id="brand-grup">
                 <span id="logo">SIMURBAN</span>
             </div>
+            
             <a href="#popup-login" id="tombol-profil" aria-label="Profil Pengguna">
-                <img src="../../static/petugas/Images/Profile-icon.png" alt="Profil">
+                <img th:src="@{/img/Profile-icon.png}" alt="Profil">
             </a>
         </div>
     </header>

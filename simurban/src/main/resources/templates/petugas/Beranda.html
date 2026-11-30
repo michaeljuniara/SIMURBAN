@@ -2,7 +2,7 @@
 
 <head>
     <title>Beranda</title>
-    <link rel="stylesheet" th:href="@{css/Beranda.css}">
+    <link rel="stylesheet" th:href="@{/css/Beranda.css}">
 </head>
 
 <body>
@@ -12,26 +12,26 @@
                 <span id="logo">SIMURBAN</span>
             </div>
             <a href="#popup-login" id="tombol-profil" aria-label="Profil Pengguna">
-                <img th:@{src="img/Profile-icon.png}" alt="Profil">
+                <img th:src="@{/img/Profile-icon.png}" alt="Profil">
             </a>
-        </div>
+        </div>  
     </header>
 
     <main id="container-utama">
         <nav id="menu-navigasi">
-            <a th:href="@{/laporan-bencana}" class="tombol-menu">
+            <a th:href="@{/petugas/laporan-bencana}" class="tombol-menu">
                 <span>Laporan Bencana</span>
             </a>
 
-            <a th:href="@{/pengumuman}" class="tombol-menu">
+            <a th:href="@{/petugas/pengumuman}" class="tombol-menu">
                 <span>Pengumuman</span>
             </a>
 
-            <a th:href="@{/laporan-terverifikasi}" class="tombol-menu">
+            <a th:href="@{/petugas/laporan-terverifikasi}" class="tombol-menu">
                 <span>Laporan Terverifikasi</span>
             </a>
 
-            <a th:href="@{/laporan-penanganan}" class="tombol-menu">
+            <a th:href="@{/petugas/laporan-penanganan}" class="tombol-menu">
                 <span>Laporan Penanganan</span>
             </a>
         </nav>

@@ -21,19 +21,24 @@ public class AdminController {
         return "admin/ListPetugas";
     }
 
-    @GetMapping("admin/list-akun-petugas")
-    public String listAkunPetugas() {
-        return "admin/ListPetugas";
+    @GetMapping("admin/daftar-akun-petugas")
+    public String daftarAkunPetugas() {
+        return "admin/DaftarPetugas";
     }
 
-    @GetMapping("/admin/list-akun-warga")
-    public String listAkunWarga() {
-        return "admin/ListWarga";
+    @GetMapping("/admin/daftar-akun-warga")
+    public String daftarAkunWarga() {
+        return "admin/DaftarWarga";
     }
 
-    @GetMapping("/admin/list-akun-warga/detail-akun-warga")
+    @GetMapping("/admin/daftar-akun-warga/detail-akun-warga")
     public String detailAkunWarga() {
-        return "admin/ListWarga";
+        return "admin/DetailWarga";
     }
+    @GetMapping("/admin/daftar-akun-warga/detail-akun-petugas")
+    public String detailAkunPetugas() {
+        return "admin/detailPetugas";
+    }
+
 
 }

@@ -1,32 +1,3 @@
-
-
-/* ================= KARTU DAFTAR PETUGAS ================= */
-#container {
-    width: 100%;
-    background-color: #ffffff;
-    border: 1px solid #e4e4e7;
-    border-radius: 16px;
-    padding: 24px 28px;
-}
-
-#header{
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 16px;
-    padding-bottom: 18px;
-    border-bottom: 1px solid #f0eef5;
-    margin-bottom: 20px;
-}
-
-#judul-grup h1 {
-    font-size: 20px;
-    font-weight: 700;
-    color: #18181b;
-    margin-bottom: 4px;
-}
-
 /* ================= RINGKASAN STATISTIK ================= */
 #ringkasan {
     display: grid;
@@ -63,7 +34,7 @@
     color: #65558f;
 }
 
-/* ================= TABEL PETUGAS ================= */
+/* ================= TABEL  ================= */
 #pembungkus-tabel {
     width: 100%;
     overflow-x: auto;
@@ -190,40 +161,7 @@
     border-color: #65558f;
 }
 
-
-
 /* ================= FOOTER ================= */
-#footer-petugas {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 22px;
-    padding-top: 16px;
-    border-top: 1px solid #f0eef5;
-}
-
-#button-kembali {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    height: 38px;
-    padding: 0 18px;
-    border-radius: 10px;
-    background-color: #ffffff;
-    border: 1px solid #d4d4d8;
-    font-size: 13.5px;
-    font-weight: 600;
-    color: #3f3f46;
-    text-decoration: none;
-    transition: background-color 0.2s ease;
-}
-
-#button-kembali:hover {
-    background-color: #f4f2f7;
-}
-
 #info-jumlah {
     font-size: 13px;
     color: #71717a;

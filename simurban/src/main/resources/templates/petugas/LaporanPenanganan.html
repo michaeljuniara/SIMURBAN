@@ -2,7 +2,7 @@
 <html>
     <head>
         <title>Detail Pelaporan Terverivikasi</title>
-        <link rel="stylesheet" href="/petugas/LaporanTerverivikasi.css">
+        <link rel="stylesheet" href="/petugas/FormLaporanPenaganan.css">
     </head>
     <body>
 
@@ -13,17 +13,17 @@
                 </div>
 
                 <a href="../Profile.html" id="tombol-profil" aria-label="Profil Pengguna">
-                    <img src="../../static/petugas/Images/Profile-icon.png" alt="Profil">
+                    <img th:src="@{/img/Profile-icon.png}" alt="Profil">
                 </a>
             </div>
         </header>
 
         <main id="container-utama">
             <nav id="menu-navigasi">
-                <a href="/laporan-bencana" id="tombol-menu-verifikasi">Laporan Bencana</a>
-                <a href="/pengumuman" id="tombol-menu-pengumuman">Pengumuman</a>
-                <a href="/laporan-terverifikasi" id="tombol-menu-pengumuman">Laporan Terverifikasi</a>
-                <a href="/laporan-penanganan" id="tombol-menu-aktif">Laporan Penanganan</a>
+                <a th:href="@{/petugas/laporan-bencana}" id="tombol-menu-verifikasi">Laporan Bencana</a>
+                <a th:href="@{/petugas/pengumuman}" id="tombol-menu-pengumuman">Pengumuman</a>
+                <a th:href="@{/petugas/laporan-terverifikasi}" id="tombol-menu-pengumuman">Laporan Terverifikasi</a>
+                <a th:href="@{/petugas/laporan-penanganan}" id="tombol-menu-aktif">Laporan Penanganan</a>
             </nav>
 
             <section id="container-detail">
