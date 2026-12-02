@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+
+<head>
+    <title>Detail Akun</title>
+    <link rel="stylesheet" th:href="@{css/Beranda.css}">
+</head>
+
+<body>
+    <header id="navbar">
+        <div id="navbar-isi">
+            <div id="brand-grup">
+                <span id="logo">SIMURBAN</span>
+            </div>
+            <a href="#popup-login" id="tombol-profil" aria-label="Profil Pengguna">
+                <img th:src="@{img/Profile-icon.png}" alt="Profil">
+            </a>
+        </div>
+    </header>
+    <main id="container-utama">
+        <nav id="menu-navigasi">
+            <a th:href="@{/admin/daftar-akun-warga}" class="tombol-menu">
+                Daftar Akun Warga
+            </a>
+            <a th:href="@{/admin/daftar-akun-petugas}" class="tombol-menu">
+                Daftar Akun Petugas
+            </a>
+        </nav>
+        <section id="container">
+            <div id="header">
+                <div id="judul-grup">
+                    <h1>Detail Akun</h1>
+                </div>
+            </div>
+            <p>Bagian Ini Bisa diisi</p>
+        </section>
+    </main>
+</body>

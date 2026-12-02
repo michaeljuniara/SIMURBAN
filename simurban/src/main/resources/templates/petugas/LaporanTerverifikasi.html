@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Detail Pelaporan Terverifikasi</title>
+    <link rel="stylesheet" th:href="@{/css/LaporanTerverifikasi.css}">
+</head>
+
+<body>
+
+    <header id="navbar">
+        <div id="navbar-isi">
+            <div id="brand-grup">
+                <span id="logo">SIMURBAN</span>
+            </div>
+
+            <a href="../Profile.html" id="tombol-profil" aria-label="Profil Pengguna">
+                <img th:src="@{/img/Profile-icon.png}" alt="Profil">
+            </a>
+        </div>
+    </header>
+
+    <main id="container-utama">
+        <nav id="menu-navigasi">
+            <a th:href="@{/petugas/laporan-bencana}" id="tombol-menu-verifikasi">Laporan Bencana</a>
+            <a th:href="@{/petugas/pengumuman}" id="tombol-menu-pengumuman">Pengumuman</a>
+            <a th:href="@{/petugas/laporan-terverifikasi}" id="tombol-menu-aktif">Laporan Terverifikasi</a>
+            <a th:href="@{/petugas/laporan-penanganan}" id="tombol-menu-pengumuman">Laporan Penanganan</a>
+        </nav>
+
+        <section id="container-detail">
+            <div id="header-detail">
+                <div id="judul-grup-detail">
+                    <h1>Laporan Terverifikasi</h1>
+                </div>
+                <span id="badge-status">Terverifikasi</span>
+            </div>
+
+            <div id="isi-detail">
+                <!-- Kiri: Foto Kejadian -->
+                <div id="kolom-gambar">
+                    <p id="keterangan-gambar">Dokumentasi lokasi kejadian diunggah oleh pelapor</p>
+                </div>
+
+                <!-- Kanan: Informasi & Deskripsi -->
+                <div id="kolom-informasi">
+                    <h2 id="judul-laporan">Banjir Bandang Wilayah Bandung</h2>
+
+                    <div id="grid-meta">
+                        <div id="meta-daerah">
+                            <span id="label-daerah">Daerah / Lokasi</span>
+                            <p id="isi-daerah">Bandung, Jawa Barat</p>
+                        </div>
+
+                        <div id="meta-tanggal">
+                            <span id="label-tanggal">Tanggal Kejadian</span>
+                            <p id="isi-tanggal">21 November 2026</p>
+                        </div>
+
+                        <div id="meta-pelapor">
+                            <span id="label-pelapor">Nama Pelapor</span>
+                            <p id="isi-pelapor">Budi Santoso</p>
+                        </div>
+
+                        <div id="meta-kontak">
+                            <span id="label-kontak">Jumlah Korban</span>
+                            <p id="isi-kontak">5000</p>
+                        </div>
+                    </div>
+
+                    <div id="kotak-deskripsi">
+                        <h3>Deskripsi Kejadian</h3>
+                        <p id="teks-deskripsi">
+                            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur at sapien vel nisl
+                            posuere luctus. Hujan deras sejak malam hari menyebabkan aliran air meluap ke beberapa
+                            ruas jalan utama dan permukiman warga. Petugas setempat telah menuju lokasi untuk
+                            melakukan evakuasi awal serta pendataan dampak kerusakan.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="footer-detail">
+                <a href="/" id="button-kembali">&larr; Kembali</a>
+
+                <div id="grup-aksi">
+                    <a href="/petugas/form-laporan-penanganan">
+                        <button type="button" id="button-verifikasi">Buat Laporan Penanganan</button>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+</body>
+
+</html>

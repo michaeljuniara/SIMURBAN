@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laporan Penanganan Bencana - SIMURBAN</title>
+
+    <link rel="stylesheet" th:href="@{/css/FormLaporanPenanganan.css}">
+</head>
+
+<body>
+
+    <header id="navbar">
+        <div id="navbar-isi">
+            <div id="brand-grup">
+                <span id="logo">SIMURBAN</span>
+            </div>
+            
+            <a href="#popup-login" id="tombol-profil" aria-label="Profil Pengguna">
+                <img th:src="@{/img/Profile-icon.png}" alt="Profil">
+            </a>
+        </div>
+    </header>
+
+    <main id="container-utama">
+        <section id="kartu-form">
+            <div id="header-form">
+                <h1 id="judul-form">Laporan Penanganan Bencana</h1>
+                <p id="subjudul-form">Isi data dengan lengkap agar tim logistik dapat menindaklanjuti laporan Anda.</p>
+            </div>
+
+            <form id="form-penanganan" action="/laporan-penanganan" method="POST" enctype="multipart/form-data">
+                <!-- Jenis Bencana -->
+                <div class="grup-input">
+                    <label for="jenis-bencana" class="label-input">Jenis Bencana</label>
+                    <select id="jenis-bencana" name="jenis_bencana" class="kontrol-input" required>
+                        <option value="" disabled selected>Pilih jenis bencana</option>
+                        <option value="kebakaran">Kebakaran Hutan / Lahan</option>
+                        <option value="banjir">Banjir</option>
+                        <option value="tanah-longsor">Tanah Longsor</option>
+                        <option value="gempa-bumi">Gempa Bumi</option>
+                        <option value="gunung-meletus">Gunung Meletus</option>
+                        <option value="lainnya">Lainnya</option>
+                    </select>
+                </div>
+
+                <!-- Lokasi Kejadian -->
+                <div class="grup-input">
+                    <label for="lokasi-kejadian" class="label-input">Lokasi Kejadian</label>
+                    <input type="text" id="lokasi-kejadian" name="lokasi_kejadian" class="kontrol-input"
+                        placeholder="Masukkan alamat atau nama tempat" required>
+                </div>
+
+                <!-- Tanggal & Jam Kejadian -->
+                <div id="baris-waktu">
+                    <div class="grup-input">
+                        <label for="tanggal-kejadian" class="label-input">Tanggal Kejadian</label>
+                        <input type="date" id="tanggal-kejadian" name="tanggal_kejadian" class="kontrol-input" required>
+                    </div>
+
+                    <div class="grup-input">
+                        <label for="jam-kejadian" class="label-input">Jam Kejadian</label>
+                        <input type="time" id="jam-kejadian" name="jam_kejadian" class="kontrol-input" required>
+                    </div>
+                </div>
+
+                <!-- Kronologi Singkat -->
+                <div class="grup-input">
+                    <label for="kronologi-singkat" class="label-input">Kronologi Singkat</label>
+                    <textarea id="kronologi-singkat" name="kronologi_singkat" class="kontrol-input"
+                        placeholder="Ceritakan situasi, kerusakan, dan kebutuhan/bantuan yang diperlukan."
+                        required></textarea>
+                </div>
+
+                <!-- Foto Pendukung -->
+                <div class="grup-input">
+                    <span class="label-input">Foto Pendukung</span>
+                    <label for="input-file" id="area-unggah">
+                        <svg id="ikon-unggah" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                        <span id="teks-unggah">Tambah foto atau video bukti</span>
+                        <input type="file" id="input-file" name="foto_pendukung" accept="image/*,video/*">
+                    </label>
+                </div>
+
+                <!-- Footer Aksi -->
+                <div id="footer-form">
+                    <a href="/laporan-terverifikasi" id="button-batal">Batal</a>
+                    <a href="/laporan-penanganan" id="button-kirim">Buat Laporan</a>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <script>
+        const inputFile = document.getElementById('input-file');
+        const teksUnggah = document.getElementById('teks-unggah');
+
+        inputFile.addEventListener('change', () => {
+            if (inputFile.files && inputFile.files.length > 0) {
+                teksUnggah.textContent = 'File dipilih: ' + inputFile.files[0].name;
+            } else {
+                teksUnggah.textContent = 'Tambah foto atau video bukti';
+            }
+        });
+    </script>
+
+</body>
+
+</html>
