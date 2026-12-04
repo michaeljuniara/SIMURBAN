@@ -35,23 +35,23 @@ CREATE TABLE warga (
 );
 
 INSERT INTO admin (nama, email, password, no_telepon) VALUES
-    ('Silas Brady', 'pretium.neque.morbi@protonmail.net', 'VNX53RPI8NA', '085723311387'),
-    ('Phillip Green', 'elit.pharetra.ut@hotmail.org', 'IFG59URU2KJ', '081789372036'),
-    ('Lois Morrison', 'ultrices@yahoo.com', 'BIR75UYM5KO', '081236338411'),
-    ('Cameran Maxwell', 'interdum.sed@google.edu', 'UDF62EMF7TZ', '085753646874'),
-    ('Damian Macias', 'morbi.neque.tellus@icloud.com', 'JHL05SGO9SI', '081712427515');
+    ('Silas Brady', 'pretium.neque.morbi@admin.simurban.com', 'VNX53RPI8NA', '085723311387'),
+    ('Phillip Green', 'elit.pharetra.ut@admin.simurban.com', 'IFG59URU2KJ', '081789372036'),
+    ('Lois Morrison', 'ultrices@admin.simurban.com', 'BIR75UYM5KO', '081236338411'),
+    ('Cameran Maxwell', 'interdum.sed@admin.simurban.com', 'UDF62EMF7TZ', '085753646874'),
+    ('Damian Macias', 'morbi.neque.tellus@admin.simurban.com', 'JHL05SGO9SI', '081712427515');
 
 INSERT INTO petugas (nama, email, password, no_telepon, status_keaktifan, updated_by_admin) VALUES
-    ('Ishmael Bates', 'scelerisque@aol.couk', 'MLJ44EUC7XV', '085786682371', 'aktif', 1),
-    ('Frances Bowen', 'dolor.nulla.semper@icloud.com', 'IIR52QCK9OT', '081721460807', 'aktif', 1),
-    ('Jennifer David', 'id@aol.couk', 'XXJ23WBY8LK', '085721922807', 'aktif', 1),
-    ('Hashim Hinton', 'eu.arcu.morbi@google.couk', 'SWI00LYG3PL', '085757142657', 'aktif', 3),
-    ('Armando Merrill', 'vehicula.pellentesque.tincidunt@aol.couk', 'EMC11ITN4QU', '085767003822', 'aktif', 3),
-    ('Jamalia Ferrell', 'feugiat.metus@hotmail.couk', 'NJQ23THU9XU', '081712313006', 'aktif', 4),
-    ('Lesley Jennings', 'molestie.sodales@icloud.org', 'CQD35PSW1BT', '081213271101', 'non_aktif', 4),
-    ('Uma Mcfadden', 'vulputate.dui.nec@google.ca', 'AWR27LXH4XZ', '081242772044', 'aktif', 5),
-    ('Sheila Beck', 'placerat.velit.quisque@hotmail.com', 'RKK63UHH0ND', '081253375660', 'aktif', 5),
-    ('Caleb Mcgee', 'lorem.auctor@icloud.couk', 'PQL98WYM7EC', '081245680386', 'non_aktif', 5);
+    ('Ishmael Bates', 'scelerisque@petugas.simurban.com', 'MLJ44EUC7XV', '085786682371', 'aktif', 1),
+    ('Frances Bowen', 'dolor.nulla.semper@petugas.simurban.com', 'IIR52QCK9OT', '081721460807', 'aktif', 1),
+    ('Jennifer David', 'id@petugas.simurban.com', 'XXJ23WBY8LK', '085721922807', 'aktif', 1),
+    ('Hashim Hinton', 'eu.arcu.morbi@petugas.simurban.com', 'SWI00LYG3PL', '085757142657', 'aktif', 3),
+    ('Armando Merrill', 'vehicula.pellentesque.tincidunt@petugas.simurban.com', 'EMC11ITN4QU', '085767003822', 'aktif', 3),
+    ('Jamalia Ferrell', 'feugiat.metus@petugas.simurban.com', 'NJQ23THU9XU', '081712313006', 'aktif', 4),
+    ('Lesley Jennings', 'molestie.sodales@petugas.simurban.com', 'CQD35PSW1BT', '081213271101', 'non_aktif', 4),
+    ('Uma Mcfadden', 'vulputate.dui.nec@petugas.simurban.com', 'AWR27LXH4XZ', '081242772044', 'aktif', 5),
+    ('Sheila Beck', 'placerat.velit.quisque@petugas.simurban.com', 'RKK63UHH0ND', '081253375660', 'aktif', 5),
+    ('Caleb Mcgee', 'lorem.auctor@petugas.simurban.com', 'PQL98WYM7EC', '081245680386', 'non_aktif', 5);
 
 INSERT INTO warga (nik, nama, email, password, no_telepon, status_keaktifan, updated_by_admin) VALUES
     ('2450262838189853', 'Jenette Harrell', 'dictum.eu.placerat@hotmail.net', 'HCC55YNI8QD', '085750816662', 'aktif', NULL),

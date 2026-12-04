@@ -1,22 +1,24 @@
 package com.simurban.simurban.model.wilayah;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.*;
+import lombok.*;
 
 @Entity
 @Table(name = "provinsi")
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
 public class Provinsi {
     @Id
-    @Column(length = 2, nullable = false, unique = true)
+    @Size (max = 2)
+    @Column(name = "id_provinsi", length = 2)
     private String id_provinsi;
 
-    @Column(length = 50, nullable = false)
-    private String nama_provinsi;
-
-    public String getId_provinsi() {
-        return id_provinsi;
-    }
-
-    public String getNama_provinsi() {
-        return nama_provinsi;
-    }
+    @NotBlank
+    @Size(max = 50)
+    @Column(name = "nama", length = 50, nullable = false)
+    private String nama;
 }

@@ -1,55 +1,42 @@
 package com.simurban.simurban.model.orang;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Size;
+import lombok.*;
+
 
 @Entity 
 @Table (name = "admin")
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
 public class Admin {
     @Id
-    private String id_admin;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id_admin")
+    private Integer id_admin;
 
-    @Column(length = 255, nullable = false)
+    @NotBlank
+    @Size(max = 255)
+    @Column(name = "nama", length = 255, nullable = false)
     private String nama;
 
-    @Column(length = 255, nullable = false)
+    @NotBlank
+    @Size(max = 255)
+    @Column(name = "email", length = 255, nullable = false, unique = true)
     private String email;
 
-    @Column(length = 255, nullable = false)
+    @NotBlank
+    @Size(max = 255)
+    @Column(name = "password", length = 255, nullable = false)
     private String password;
 
-    @Column(length = 15, nullable = false)
+    @Size(max = 15)
+    @Pattern(regexp = "^08[0-9]{8,13}$", message = "Nomor telepon harus diawali 08 dan terdiri dari 10-15 digit")
+    @Column(name = "no_telepon", length = 15, unique = true)
     private String no_telepon;
-
-    public String getId_admin() {
-        return id_admin;
-    }
-
-    public String getNama() {
-        return nama;
-    }
-
-    public String getEmail() {
-        return email;
-    }
-
-    public String getPassword() {
-        return password;
-    }
-
-    public void setNama(String nama) {
-        this.nama = nama;   
-       
-    }
-
-    public void setId_admin(String id_admin) {
-        this.id_admin = id_admin;
-    }
-
-    public void setEmail(String email) {
-        this.email = email;
-    }
-
-    public void setNo_telepon(String no_telepon) {
-        this.no_telepon = no_telepon;
-    }    
 }

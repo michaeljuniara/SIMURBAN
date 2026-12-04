@@ -1,30 +1,29 @@
 package com.simurban.simurban.model.wilayah;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.*;
+import lombok.*;
 
 @Entity
 @Table(name = "desa")
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
 public class Desa {
     @Id
-    @Column(length = 13, nullable = false, unique = true)
+    @Size (min = 13, max = 13)
+    @Column(name = "id_desa", length = 13)
     private String id_desa;
 
-    @Column(length = 50, nullable = false)
+    @NotBlank
+    @Size(max = 50)
+    @Column(name = "nama", length = 50, nullable = false)
     private String nama;
 
+    @NotBlank 
     @ManyToOne
     @JoinColumn(name = "id_kecamatan", nullable = false)
     private Kecamatan kecamatan;
-
-    public String getId_desa() {
-        return id_desa;
-    }
-
-    public String getNama() {
-        return nama;
-    }
-
-    public Kecamatan getKecamatan() {
-        return kecamatan;
-    }    
 }
