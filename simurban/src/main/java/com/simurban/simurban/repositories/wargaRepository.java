@@ -3,16 +3,20 @@ package com.simurban.simurban.repositories;
 import java.util.List;
 import java.util.Optional;
 
+import com.simurban.simurban.model.orang.Admin;
+import com.simurban.simurban.model.orang.Petugas;
+import com.simurban.simurban.model.orang.Warga;
+
 public interface wargaRepository {
-    List<warga> findAllWarga();
+    List<Warga> findAllWarga();
 
-    Optional<warga> findWargaBynik();
+    Optional<Warga> findWargaBynik();
 
-    Optional<warga> findWargaBynama();
+    Optional<Warga> findWargaBynama();
 
-    Optional<warga> findWargaByemail();
+    Optional<Warga> findWargaByemail();
 
-    Optional<warga> findWargaByno_telepon();
+    Optional<Warga> findWargaByno_telepon();
 
-    Optional<warga> findWargaBystatus_keaktifan();
+    Optional<Warga> findWargaBystatus_keaktifan();
 }

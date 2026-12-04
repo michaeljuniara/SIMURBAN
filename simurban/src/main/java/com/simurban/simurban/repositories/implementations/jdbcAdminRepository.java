@@ -53,7 +53,7 @@ public class jdbcAdminRepository {
         jdbcTemplate.update(sql, petugas.getId_petugas());
     }
 
-    public void unbanPetugas(petugas petugas) {
+    public void unbanPetugas(Petugas petugas) {
         String sql = "UPDATE petugas set status_keaktifan='aktif' where id_petugas=?";
         jdbcTemplate.update(sql, petugas.getId_petugas());
     }
