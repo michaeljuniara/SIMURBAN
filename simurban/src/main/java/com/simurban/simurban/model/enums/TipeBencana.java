@@ -1,8 +1,8 @@
 package com.simurban.simurban.model.enums;
 
 public enum TipeBencana {
-    GUNUNG_MELETUS,
-    KERACUNAN_MBG,
-    BANJIR,
-    KEBAKARAN_HUTAN,
+    gunung_meletus,
+    keracunan_mbg,
+    banjir,
+    kebakaran_hutan
 }

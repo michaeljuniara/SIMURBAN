@@ -1,28 +1,29 @@
 package com.simurban.simurban.model.wilayah;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.*;
+import lombok.*;
 
 @Entity 
 @Table(name = "kabupaten")
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
 public class Kabupaten {
     @Id
-    @Column(length = 6, nullable = false, unique = true)
+    @Size (min = 6, max = 6)
+    @Column(name = "id_kabupaten", length = 6)
     private String id_kabupaten;
 
-    @Column(length = 50, nullable = false)
+    @NotBlank
+    @Size(max = 50)
+    @Column(name = "nama_kabupaten", length = 50, nullable = false)
     private String nama;
 
+    @NotBlank
     @ManyToOne
-    @JoinColumn(name = "id_provinsi", nullable = false) // Foreign Key ke tabel provinsi
+    @JoinColumn(name = "id_provinsi", nullable = false)
     private Provinsi provinsi;
-    
-    public String getId_kabupaten() {
-        return id_kabupaten;
-    }
-    public String getNama() {
-        return nama;
-    }
-    public Provinsi getProvinsi() {
-        return provinsi;
-    }
 }

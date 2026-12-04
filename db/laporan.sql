@@ -72,7 +72,10 @@ CREATE TABLE pengumuman (
         FOREIGN KEY (id_petugas) REFERENCES petugas(id_petugas)
         ON UPDATE CASCADE ON DELETE RESTRICT
 );
-
+CREATE UNIQUE INDEX uq_laporan_aktif_kelurahan_tipe
+    ON laporan_bencana (kelurahan_id, tipe)
+    WHERE status IN ('dikirim', 'terverifikasi');
+    
 INSERT INTO laporan_bencana (
     judul, tanggal, waktu, tipe, deskripsi, tingkat_keparahan, status_laporan,
     catatan_penolakan, nik, id_desa, id_petugas) VALUES
