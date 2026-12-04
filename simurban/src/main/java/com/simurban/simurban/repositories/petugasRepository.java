@@ -3,16 +3,20 @@ package com.simurban.simurban.repositories;
 import java.util.List;
 import java.util.Optional;
 
+import com.simurban.simurban.model.orang.Admin;
+import com.simurban.simurban.model.orang.Petugas;
+import com.simurban.simurban.model.orang.Warga;
+
 public interface petugasRepository {
-    List<petugas> findAllPetugas();
+    List<Petugas> findAllPetugas();
 
-    Optional<petugas> findPetugasByid_petugas();
+    Optional<Petugas> findPetugasByid_petugas();
 
-    Optional<petugas> findPetugasBynama();
+    Optional<Petugas> findPetugasBynama();
 
-    Optional<petugas> findPetugasByemail();
+    Optional<Petugas> findPetugasByemail();
 
-    Optional<petugas> findPetugasByno_telepon();
+    Optional<Petugas> findPetugasByno_telepon();
 
-    Optional<petugas> findPetugasBystatus_keaktifan();
+    Optional<Petugas> findPetugasBystatus_keaktifan();
 }

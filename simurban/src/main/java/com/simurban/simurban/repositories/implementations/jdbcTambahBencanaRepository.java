@@ -12,8 +12,6 @@ import java.util.Optional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
 
-import jakarta.activation.DataSource;
-
 //YANG WILAYAH GAPERLU ADA METHOD UNTUK MENGUBAH SI WILAYAH TERSEBUT paket getter aja
 
 //diatur oleh warga, untuk menambahkan laporan bencana
