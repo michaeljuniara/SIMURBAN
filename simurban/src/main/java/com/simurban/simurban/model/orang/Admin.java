@@ -36,23 +36,20 @@ public class Admin {
         return password;
     }
 
-    public void setNama(String string) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'setNama'");
+    public void setNama(String nama) {
+        this.nama = nama;   
+       
     }
 
-    public void setId_admin(String string) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'setId_admin'");
+    public void setId_admin(String id_admin) {
+        this.id_admin = id_admin;
     }
 
-    public void setEmail(String string) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'setEmail'");
+    public void setEmail(String email) {
+        this.email = email;
     }
 
-    public void setNo_telepon(String string) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'setNo_telepon'");
+    public void setNo_telepon(String no_telepon) {
+        this.no_telepon = no_telepon;
     }    
 }
