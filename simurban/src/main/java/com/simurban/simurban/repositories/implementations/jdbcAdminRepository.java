@@ -12,7 +12,6 @@ import com.simurban.simurban.model.orang.Admin;
 import com.simurban.simurban.model.orang.Petugas;
 import com.simurban.simurban.model.orang.Warga;
 
-import jakarta.activation.DataSource;
 
 public class jdbcAdminRepository {
 
@@ -28,7 +27,7 @@ public class jdbcAdminRepository {
         return jdbcTemplate.query(sql, new Object[] { id_admin }, (ResultSet rs) -> {
             if (rs.next()) {
                 Admin admin = new Admin();
-                admin.setId_admin(rs.getString("id_admin"));
+                admin.setId_admin(rs.getInt("id_admin"));
                 admin.setNama(rs.getString("nama"));
                 admin.setEmail(rs.getString("email"));
                 admin.setNo_telepon(rs.getString("no_telepon"));
@@ -39,12 +38,12 @@ public class jdbcAdminRepository {
     }
 
     public void banWarga(Warga warga) {
-        String sql = "UPDATE warga set status_keaktifan='non_aktif' where id_warga= " + warga.getId_warga();
+        String sql = "UPDATE warga set status_keaktifan='non_aktif' where id_warga= " + warga.getNik();
         jdbcTemplate.update(sql);
     }
 
     public void unbanWarga(Warga warga) {
-        String sql = "UPDATE warga set status_keaktifan='aktif' where id_warga= " + warga.getId_warga();
+        String sql = "UPDATE warga set status_keaktifan='aktif' where id_warga= " + warga.getNik();
         jdbcTemplate.update(sql);
     }
 
