@@ -37,7 +37,7 @@ public class PetugasController {
     }
 
     @GetMapping("/petugas/verifikasi-laporan")
-    public String verfikasiLaporan() {
+    public String verifikasiLaporan() {
         return "petugas/VerifikasiLaporan";
     }
 
