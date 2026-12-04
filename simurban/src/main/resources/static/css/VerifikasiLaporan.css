@@ -1,22 +1,22 @@
 #navbar {
     position: absolute;
-    top: 40px;  
-    left: 30px; 
+    top: 40px;
+    left: 30px;
 }
 
-body{
+body {
     background-color: #F5F4F0;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
-#container{
+#container {
     display: flex;
     justify-content: center;
     align-items: center;
     min-height: 100vh;
 }
 
-#verivikasi{
+#verivikasi {
     background-color: white;
     height: 350px;
     width: 550px;
@@ -26,45 +26,50 @@ body{
     flex-direction: column;
     row-gap: none;
     border-radius: 10px;
-    box-shadow: 0 10px 12px rgba(0, 0, 0, 0.1);;
+    box-shadow: 0 10px 12px rgba(0, 0, 0, 0.1);
+    ;
 }
 
-#header-verivikasi{
+#header-verivikasi {
     font-weight: bold;
     font-size: large;
 }
-#content-verivikasi > p{
+
+#content-verivikasi>p {
     margin: 0px;
     font-weight: bold;
     margin-bottom: 10px;
 }
-#content-verivikasi{
+
+#content-verivikasi {
     font-size: 150px;
 }
 
-#opsi-verivikasi{
+#opsi-verivikasi {
     display: flex;
     flex-direction: row;
     column-gap: 10px;
 }
-#button-kembali{
+
+#button-kembali {
     text-align: center;
     border: 2px solid #CBD5E1;
     width: 250px;
     border-radius: 10px;
     height: 40px;
     display: flex;
-    justify-content: center; 
+    justify-content: center;
     align-items: center;
 }
 
 
-#button-kembali > a{
+#button-kembali>a {
     margin: 0px;
     text-decoration: none;
     color: black;
 }
-#button-verivikasi{
+
+#button-verivikasi {
     text-align: center;
     background-color: #2563EB;
     border: 2px solid #2563EB;
@@ -72,15 +77,15 @@ body{
     border-radius: 10px;
     height: 40px;
     display: flex;
-    justify-content: center; 
+    justify-content: center;
     align-items: center;
 }
 
-#button-verivikasi > a{
+#button-verivikasi>a {
     color: white;
     margin: 0px;
     text-decoration: none;
     display: flex;
-    justify-content: center; 
+    justify-content: center;
     align-items: center;
 }

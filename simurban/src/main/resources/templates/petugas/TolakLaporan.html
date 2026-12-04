@@ -1,39 +1,41 @@
 <!DOCTYPE html>
 <html>
-    <head>
-        <title>
-            Tolak Laporan
-        </title>
-        <link rel="stylesheet" href = "/petugas/TolakLaporan.css"> 
-    </head>
 
-    <body>
-        <header id="navbar">
-            <div id="brand-grup">
-                <span id="logo">SIMURBAN</span>
+<head>
+    <title>
+        Tolak Laporan
+    </title>
+    <link rel="stylesheet" href="/petugas/TolakLaporan.css">
+</head>
+
+<body>
+    <header id="navbar">
+        <div id="brand-grup">
+            <span id="logo">SIMURBAN</span>
+        </div>
+    </header>
+    <div id="container">
+        <div id="verivikasi">
+            <div id="header-verivikasi">
+                <p>Verivikasi Laporan atau Tolak Laporan?</p>
             </div>
-        </header>
-        <div id="container">
-            <div id="verivikasi">
-                <div id="header-verivikasi">
-                    <p>Verivikasi Laporan atau Tolak Laporan?</p>
-                </div>
-                <div id="content-verivikasi">
-                    <p>?</p>
-                </div>
-                <div id="footer-verivikasi">
-                    <div id="opsi-verivikasi">
-                        <div id="button-kembali">
-                            <a th:href="@{/petugas/laporan-bencana}">Kembali</>
-                        </div>
+            <div id="content-verivikasi">
+                <p>?</p>
+            </div>
+            <div id="footer-verivikasi">
+                <div id="opsi-verivikasi">
+                    <div id="button-kembali">
+                        <a th:href="@{/petugas/laporan-bencana}">Kembali />
+                    </div>
 
-                        <div id="button-verivikasi">
-                            <a th:href="@{/petugas/laporan-terverifikasi}">Tolak</a>
-                        </div>
+                    <div id="button-verivikasi">
+                        <a th:href="@{/petugas/laporan-terverifikasi}">Tolak</a>
                     </div>
                 </div>
             </div>
         </div>
-        
-    </body>
+    </div>
+
+</body>
+
 </html>

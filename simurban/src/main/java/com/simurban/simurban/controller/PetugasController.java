@@ -36,4 +36,14 @@ public class PetugasController {
         return "petugas/FormLaporanPenanganan";
     }
 
+    @GetMapping("/petugas/verifikasi-laporan")
+    public String verfikasiLaporan() {
+        return "petugas/VerifikasiLaporan";
+    }
+
+    @GetMapping("/petugas/tolak-laporan")
+    public String tolakLaporan() {
+        return "petugas/TolakLaporan";
+    }
+
 }

@@ -84,8 +84,9 @@
                 <a th:href="@{/petugas}" id="button-kembali">&larr; Kembali</a>
 
                 <div id="grup-aksi">
-                    <button type="button" id="button-tandai">Tolak</button>
-                    <button type="button" id="button-verifikasi">Verifikasi Laporan</button>
+                    <button th:href="@{/petugas/verifikasi-laporan}" type="button" id="button-tandai">Tolak</button>
+                    <button th:href="@{/petugas/tolak-laporan}" type="button" id="button-verifikasi">Verifikasi
+                        Laporan</button>
                 </div>
             </div>
         </section>
