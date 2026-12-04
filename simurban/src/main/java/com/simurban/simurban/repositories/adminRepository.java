@@ -3,14 +3,18 @@ package com.simurban.simurban.repositories;
 import java.util.List;
 import java.util.Optional;
 
+import com.simurban.simurban.model.orang.Admin;
+import com.simurban.simurban.model.orang.Petugas;
+import com.simurban.simurban.model.orang.Warga;
+
 public interface adminRepository {
-    List<admin> findAllAdmin();
+    List<Admin> findAllAdmin();
 
-    Optional<admin> findAdminByid_admin();
+    Optional<Admin> findAdminByid_admin();
 
-    Optional<admin> findAdminBynama();
+    Optional<Admin> findAdminBynama();
 
-    Optional<admin> findAdminByemail();
+    Optional<Admin> findAdminByemail();
 
-    Optional<admin> findAdminByno_telepon();
+    Optional<Admin> findAdminByno_telepon();
 }

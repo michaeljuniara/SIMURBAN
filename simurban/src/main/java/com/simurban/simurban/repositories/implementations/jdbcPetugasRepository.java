@@ -8,6 +8,10 @@ import java.util.Optional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
 
+import com.simurban.simurban.model.orang.Admin;
+import com.simurban.simurban.model.orang.Petugas;
+import com.simurban.simurban.model.orang.Warga;
+
 public class jdbcPetugasRepository {
 
     @Autowired
@@ -17,11 +21,11 @@ public class jdbcPetugasRepository {
         this.jdbcTemplate = jdbcTemplate;
     }
 
-    private Optional<petugas> findPetugasById_petugas(String id_petugas) {
+    private Optional<Petugas> findPetugasById_petugas(String id_petugas) {
         String sql = "SELECT * FROM petugas WHERE id_petugas = ?";
         return jdbcTemplate.query(sql, new Object[] { id_petugas }, (ResultSet rs) -> {
             if (rs.next()) {
-                petugas petugas = new petugas();
+                Petugas petugas = new Petugas();
                 petugas.setId_petugas(rs.getString("id_petugas"));
                 petugas.setNama(rs.getString("nama"));
                 petugas.setEmail(rs.getString("email"));
@@ -32,12 +36,12 @@ public class jdbcPetugasRepository {
         });
     }
 
-    public List<petugas> getAllPetugas() {
+    public List<Petugas> getAllPetugas() {
         String sql = "SELECT * FROM petugas";
         return jdbcTemplate.query(sql, (ResultSet rs) -> {
-            List<petugas> petugasList = new ArrayList<>();
+            List<Petugas> petugasList = new ArrayList<>();
             while (rs.next()) {
-                petugas petugas = new petugas();
+                Petugas petugas = new Petugas();
                 petugas.setId_petugas(rs.getString("id_petugas"));
                 petugas.setNama(rs.getString("nama"));
                 petugas.setEmail(rs.getString("email"));
