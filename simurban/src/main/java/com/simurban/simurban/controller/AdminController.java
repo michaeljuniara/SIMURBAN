@@ -60,9 +60,9 @@ public class AdminController {
     }
 
     @GetMapping("/admin/daftar-akun-petugas/{id}")
-    public String detailPetugas(@PathVariable int id, HttpSession s, Model model) {
+    public String detailPetugas(@PathVariable String id, HttpSession s, Model model) {
         if (bukanAdmin(s)) return "redirect:/login";
-        Petugas petugas = petugasRepo.findAllPetugas().stream().filter(p -> p.getId_petugas() == id).findFirst().orElse(null);
+        Petugas petugas = petugasRepo.findAllPetugas().stream().filter(p -> id.equals(p.getId_petugas())).findFirst().orElse(null);
         model.addAttribute("akun", petugas);
         model.addAttribute("jenis", "petugas");
         return "admin/DetailAkun";
