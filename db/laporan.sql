@@ -30,8 +30,8 @@ CREATE TABLE laporan_bencana (
     tingkat_keparahan tingkat_keparahan_enum NOT NULL,
     status_laporan status_laporan_enum NOT NULL DEFAULT 'dikirim',
     catatan_penolakan TEXT,
-    nik CHAR(16),
-    id_desa CHAR(13),
+    nik CHAR(16) NOT NULL,
+    id_desa CHAR(13) NOT NULL,
     id_petugas INT REFERENCES petugas(id_petugas) DEFAULT NULL,
     CONSTRAINT fk_laporan_warga
         FOREIGN KEY (nik) REFERENCES warga(nik)
@@ -47,7 +47,7 @@ CREATE TABLE laporan_bencana (
 );
 CREATE TABLE laporan_penanganan_bencana (
     id_laporan_penanganan_bencana SERIAL PRIMARY KEY,
-    id_laporan_bencana INT NOT NULL,
+    id_laporan_bencana INT NOT NULL UNIQUE,
     id_petugas INT NOT NULL,
     tanggal DATE NOT NULL DEFAULT CURRENT_DATE,
     deskripsi TEXT NOT NULL,
@@ -67,14 +67,14 @@ CREATE TABLE pengumuman (
     tanggal DATE NOT NULL DEFAULT CURRENT_DATE,
     deskripsi TEXT NOT NULL,
     status_pengumuman status_pengumuman_enum NOT NULL DEFAULT 'aktif',
-    id_petugas INT NOT NULL REFERENCES petugas(id_petugas),
+    id_petugas INT NOT NULL,
     CONSTRAINT fk_pengumuman_petugas
         FOREIGN KEY (id_petugas) REFERENCES petugas(id_petugas)
         ON UPDATE CASCADE ON DELETE RESTRICT
 );
-CREATE UNIQUE INDEX uq_laporan_aktif_kelurahan_tipe
-    ON laporan_bencana (kelurahan_id, tipe)
-    WHERE status IN ('dikirim', 'terverifikasi');
+CREATE UNIQUE INDEX uq_laporan_aktif_desa_tipe
+    ON laporan_bencana (id_desa, tipe)
+    WHERE status_laporan IN ('dikirim', 'terverifikasi');
     
 INSERT INTO laporan_bencana (
     judul, tanggal, waktu, tipe, deskripsi, tingkat_keparahan, status_laporan,

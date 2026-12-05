@@ -1,7 +1,7 @@
 DROP TABLE IF EXISTS foto_penanganan_bencana;
 DROP TABLE IF EXISTS foto_laporan_bencana;
 
-CREATE TABLE foto (
+CREATE TABLE foto ( 
     id_foto SERIAL PRIMARY KEY,
     foto TEXT NOT NULL
 );

@@ -3,9 +3,16 @@ package com.simurban.simurban.model.laporan;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
 import lombok.*;
-import java.sql.Date;
-import java.sql.Time;
+import java.time.LocalDate;
+import java.time.LocalTime;
+import java.util.HashSet;
+import java.util.Set;
+
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
+
 import com.simurban.simurban.model.enums.*;
+import com.simurban.simurban.model.foto.Foto;
 import com.simurban.simurban.model.orang.*;
 import com.simurban.simurban.model.wilayah.Desa;
 
@@ -19,54 +26,70 @@ import com.simurban.simurban.model.wilayah.Desa;
 public class LaporanBencana {
     @Id
     @Column(name = "id_laporan_bencana")
-    private String id_laporan_bencana;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)   
+    private Integer id_laporan_bencana;
 
     @NotBlank 
     @Size(max = 255)
-    @Column(name = "judul", length = 255, nullable = false)
+    @Column(name = "judul", length = 255, nullable = false, columnDefinition = "VARCHAR(255)")
     private String judul;
 
-    @NotBlank 
-    @Column(name = "tanggal", nullable = false)
-    private Date tanggal;
+    @NotNull
+    @Column(name = "tanggal", nullable = false, columnDefinition = "DATE")
+    @Builder.Default
+    private LocalDate tanggal = LocalDate.now();
 
-    @NotBlank 
-    @Column(name = "waktu", nullable = false)
-    private Time waktu;
+    @NotNull
+    @Column(name = "waktu", nullable = false, columnDefinition = "TIME")
+    @Builder.Default
+    private LocalTime waktu = LocalTime.now();
 
-    @NotBlank 
+    @NotNull 
     @Enumerated(EnumType.STRING)
-    @Column(name = "tipe", nullable = false)
+    @JdbcTypeCode(SqlTypes.NAMED_ENUM)
+    @Column(name = "tipe", nullable = false, columnDefinition = "tipe_bencana_enum")
     private TipeBencana tipe;
 
     @NotBlank
-    @Column(name = "deskripsi", nullable = false)
+    @Column(name = "deskripsi", nullable = false, columnDefinition = "TEXT")
     private String deskripsi;
 
-    @NotBlank
+    @NotNull
     @Enumerated(EnumType.STRING)
-    @Column(name = "tingkat_keparahan")
+    @JdbcTypeCode(SqlTypes.NAMED_ENUM)
+    @Column(name = "tingkat_keparahan", nullable = false, columnDefinition = "tingkat_keparahan_enum")
     private TingkatKeparahanBencana tingkat_keparahan;
 
-    @NotBlank
+    @NotNull
     @Enumerated(EnumType.STRING)
-    @Column(name = "status_laporan")
-    private StatusLaporan status_laporan;
+    @JdbcTypeCode(SqlTypes.NAMED_ENUM)
+    @Column(name = "status_laporan", nullable = false, columnDefinition = "status_laporan_enum")
+    @Builder.Default
+    private StatusLaporan status_laporan = StatusLaporan.dikirim;
 
-    @Column(name = "catatan_penolakan")
+    @Column(name = "catatan_penolakan", columnDefinition = "TEXT")
     private String catatan_penolakan;
 
-    @NotBlank
-    @ManyToOne(fetch = FetchType.LAZY)
+    @NotNull
+    @ManyToOne(optional=false,fetch = FetchType.LAZY)
     @JoinColumn(name = "nik", nullable = false) // Otomatis merujuk ke @Id (nik) di Warga
     private Warga nik;
 
-    @NotBlank
-    @ManyToOne(fetch = FetchType.LAZY)
+    @NotNull
+    @ManyToOne(optional=false,fetch = FetchType.LAZY)
     @JoinColumn(name = "id_desa", nullable = false) // Otomatis merujuk ke @Id (id_desa) di Desa
     private Desa id_desa;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_petugas") // Otomatis merujuk ke @Id (id_petugas) di Petugas
-    private Petugas id_petugas;
+    private Petugas petugas;
+
+    @ManyToMany(fetch = FetchType.LAZY, cascade = {CascadeType.PERSIST, CascadeType.MERGE})
+    @JoinTable(
+        name = "foto_laporan_bencana",
+        joinColumns = @JoinColumn(name = "id_laporan_bencana"),
+        inverseJoinColumns = @JoinColumn(name = "id_foto")
+    )
+    @Builder.Default
+    private Set<Foto> fotoSet = new HashSet<>();
 }
