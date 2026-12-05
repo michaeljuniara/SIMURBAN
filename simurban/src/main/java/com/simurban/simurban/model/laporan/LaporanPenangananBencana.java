@@ -1,7 +1,10 @@
 package com.simurban.simurban.model.laporan;
 
-import java.sql.Date;
+import java.time.LocalDate;
+import java.util.HashSet;
+import java.util.Set;
 
+import com.simurban.simurban.model.foto.Foto;
 import com.simurban.simurban.model.orang.Petugas;
 import jakarta.validation.constraints.*;
 import lombok.*;
@@ -17,36 +20,53 @@ import jakarta.persistence.*;
 public class LaporanPenangananBencana {
     
     @Id 
-    @Column(name = "id_laporan_bencana")
-    private Long id_laporan_penanganan_bencana;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id_laporan_penanganan_bencana")
+    private Integer id_laporan_penanganan_bencana;
 
-    @NotBlank
-    @OneToOne 
-    @JoinColumn(name = "id_laporan_bencana", nullable = false)
+    @NotNull
+    @OneToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "id_laporan_bencana", nullable = false, unique = true)
     private LaporanBencana laporanBencana;
 
-    @NotBlank
-    @ManyToOne
-    @JoinColumn(name = "id_petugas", nullable = true)
+    @NotNull
+    @ManyToOne (optional=false,fetch = FetchType.LAZY)
+    @JoinColumn(name = "id_petugas", nullable = false)
     private Petugas petugas;
 
-    @NotBlank 
-    @Column(name = "tanggal", nullable = false)
-    private Date tanggal;
+    @NotNull 
+    @Column(name = "tanggal", nullable = false, columnDefinition = "DATE")
+    @Builder.Default
+    private LocalDate tanggal = LocalDate.now();
 
     @NotBlank
-    @Column(name = "deskripsi")
+    @Column(name = "deskripsi", nullable = false, columnDefinition = "TEXT")
     private String deskripsi;
 
-    @NotBlank
-    @Column(name = "korban_luka")
-    private Integer korban_luka;
+    @NotNull
+    @Min(0)
+    @Column(name = "korban_luka", nullable = false, columnDefinition = "INT")
+    @Builder.Default
+    private Integer korban_luka = 0;
 
-    @NotBlank
-    @Column(name = "korban_meninggal")
-    private Integer korban_meninggal;
+    @NotNull
+    @Min(0)
+    @Column(name = "korban_meninggal", nullable = false, columnDefinition = "INT")
+    @Builder.Default
+    private Integer korban_meninggal = 0;
 
-    @NotBlank
-    @Column(name = "korban_hilang")
-    private Integer korban_hilang;
+    @NotNull
+    @Min(0)
+    @Column(name = "korban_hilang", nullable = false)
+    @Builder.Default
+    private Integer korban_hilang = 0;
+
+    @ManyToMany(fetch = FetchType.LAZY, cascade = {CascadeType.PERSIST, CascadeType.MERGE})
+    @JoinTable(
+            name = "foto_penanganan_bencana",
+            joinColumns = @JoinColumn(name = "id_laporan_penanganan_bencana"),
+            inverseJoinColumns = @JoinColumn(name = "id_foto")
+    )
+    @Builder.Default
+    private Set<Foto> fotoSet = new HashSet<>();
 }

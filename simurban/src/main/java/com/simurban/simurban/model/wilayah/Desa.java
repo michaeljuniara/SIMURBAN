@@ -13,17 +13,18 @@ import lombok.*;
 @Builder
 public class Desa {
     @Id
+    @NotBlank
     @Size (min = 13, max = 13)
-    @Column(name = "id_desa", length = 13)
+    @Column(name = "id_desa", length = 13, columnDefinition = "CHAR(13)")
     private String id_desa;
 
     @NotBlank
     @Size(max = 50)
-    @Column(name = "nama", length = 50, nullable = false)
+    @Column(name = "nama", length = 50, nullable = false, columnDefinition = "VARCHAR(50)")
     private String nama;
 
-    @NotBlank 
-    @ManyToOne
+    @NotNull 
+    @ManyToOne (optional = false, fetch = FetchType.LAZY)
     @JoinColumn(name = "id_kecamatan", nullable = false)
     private Kecamatan kecamatan;
 }

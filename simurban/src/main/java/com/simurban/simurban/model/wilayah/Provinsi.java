@@ -13,12 +13,13 @@ import lombok.*;
 @Builder
 public class Provinsi {
     @Id
-    @Size (max = 2)
-    @Column(name = "id_provinsi", length = 2)
+    @NotBlank
+    @Size (min = 2, max = 2)
+    @Column(name = "id_provinsi", length = 2, columnDefinition = "CHAR(2)")
     private String id_provinsi;
 
     @NotBlank
     @Size(max = 50)
-    @Column(name = "nama", length = 50, nullable = false)
+    @Column(name = "nama", length = 50, nullable = false, columnDefinition = "VARCHAR(50)")
     private String nama;
 }

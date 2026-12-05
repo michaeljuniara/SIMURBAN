@@ -13,17 +13,18 @@ import lombok.*;
 @Builder
 public class Kabupaten {
     @Id
+    @NotBlank   
     @Size (min = 6, max = 6)
-    @Column(name = "id_kabupaten", length = 6)
+    @Column(name = "id_kabupaten", length = 6, columnDefinition = "CHAR(6)")
     private String id_kabupaten;
 
     @NotBlank
     @Size(max = 50)
-    @Column(name = "nama_kabupaten", length = 50, nullable = false)
+    @Column(name = "nama", length = 50, nullable = false, columnDefinition = "VARCHAR(50)")
     private String nama;
 
-    @NotBlank
-    @ManyToOne
+    @NotNull    
+    @ManyToOne(optional = false, fetch = FetchType.LAZY)
     @JoinColumn(name = "id_provinsi", nullable = false)
     private Provinsi provinsi;
 }
