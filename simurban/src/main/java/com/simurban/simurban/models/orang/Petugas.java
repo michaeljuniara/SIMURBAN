@@ -17,7 +17,7 @@ import com.simurban.simurban.models.enums.StatusKeaktifan;
 @AllArgsConstructor
 @Builder
 public class Petugas {
-    @Id 
+    @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_petugas")
     private Integer id_petugas;
@@ -28,7 +28,7 @@ public class Petugas {
     private String nama;
 
     @NotBlank
-    @Email 
+    @Email
     @Size(max = 255)
     @Column(name = "email", length = 255, nullable = false, unique = true, columnDefinition = "VARCHAR(255)")
     private String email;
@@ -36,7 +36,7 @@ public class Petugas {
     @NotBlank
     @Size(max = 255)
     @Column(name = "password", length = 255, nullable = false, columnDefinition = "VARCHAR(255)")
-    private String password;    
+    private String password;
 
     @Size(max = 15)
     @Pattern(regexp = "^08[0-9]{8,13}$", message = "Nomor telepon harus diawali 08 dan terdiri dari 10-15 digit")

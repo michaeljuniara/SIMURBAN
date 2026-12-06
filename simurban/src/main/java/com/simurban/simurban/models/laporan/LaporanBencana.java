@@ -26,10 +26,10 @@ import com.simurban.simurban.models.wilayah.Desa;
 public class LaporanBencana {
     @Id
     @Column(name = "id_laporan_bencana")
-    @GeneratedValue(strategy = GenerationType.IDENTITY)   
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id_laporan_bencana;
 
-    @NotBlank 
+    @NotBlank
     @Size(max = 255)
     @Column(name = "judul", length = 255, nullable = false, columnDefinition = "VARCHAR(255)")
     private String judul;
@@ -44,7 +44,7 @@ public class LaporanBencana {
     @Builder.Default
     private LocalTime waktu = LocalTime.now();
 
-    @NotNull 
+    @NotNull
     @Enumerated(EnumType.STRING)
     @JdbcTypeCode(SqlTypes.NAMED_ENUM)
     @Column(name = "tipe", nullable = false, columnDefinition = "tipe_bencana_enum")
@@ -71,12 +71,12 @@ public class LaporanBencana {
     private String catatan_penolakan;
 
     @NotNull
-    @ManyToOne(optional=false,fetch = FetchType.LAZY)
+    @ManyToOne(optional = false, fetch = FetchType.LAZY)
     @JoinColumn(name = "nik", nullable = false) // Otomatis merujuk ke @Id (nik) di Warga
     private Warga nik;
 
     @NotNull
-    @ManyToOne(optional=false,fetch = FetchType.LAZY)
+    @ManyToOne(optional = false, fetch = FetchType.LAZY)
     @JoinColumn(name = "id_desa", nullable = false) // Otomatis merujuk ke @Id (id_desa) di Desa
     private Desa id_desa;
 
@@ -84,12 +84,8 @@ public class LaporanBencana {
     @JoinColumn(name = "id_petugas") // Otomatis merujuk ke @Id (id_petugas) di Petugas
     private Petugas petugas;
 
-    @ManyToMany(fetch = FetchType.LAZY, cascade = {CascadeType.PERSIST, CascadeType.MERGE})
-    @JoinTable(
-        name = "foto_laporan_bencana",
-        joinColumns = @JoinColumn(name = "id_laporan_bencana"),
-        inverseJoinColumns = @JoinColumn(name = "id_foto")
-    )
+    @ManyToMany(fetch = FetchType.LAZY, cascade = { CascadeType.PERSIST, CascadeType.MERGE })
+    @JoinTable(name = "foto_laporan_bencana", joinColumns = @JoinColumn(name = "id_laporan_bencana"), inverseJoinColumns = @JoinColumn(name = "id_foto"))
     @Builder.Default
     private Set<Foto> fotoSet = new HashSet<>();
 }

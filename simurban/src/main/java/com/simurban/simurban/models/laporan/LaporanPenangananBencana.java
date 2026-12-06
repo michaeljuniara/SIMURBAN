@@ -19,8 +19,8 @@ import jakarta.persistence.*;
 @AllArgsConstructor
 @Builder
 public class LaporanPenangananBencana {
-    
-    @Id 
+
+    @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_laporan_penanganan_bencana")
     private Integer id_laporan_penanganan_bencana;
@@ -31,11 +31,11 @@ public class LaporanPenangananBencana {
     private LaporanBencana laporanBencana;
 
     @NotNull
-    @ManyToOne (optional=false,fetch = FetchType.LAZY)
+    @ManyToOne(optional = false, fetch = FetchType.LAZY)
     @JoinColumn(name = "id_petugas", nullable = false)
     private Petugas petugas;
 
-    @NotNull 
+    @NotNull
     @Column(name = "tanggal", nullable = false, columnDefinition = "DATE")
     @Builder.Default
     private LocalDate tanggal = LocalDate.now();
@@ -62,12 +62,8 @@ public class LaporanPenangananBencana {
     @Builder.Default
     private Integer korban_hilang = 0;
 
-    @ManyToMany(fetch = FetchType.LAZY, cascade = {CascadeType.PERSIST, CascadeType.MERGE})
-    @JoinTable(
-            name = "foto_penanganan_bencana",
-            joinColumns = @JoinColumn(name = "id_laporan_penanganan_bencana"),
-            inverseJoinColumns = @JoinColumn(name = "id_foto")
-    )
+    @ManyToMany(fetch = FetchType.LAZY, cascade = { CascadeType.PERSIST, CascadeType.MERGE })
+    @JoinTable(name = "foto_penanganan_bencana", joinColumns = @JoinColumn(name = "id_laporan_penanganan_bencana"), inverseJoinColumns = @JoinColumn(name = "id_foto"))
     @Builder.Default
     private Set<Foto> fotoSet = new HashSet<>();
 }
