@@ -12,7 +12,7 @@ import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
 
 import com.simurban.simurban.models.enums.*;
-import com.simurban.simurban.model.foto.Foto;
+import com.simurban.simurban.models.foto.Foto;
 import com.simurban.simurban.models.orang.*;
 import com.simurban.simurban.models.wilayah.Desa;
 

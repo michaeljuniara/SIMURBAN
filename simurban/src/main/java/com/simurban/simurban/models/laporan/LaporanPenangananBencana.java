@@ -3,7 +3,8 @@ package com.simurban.simurban.models.laporan;
 import java.time.LocalDate;
 import java.util.HashSet;
 import java.util.Set;
-import com.simurban.simurban.model.foto.Foto;
+
+import com.simurban.simurban.models.foto.Foto;
 import com.simurban.simurban.models.orang.Petugas;
 
 import jakarta.validation.constraints.*;

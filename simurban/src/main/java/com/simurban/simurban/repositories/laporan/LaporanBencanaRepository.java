@@ -31,6 +31,6 @@ public interface LaporanBencanaRepository extends JpaRepository<LaporanBencana, 
 
     @Query("SELECT COUNT(l) > 0 FROM LaporanBencana l WHERE l.id_desa.id_desa = :idDesa AND l.tipe = :tipe AND l.status_laporan IN :statuses")
     boolean existsLaporanAktifDiDesaDanTipe(@Param("idDesa") String idDesa,
-            @Param("tipe") TipeBencana tipe,
-            @Param("statuses") List<StatusLaporan> statuses);
+                                            @Param("tipe") TipeBencana tipe,
+                                            @Param("statuses") List<StatusLaporan> statuses);
 }

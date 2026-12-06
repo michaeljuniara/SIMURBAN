@@ -1,4 +1,4 @@
-package com.simurban.simurban.model.foto;
+package com.simurban.simurban.models.foto;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.*;

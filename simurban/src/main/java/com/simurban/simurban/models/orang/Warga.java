@@ -1,7 +1,5 @@
 package com.simurban.simurban.models.orang;
 
-import com.simurban.simurban.models.enums.StatusKeaktifan;
-
 import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
 import lombok.*;

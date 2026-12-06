@@ -1,11 +1,5 @@
 package com.simurban.simurban.models.laporan;
 
-import com.simurban.simurban.models.enums.StatusPengumuman;
-import com.simurban.simurban.models.orang.Petugas;
-
-import com.simurban.simurban.models.enums.StatusPengumuman;
-import com.simurban.simurban.model.foto.Foto;
-import com.simurban.simurban.models.orang.Petugas;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
 import java.time.LocalDate;
@@ -14,6 +8,10 @@ import java.util.Set;
 
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
+
+import com.simurban.simurban.models.enums.StatusPengumuman;
+import com.simurban.simurban.models.foto.Foto;
+import com.simurban.simurban.models.orang.Petugas;
 
 import lombok.*;
 
