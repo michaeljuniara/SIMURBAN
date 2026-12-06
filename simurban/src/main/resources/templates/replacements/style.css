@@ -378,6 +378,10 @@ textarea{
     }
 }
 
+.detail-action-container{
+    display: flex;
+    justify-content: flex-end;
+}
 
 /* ================= PROFIL ===============*/
 .profile-information{
