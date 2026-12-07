@@ -4,8 +4,8 @@ import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
 import lombok.*;
 
-import org.hibernate.annotations.JdbcTypeCode;
-import org.hibernate.type.SqlTypes;
+import org.hibernate.annotations.JdbcType;
+import org.hibernate.dialect.type.PostgreSQLEnumJdbcType;
 
 import com.simurban.simurban.models.enums.StatusKeaktifan;
 
@@ -45,7 +45,7 @@ public class Petugas {
 
     @NotNull
     @Enumerated(EnumType.STRING)
-    @JdbcTypeCode(SqlTypes.NAMED_ENUM)
+    @JdbcType(PostgreSQLEnumJdbcType.class)
     @Column(name = "status_keaktifan", nullable = false, columnDefinition = "status_keaktifan_enum")
     @Builder.Default
     private StatusKeaktifan status_keaktifan = StatusKeaktifan.aktif;

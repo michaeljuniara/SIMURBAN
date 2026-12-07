@@ -4,7 +4,9 @@ import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
 import lombok.*;
 
+import org.hibernate.annotations.JdbcType;
 import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.dialect.type.PostgreSQLEnumJdbcType;
 import org.hibernate.type.SqlTypes;
 
 import com.simurban.simurban.models.enums.StatusKeaktifan;
@@ -20,6 +22,7 @@ public class Warga {
     @Id
     @NotBlank
     @Size(min = 16, max = 16)
+    @JdbcTypeCode(SqlTypes.CHAR)
     @Pattern(regexp = "^[0-9]{16}$", message = "NIK harus terdiri dari 16 digit angka")
     @Column(name = "nik", length = 16, columnDefinition = "CHAR(16)")
     private String nik;
@@ -47,7 +50,7 @@ public class Warga {
 
     @NotNull
     @Enumerated(EnumType.STRING)
-    @JdbcTypeCode(SqlTypes.NAMED_ENUM)
+    @JdbcType(PostgreSQLEnumJdbcType.class)
     @Column(name = "status_keaktifan", nullable = false, columnDefinition = "status_keaktifan_enum")
     @Builder.Default
     private StatusKeaktifan status_keaktifan = StatusKeaktifan.aktif;

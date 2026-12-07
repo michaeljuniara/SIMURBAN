@@ -1,5 +1,8 @@
 package com.simurban.simurban.models.wilayah;
 
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
+
 import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
 import lombok.*;
@@ -15,6 +18,7 @@ public class Kabupaten {
     @Id
     @NotBlank   
     @Size (min = 6, max = 6)
+    @JdbcTypeCode(SqlTypes.CHAR)
     @Column(name = "id_kabupaten", length = 6, columnDefinition = "CHAR(6)")
     private String id_kabupaten;
 

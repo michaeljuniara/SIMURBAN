@@ -9,19 +9,20 @@ import com.simurban.simurban.models.orang.Petugas;
 import com.simurban.simurban.repositories.laporan.LaporanBencanaRepository;
 import com.simurban.simurban.repositories.laporan.LaporanPenangananBencanaRepository;
 import com.simurban.simurban.repositories.orang.PetugasRepository;
-
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.time.LocalDate;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
-public class LaporanPenangananService {
+public class LaporanPenangananBencanaService {
 
     private final LaporanPenangananBencanaRepository penangananRepository;
     private final LaporanBencanaRepository laporanBencanaRepository;
@@ -126,5 +127,17 @@ public class LaporanPenangananService {
             throw new RuntimeException("Akun petugas sedang dinonaktifkan");
         }
         return petugas;
+    }
+    @Transactional(readOnly = true)
+    public Map<String, Long> ambilTotalKorbanHilangPerProvinsi() {
+        List<Object[]> rows = penangananRepository.sumKorbanHilangTerverifikasiPerProvinsi();
+        Map<String, Long> hasil = new HashMap<>();
+
+        for (Object[] row : rows) {
+            String idProvinsi = (String) row[0];
+            Long totalHilang = ((Number) row[1]).longValue();
+            hasil.put(idProvinsi, totalHilang);
+        }
+        return hasil;
     }
 }
