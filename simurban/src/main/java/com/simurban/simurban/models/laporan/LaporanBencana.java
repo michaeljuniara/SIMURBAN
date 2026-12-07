@@ -8,9 +8,8 @@ import java.time.LocalTime;
 import java.util.HashSet;
 import java.util.Set;
 
-import org.hibernate.annotations.JdbcTypeCode;
-import org.hibernate.type.SqlTypes;
-
+import org.hibernate.annotations.JdbcType;
+import org.hibernate.dialect.type.PostgreSQLEnumJdbcType;
 import com.simurban.simurban.models.enums.*;
 import com.simurban.simurban.models.foto.Foto;
 import com.simurban.simurban.models.orang.*;
@@ -46,7 +45,7 @@ public class LaporanBencana {
 
     @NotNull
     @Enumerated(EnumType.STRING)
-    @JdbcTypeCode(SqlTypes.NAMED_ENUM)
+    @JdbcType(PostgreSQLEnumJdbcType.class)
     @Column(name = "tipe", nullable = false, columnDefinition = "tipe_bencana_enum")
     private TipeBencana tipe;
 
@@ -56,13 +55,13 @@ public class LaporanBencana {
 
     @NotNull
     @Enumerated(EnumType.STRING)
-    @JdbcTypeCode(SqlTypes.NAMED_ENUM)
+    @JdbcType(PostgreSQLEnumJdbcType.class)
     @Column(name = "tingkat_keparahan", nullable = false, columnDefinition = "tingkat_keparahan_enum")
     private TingkatKeparahanBencana tingkat_keparahan;
 
     @NotNull
     @Enumerated(EnumType.STRING)
-    @JdbcTypeCode(SqlTypes.NAMED_ENUM)
+    @JdbcType(PostgreSQLEnumJdbcType.class)
     @Column(name = "status_laporan", nullable = false, columnDefinition = "status_laporan_enum")
     @Builder.Default
     private StatusLaporan status_laporan = StatusLaporan.dikirim;

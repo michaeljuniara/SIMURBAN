@@ -6,8 +6,8 @@ import java.time.LocalDate;
 import java.util.HashSet;
 import java.util.Set;
 
-import org.hibernate.annotations.JdbcTypeCode;
-import org.hibernate.type.SqlTypes;
+import org.hibernate.annotations.JdbcType;
+import org.hibernate.dialect.type.PostgreSQLEnumJdbcType;
 
 import com.simurban.simurban.models.enums.StatusPengumuman;
 import com.simurban.simurban.models.foto.Foto;
@@ -45,7 +45,7 @@ public class Pengumuman {
 
     @NotNull
     @Enumerated(EnumType.STRING)
-    @JdbcTypeCode(SqlTypes.NAMED_ENUM)
+    @JdbcType(PostgreSQLEnumJdbcType.class)
     @Column(name = "status_pengumuman", nullable = false, columnDefinition = "status_pengumuman_enum")
     @Builder.Default
     private StatusPengumuman status_pengumuman = StatusPengumuman.aktif;

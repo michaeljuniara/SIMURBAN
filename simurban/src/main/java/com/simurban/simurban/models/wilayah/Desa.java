@@ -1,5 +1,8 @@
 package com.simurban.simurban.models.wilayah;
 
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
+
 import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
 import lombok.*;
@@ -15,6 +18,7 @@ public class Desa {
     @Id
     @NotBlank
     @Size (min = 13, max = 13)
+    @JdbcTypeCode(SqlTypes.CHAR)
     @Column(name = "id_desa", length = 13, columnDefinition = "CHAR(13)")
     private String id_desa;
 

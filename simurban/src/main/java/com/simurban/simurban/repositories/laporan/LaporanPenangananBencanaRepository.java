@@ -22,4 +22,16 @@ public interface LaporanPenangananBencanaRepository extends JpaRepository<Lapora
     List<LaporanPenangananBencana> findByIdPetugas(@Param("idPetugas") Integer idPetugas);
 
     List<LaporanPenangananBencana> findAllByOrderByTanggalDesc();
+
+    @Query(value = """
+            SELECT k.id_provinsi, COALESCE(SUM(lpb.korban_hilang), 0)
+            FROM laporan_penanganan_bencana lpb
+            JOIN laporan_bencana lb ON lb.id_laporan_bencana = lpb.id_laporan_bencana
+            JOIN desa d ON d.id_desa = lb.id_desa
+            JOIN kecamatan kec ON kec.id_kecamatan = d.id_kecamatan
+            JOIN kabupaten k ON k.id_kabupaten = kec.id_kabupaten
+            WHERE lb.status_laporan = CAST('terverifikasi' AS status_laporan_enum)
+            GROUP BY k.id_provinsi
+            """, nativeQuery = true)
+    List<Object[]> sumKorbanHilangTerverifikasiPerProvinsi();
 }

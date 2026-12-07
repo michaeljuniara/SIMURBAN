@@ -2,13 +2,23 @@ package com.simurban.simurban.controller;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.ui.Model;
+import com.simurban.simurban.services.LaporanPenangananBencanaService;
+    
 
 @Controller
 public class PetugasController {
 
-    @GetMapping("/petugas")
-    public String petugas() {
-        return "petugas/Beranda";
+    private final LaporanPenangananBencanaService laporanPenangananService;
+
+    public PetugasController(LaporanPenangananBencanaService laporanPenangananService) {
+        this.laporanPenangananService = laporanPenangananService;
+    }
+
+    @GetMapping("/petugas/beranda")
+    public String berandaPetugas(Model model) {
+        model.addAttribute("korbanHilangMap", laporanPenangananService.ambilTotalKorbanHilangPerProvinsi());
+        return "petugas/beranda";
     }
 
     @GetMapping("/petugas/laporan-bencana")
