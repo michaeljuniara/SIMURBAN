@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Daftar Petugas</title>
+    <link rel="stylesheet" th:href="@{/css/Beranda.css}">
+    <link rel="stylesheet" th:href="@{/css/DaftarAkun.css}">
+</head>
+
+<body>
+
+    <header id="navbar">
+        <div id="navbar-isi">
+            <div id="brand-grup">
+                <span id="logo">SIMURBAN</span>
+            </div>
+
+            <a th:href="@{/Profile.html}" id="tombol-profil" aria-label="Profil Pengguna">
+                <img th:src="@{/img/Profile-icon.png}" alt="Profil">
+            </a>
+        </div>
+    </header>
+
+    <main id="container-utama">
+        <nav id="menu-navigasi">
+            <a th:href="@{/admin/daftar-akun-warga}" class="tombol-menu">
+                <span>Daftar Akun Warga</span>
+            </a>
+            <a th:href="@{/admin/daftar-akun-petugas}" class="tombol-menu" id="tombol-menu-aktif">
+                <span>Daftar Akun Petugas</span>
+            </a>
+        </nav>
+
+        <section id="container">
+            <div id="header">
+                <div id="judul-grup">
+                    <h1>Daftar Akun Petugas</h1>
+                </div>
+            </div>
+
+            <div id="ringkasan">
+                <div id="stat-total">
+                    <span id="label-stat-total">Total Petugas</span>
+                    <strong id="angka-stat-total">4</strong>
+                </div>
+                <div id="stat-aktif">
+                    <span id="label-stat-aktif">Status Aktif</span>
+                    <strong id="angka-stat-aktif">3</strong>
+                </div>
+                <div id="stat-nonaktif">
+                    <span id="label-stat-nonaktif">Status Nonaktif</span>
+                    <strong id="angka-stat-nonaktif">1</strong>
+                </div>
+            </div>
+
+            <div id="pembungkus-tabel">
+                <table id="tabel">
+                    <thead>
+                        <tr>
+                            <th>Petugas</th>
+                            <th>Email</th>
+                            <th>Status</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="akun">
+                            <td>
+                                <div class="profil">
+                                    <span class="avatar">BS</span>
+                                    <div>
+                                        <p class="nama">Budi Santoso</p>
+                                        <span class="email">budi.santoso@simurban.id</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>3273011205950001</td>
+                            <td><span class="status-aktif">Aktif</span></td>
+                            <td>
+                                <div>
+                                    <a href="Profil.html" class="detail">Detail</a>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <tr class="akun">
+                            <td>
+                                <div class="profil">
+                                    <span class="avatar">SA</span>
+                                    <div>
+                                        <p class="nama">Siti Aminah</p>
+                                        <span class="email">siti.aminah@simurban.id</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>3174022108960004</td>
+                            <td><span class="status-aktif">Aktif</span></td>
+                            <td>
+                                <div>
+                                    <a href="Profil.html" class="detail">Detail</a>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <tr class="akun">
+                            <td>
+                                <div class="profil">
+                                    <span class="avatar">AW</span>
+                                    <div>
+                                        <p class="nama">Andi Wijaya</p>
+                                        <span class="email">andi.wijaya@simurban.id</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>3578031503940002</td>
+                            <td><span class="status-aktif">Aktif</span></td>
+                            <td>
+                                <div>
+                                    <a href="Profil.html" class="detail">Detail</a>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <tr class="akun">
+                            <td>
+                                <div class="profil">
+                                    <span class="avatar">RK</span>
+                                    <div>
+                                        <p class="nama">Rina Kusuma</p>
+                                        <span class="email">rina.kusuma@simurban.id</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>3471040911970003</td>
+                            <td><span class="status-nonaktif">Nonaktif</span></td>
+                            <td>
+                                <div>
+                                    <a href="Profil.html" class="detail">Detail</a>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="footer">
+                <a th:href="@{/admin}" id="button-kembali">&larr; Kembali</a>
+                <span id="info-jumlah">Menampilkan 4 akun petugas</span>
+            </div>
+        </section>
+    </main>
+
+</body>
+
+</html>

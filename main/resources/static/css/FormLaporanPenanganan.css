@@ -1,0 +1,271 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #F5F4F0;
+    color: #18181B;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.5;
+    min-height: 100vh;
+}
+
+/* Navbar Atas */
+#navbar {
+    background-color: #ffffff;
+    border-bottom: 1px solid #e4e4e7;
+    padding: 14px 24px;
+}
+
+#navbar-isi {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#brand-grup {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+#ikon-brand {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background-color: #65558f;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+}
+#logo {
+    font-size: 20px;
+    font-weight: 400;
+    letter-spacing: 0.5px;
+    color: #18181b;
+}
+
+#tombol-profil {
+    display: grid;
+    place-items: center;
+    text-decoration: none;
+    cursor: pointer;
+    padding: 6px;
+    border-radius: 10px;
+    border: 1px solid #e4e4e7;
+    background-color: #ffffff;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+#tombol-profil:hover {
+    background-color: #f4f2f7;
+    border-color: #d5cfe0;
+}
+
+#tombol-profil img {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+    display: block;
+}
+
+
+/* Container Utama Form */
+#container-utama {
+    padding: 40px 16px;
+    display: flex;
+    justify-content: center;
+}
+
+#kartu-form {
+    background-color: #FFFFFF;
+    border: 1px solid #E5E4DF;
+    border-radius: 18px;
+    width: 100%;
+    max-width: 560px;
+    padding: 32px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+}
+
+/* Header Kartu */
+#header-form {
+    padding-bottom: 20px;
+    border-bottom: 1px solid #E5E4DF;
+    margin-bottom: 24px;
+}
+
+#judul-form {
+    font-size: 22px;
+    font-weight: 700;
+    color: #111827;
+    margin-bottom: 4px;
+}
+
+#subjudul-form {
+    font-size: 13.5px;
+    color: #52525B;
+}
+
+/* Elemen Form */
+#form-penanganan {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.grup-input {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.label-input {
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: #52525B;
+    text-transform: uppercase;
+}
+
+.kontrol-input {
+    width: 100%;
+    background-color: #FFFFFF;
+    border: 1px solid #DCDAD3;
+    border-radius: 10px;
+    padding: 11px 14px;
+    font-size: 14px;
+    color: #18181B;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.kontrol-input::placeholder {
+    color: #71717A;
+}
+
+.kontrol-input:focus {
+    border-color: #5B4FB8;
+    box-shadow: 0 0 0 3px rgba(91, 79, 184, 0.12);
+}
+
+/* Custom Select */
+select.kontrol-input {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2352525B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 40px;
+    cursor: pointer;
+}
+
+/* Baris Dua Kolom (Tanggal & Jam) */
+#baris-waktu {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+/* Textarea Kronologi */
+textarea.kontrol-input {
+    min-height: 110px;
+    resize: vertical;
+}
+
+/* Kotak Unggah Foto Pendukung */
+#area-unggah {
+    background-color: #F3F1FB;
+    border: 1.5px dashed #CFC9F0;
+    border-radius: 12px;
+    padding: 24px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    text-align: center;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+#area-unggah:hover {
+    background-color: #ECE8F9;
+    border-color: #5B4FB8;
+}
+
+#ikon-unggah {
+    color: #3F3D56;
+    width: 24px;
+    height: 24px;
+}
+
+#teks-unggah {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: #27272A;
+}
+
+#input-file {
+    display: none;
+}
+
+/* Footer Tombol */
+#footer-form {
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid #E5E4DF;
+    display: flex;
+    gap: 12px;
+}
+
+#button-batal {
+    flex: 0 0 110px;
+    background-color: #FFFFFF;
+    border: 1px solid #DCDAD3;
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #18181B;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+#button-batal:hover {
+    background-color: #F9F9F7;
+}
+
+#button-kirim {
+    flex: 1;
+    background-color: #5B4FB8;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 20px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #FFFFFF;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+    text-decoration: none;
+    text-align: center;
+}
+
+#button-kirim:hover {
+    background-color: #4C40A3;
+}
+
+@media (max-width: 520px) {
+    #kartu-form {
+        padding: 24px 20px;
+    }
+
+    #baris-waktu {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pengumuman</title>
+    <link rel="stylesheet" th:href="@{/css/Pengumuman.css}">
+</head>
+
+<body>
+
+    <header id="navbar">
+        <div id="navbar-isi">
+            <div id="brand-grup">
+                <a href="Beranda.html">
+                    <span id="logo">SIMURBAN</span>
+                </a>
+            </div>
+
+            <!-- <a href="Beranda.html" id="tombol-beranda">Beranda</a> -->
+            <a href="#popup-login" id="tombol-profil" aria-label="Profil Pengguna">
+                <img th:src="@{/img/Profile-icon.png}" alt="Profil">
+            </a>
+        </div>
+    </header>
+
+    <main id="container-pengumuman">
+        <nav id="menu-navigasi">
+            <a th:href="@{/petugas/laporan-bencana}" id="tombol-menu-verifikasi">Laporan Bencana</a>
+            <a th:href="@{/petugas/pengumuman}" id="tombol-menu-aktif">Pengumuman</a>
+            <a th:href="@{/petugas/laporan-terverifikasi}" id="tombol-menu-pengumuman">Laporan Terverifikasi</a>
+            <a th:href="@{/petugas/laporan-penanganan}" id="tombol-menu-penanganan">Laporan Penanganan</a>
+        </nav>
+
+        <div id="header-pengumuman">
+            <div id="judul-pengumuman">
+                <h1>Pengumuman</h1>
+            </div>
+            <button type="button" id="buat-pengumuman">Buat Pengumuman</button>
+
+
+
+            <article id="berita-utama">
+                <div id="gambar-utama">
+
+                </div>
+
+                <div id="isi-utama">
+                    <div id="meta-berita">
+
+                        <span id="tanggal-berita">23 November 2026</span>
+                    </div>
+
+                    <h2>Kebakaran Hutan</h2>
+
+                    <p id="ringkasan-utama">
+                        Lorem ipsum teks pengisi berita utama mengenai kejadian kebakaran hutan di wilayah Jakarta.
+                        Paragraf
+                        ini berfungsi sebagai contoh isi artikel untuk menampilkan ringkasan kronologi kejadian, langkah
+                        penanganan awal, serta imbauan resmi bagi warga di sekitar lokasi terdampak.
+                    </p>
+
+                    <a href="#" id="baca-selengkapnya">Baca Selengkapnya &rarr;</a>
+                </div>
+            </article>
+
+        </div>
+
+        <footer id="footer-pengumuman">
+            <a href="/" id="button-kembali">&larr; Kembali</a>
+        </footer>
+    </main>
+
+</body>
+
+</html>
