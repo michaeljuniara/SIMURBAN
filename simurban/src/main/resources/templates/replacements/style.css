@@ -170,7 +170,7 @@ textarea{
     border-radius: 0.4vw;
     font-family: var(--content-font);
     padding: 0.5vh;
-    justify-content: space-between;
+    justify-content:space-between;
 
     div{
         display: flex;
@@ -182,8 +182,13 @@ textarea{
         display: flex;
         /* width: 4vw; */
         /* max-width: fit-content; */
+        justify-self: flex-end;
     }
     
+    .date-verified{
+        
+        font-weight: bold;
+    }
 }
 
 .button-h{
@@ -295,6 +300,7 @@ textarea{
 
 
 /* =========================== INDEX =======================*/
+/* TODO: jujur salah nama, mungkin akan direfactor menjadi .entry-container */
 .pagination-container{
     display: flex;
     /* max-width: fit-content; */
