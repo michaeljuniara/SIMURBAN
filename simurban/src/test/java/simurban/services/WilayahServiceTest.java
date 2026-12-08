@@ -19,7 +19,7 @@ class WilayahServiceTest {
     @Test void simpanProvinsi_trimInputDanMemanggilSave() {
         when(provinsi.save(any(Provinsi.class))).thenAnswer(i->i.getArgument(0));
         Provinsi p=service.simpanProvinsi(" 32 "," Jawa Barat ");
-        assertEquals("32",p.getId_provinsi()); assertEquals("Jawa Barat",p.getNama());
+        assertEquals("32",p.getIdProvinsi()); assertEquals("Jawa Barat",p.getNama());
     }
     @Test void simpanKabupaten_provinsiTidakAdaGagal() {
         when(provinsi.findById("99")).thenReturn(Optional.empty());
@@ -27,7 +27,7 @@ class WilayahServiceTest {
         verify(kabupaten,never()).save(any());
     }
     @Test void simpanKabupaten_provinsiAdaBerhasil() {
-        Provinsi p=Provinsi.builder().id_provinsi("32").nama("Jawa Barat").build();
+        Provinsi p=Provinsi.builder().idProvinsi("32").nama("Jawa Barat").build();
         when(provinsi.findById("32")).thenReturn(Optional.of(p));
         when(kabupaten.save(any(Kabupaten.class))).thenAnswer(i->i.getArgument(0));
         Kabupaten k=service.simpanKabupaten("320101","32"," Kab A ");

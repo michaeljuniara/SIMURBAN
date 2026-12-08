@@ -12,26 +12,26 @@ import java.util.Optional;
 @Repository
 public interface LaporanPenangananBencanaRepository extends JpaRepository<LaporanPenangananBencana, Integer> {
 
-    @Query("SELECT p FROM LaporanPenangananBencana p WHERE p.laporanBencana.id_laporan_bencana = :idLaporan")
+    @Query("SELECT p FROM LaporanPenangananBencana p WHERE p.laporanBencana.idLaporanBencana = :idLaporan")
     Optional<LaporanPenangananBencana> findByIdLaporanBencana(@Param("idLaporan") Integer idLaporan);
 
-    @Query("SELECT COUNT(p) > 0 FROM LaporanPenangananBencana p WHERE p.laporanBencana.id_laporan_bencana = :idLaporan")
+    @Query("SELECT COUNT(p) > 0 FROM LaporanPenangananBencana p WHERE p.laporanBencana.idLaporanBencana = :idLaporan")
     boolean existsByIdLaporanBencana(@Param("idLaporan") Integer idLaporan);
 
-    @Query("SELECT p FROM LaporanPenangananBencana p WHERE p.petugas.id_petugas = :idPetugas ORDER BY p.tanggal DESC")
+    @Query("SELECT p FROM LaporanPenangananBencana p WHERE p.petugas.idPetugas = :idPetugas ORDER BY p.tanggal DESC")
     List<LaporanPenangananBencana> findByIdPetugas(@Param("idPetugas") Integer idPetugas);
 
     List<LaporanPenangananBencana> findAllByOrderByTanggalDesc();
 
     @Query(value = """
-            SELECT k.id_provinsi, COALESCE(SUM(lpb.korban_hilang), 0)
-            FROM laporan_penanganan_bencana lpb
-            JOIN laporan_bencana lb ON lb.id_laporan_bencana = lpb.id_laporan_bencana
-            JOIN desa d ON d.id_desa = lb.id_desa
-            JOIN kecamatan kec ON kec.id_kecamatan = d.id_kecamatan
-            JOIN kabupaten k ON k.id_kabupaten = kec.id_kabupaten
-            WHERE lb.status_laporan = CAST('terverifikasi' AS status_laporan_enum)
-            GROUP BY k.id_provinsi
+            SELECT k.idProvinsi, COALESCE(SUM(lpb.korbanHilang), 0)
+            FROM laporanPenangananBencana lpb
+            JOIN laporanBencana lb ON lb.idLaporanBencana = lpb.idLaporanBencana
+            JOIN desa d ON d.idDesa = lb.idDesa
+            JOIN kecamatan kec ON kec.idKecamatan = d.idKecamatan
+            JOIN kabupaten k ON k.idKabupaten = kec.idKabupaten
+            WHERE lb.statusLaporan = CAST('terverifikasi' AS status_laporan_enum)
+            GROUP BY k.idProvinsi
             """, nativeQuery = true)
     List<Object[]> sumKorbanHilangTerverifikasiPerProvinsi();
 }

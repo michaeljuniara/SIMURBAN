@@ -12,10 +12,10 @@ import java.util.List;
 @Repository
 public interface PengumumanRepository extends JpaRepository<Pengumuman, Integer> {
 
-    @Query("SELECT p FROM Pengumuman p WHERE p.status_pengumuman = :status ORDER BY p.tanggal DESC, p.id_pengumuman DESC")
+    @Query("SELECT p FROM Pengumuman p WHERE p.statusPengumuman = :status ORDER BY p.tanggal DESC, p.idPengumuman DESC")
     List<Pengumuman> findByStatusPengumuman(@Param("status") StatusPengumuman status);
 
-    @Query("SELECT p FROM Pengumuman p WHERE p.petugas.id_petugas = :idPetugas ORDER BY p.tanggal DESC")
+    @Query("SELECT p FROM Pengumuman p WHERE p.petugas.idPetugas = :idPetugas ORDER BY p.tanggal DESC")
     List<Pengumuman> findByIdPetugas(@Param("idPetugas") Integer idPetugas);
 
     List<Pengumuman> findAllByOrderByTanggalDesc();

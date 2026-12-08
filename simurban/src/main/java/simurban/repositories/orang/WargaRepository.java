@@ -19,10 +19,9 @@ public interface WargaRepository extends JpaRepository<Warga, String> {
 
     boolean existsByNik(String nik);
 
-    @Query("SELECT COUNT(w) > 0 FROM Warga w WHERE w.no_telepon = :noTelepon")
+    @Query("SELECT COUNT(w) > 0 FROM Warga w WHERE w.noTelepon = :noTelepon")
     boolean existsByNoTelepon(@Param("noTelepon") String noTelepon);
 
-    @Query("SELECT w FROM Warga w WHERE w.status_keaktifan = :status ORDER BY w.nama ASC")
     List<Warga> findByStatusKeaktifan(@Param("status") StatusKeaktifan status);
 
     List<Warga> findAllByOrderByNamaAsc();

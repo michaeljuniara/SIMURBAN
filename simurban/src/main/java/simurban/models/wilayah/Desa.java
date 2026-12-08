@@ -20,7 +20,7 @@ public class Desa {
     @Size (min = 13, max = 13)
     @JdbcTypeCode(SqlTypes.CHAR)
     @Column(name = "id_desa", length = 13, columnDefinition = "CHAR(13)")
-    private String id_desa;
+    private String idDesa;
 
     @NotBlank
     @Size(max = 50)

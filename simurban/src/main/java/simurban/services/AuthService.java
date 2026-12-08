@@ -36,8 +36,8 @@ public class AuthService {
                 .nama(nama.trim())
                 .email(cleanEmail)
                 .password(password)
-                .no_telepon(cleanTelp)
-                .status_keaktifan(StatusKeaktifan.aktif)
+                .noTelepon(cleanTelp)
+                .statusKeaktifan(StatusKeaktifan.aktif)
                 .build();
 
         return wargaRepository.save(wargaBaru);
@@ -50,9 +50,9 @@ public class AuthService {
     }
 
     public boolean isTeleponSudahTerdaftar(String noTelepon) {
-        return adminRepository.findAll().stream().anyMatch(a -> noTelepon.equals(a.getNo_telepon()))
-                || petugasRepository.findAll().stream().anyMatch(p -> noTelepon.equals(p.getNo_telepon()))
-                || wargaRepository.findAll().stream().anyMatch(w -> noTelepon.equals(w.getNo_telepon()));
+        return adminRepository.findAll().stream().anyMatch(a -> noTelepon.equals(a.getNoTelepon()))
+                || petugasRepository.findAll().stream().anyMatch(p -> noTelepon.equals(p.getNoTelepon()))
+                || wargaRepository.findAll().stream().anyMatch(w -> noTelepon.equals(w.getNoTelepon()));
     }
 
     public static String normalisasiTelepon(String noTelepon) {

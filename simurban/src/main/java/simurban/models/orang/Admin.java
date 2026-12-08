@@ -7,9 +7,8 @@ import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 import lombok.*;
 
-
-@Entity 
-@Table (name = "admin")
+@Entity
+@Table(name = "admin")
 @Getter
 @Setter
 @NoArgsConstructor
@@ -19,7 +18,7 @@ public class Admin {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_admin")
-    private Integer id_admin;
+    private Integer idAdmin;
 
     @NotBlank
     @Size(max = 255)
@@ -27,7 +26,7 @@ public class Admin {
     private String nama;
 
     @NotBlank
-    @Email 
+    @Email
     @Size(max = 255)
     @Column(name = "email", length = 255, nullable = false, unique = true, columnDefinition = "VARCHAR(255)")
     private String email;
@@ -40,5 +39,5 @@ public class Admin {
     @Size(max = 15)
     @Pattern(regexp = "^08[0-9]{8,13}$", message = "Nomor telepon harus diawali 08 dan terdiri dari 10-15 digit")
     @Column(name = "no_telepon", length = 15, unique = true, columnDefinition = "VARCHAR(15)")
-    private String no_telepon;
+    private String noTelepon;
 }

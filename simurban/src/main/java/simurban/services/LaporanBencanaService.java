@@ -64,7 +64,7 @@ public class LaporanBencanaService {
         Warga warga = wargaRepository.findByEmail(emailWarga)
                 .orElseThrow(() -> new RuntimeException("Akun warga tidak ditemukan"));
 
-        if (warga.getStatus_keaktifan() != StatusKeaktifan.aktif) {
+        if (warga.getStatusKeaktifan() != StatusKeaktifan.aktif) {
             throw new AccessDeniedException("Akun Anda sedang dinonaktifkan");
         }
 
@@ -73,10 +73,10 @@ public class LaporanBencanaService {
 
         
         boolean adaLaporanAktifSerupa = laporanRepository.findAll().stream()
-                .anyMatch(l -> l.getId_desa().getId_desa().equals(idDesa)
+                .anyMatch(l -> l.getDesa().getIdDesa().equals(idDesa)
                         && l.getTipe() == tipe
-                        && (l.getStatus_laporan() == StatusLaporan.dikirim
-                            || l.getStatus_laporan() == StatusLaporan.terverifikasi));
+                        && (l.getStatusLaporan() == StatusLaporan.dikirim
+                            || l.getStatusLaporan() == StatusLaporan.terverifikasi));
 
         if (adaLaporanAktifSerupa) {
             throw new IllegalStateException(
@@ -87,10 +87,10 @@ public class LaporanBencanaService {
         LaporanBencana laporan = LaporanBencana.builder()
                 .judul(judul.trim())
                 .tipe(tipe)
-                .tingkat_keparahan(tingkatKeparahan)
+                .tingkatKeparahan(tingkatKeparahan)
                 .deskripsi(deskripsi.trim())
-                .nik(warga)
-                .id_desa(desa)
+                .warga(warga)
+                .desa(desa)
                 .build();
 
         List<String> paths = fileStorageService.simpanBanyakFoto(fileFoto, "bencana");
@@ -108,10 +108,10 @@ public class LaporanBencanaService {
                                            String deskripsi, List<MultipartFile> fotoTambahan) {
         LaporanBencana laporan = ambilDetailLaporan(idLaporan);
 
-        if (!laporan.getNik().getEmail().equals(emailWarga)) {
+        if (!laporan.getWarga().getEmail().equals(emailWarga)) {
             throw new AccessDeniedException("Anda tidak berhak mengubah laporan milik warga lain");
         }
-        if (laporan.getStatus_laporan() != StatusLaporan.dikirim) {
+        if (laporan.getStatusLaporan() != StatusLaporan.dikirim) {
             throw new IllegalStateException("Laporan yang sudah diproses tidak dapat diubah");
         }
 
@@ -120,9 +120,9 @@ public class LaporanBencanaService {
 
         laporan.setJudul(judul.trim());
         laporan.setTipe(tipe);
-        laporan.setTingkat_keparahan(tingkatKeparahan);
+        laporan.setTingkatKeparahan(tingkatKeparahan);
         laporan.setDeskripsi(deskripsi.trim());
-        laporan.setId_desa(desa);
+        laporan.setDesa(desa);
 
         List<String> paths = fileStorageService.simpanBanyakFoto(fotoTambahan, "bencana");
         for (String path : paths) {
@@ -136,10 +136,10 @@ public class LaporanBencanaService {
     public void hapusLaporanWarga(Integer idLaporan, String emailWarga) {
         LaporanBencana laporan = ambilDetailLaporan(idLaporan);
 
-        if (!laporan.getNik().getEmail().equals(emailWarga)) {
+        if (!laporan.getWarga().getEmail().equals(emailWarga)) {
             throw new AccessDeniedException("Anda tidak berhak menghapus laporan milik warga lain");
         }
-        if (laporan.getStatus_laporan() != StatusLaporan.dikirim) {
+        if (laporan.getStatusLaporan() != StatusLaporan.dikirim) {
             throw new IllegalStateException("Laporan yang sudah diproses tidak dapat dihapus");
         }
 
@@ -154,12 +154,12 @@ public class LaporanBencanaService {
         LaporanBencana laporan = ambilDetailLaporan(idLaporan);
         Petugas petugas = ambilPetugasAktif(emailPetugas);
 
-        if (laporan.getStatus_laporan() != StatusLaporan.dikirim) {
+        if (laporan.getStatusLaporan() != StatusLaporan.dikirim) {
             throw new IllegalStateException("Hanya laporan berstatus dikirim yang dapat diverifikasi");
         }
 
-        laporan.setStatus_laporan(StatusLaporan.terverifikasi);
-        laporan.setCatatan_penolakan(null);
+        laporan.setStatusLaporan(StatusLaporan.terverifikasi);
+        laporan.setCatatanPenolakan(null);
         laporan.setPetugas(petugas);
         return laporanRepository.save(laporan);
     }
@@ -173,12 +173,12 @@ public class LaporanBencanaService {
         LaporanBencana laporan = ambilDetailLaporan(idLaporan);
         Petugas petugas = ambilPetugasAktif(emailPetugas);
 
-        if (laporan.getStatus_laporan() != StatusLaporan.dikirim) {
+        if (laporan.getStatusLaporan() != StatusLaporan.dikirim) {
             throw new IllegalStateException("Hanya laporan berstatus dikirim yang dapat ditolak");
         }
 
-        laporan.setStatus_laporan(StatusLaporan.ditolak);
-        laporan.setCatatan_penolakan(catatanPenolakan.trim());
+        laporan.setStatusLaporan(StatusLaporan.ditolak);
+        laporan.setCatatanPenolakan(catatanPenolakan.trim());
         laporan.setPetugas(petugas);
         return laporanRepository.save(laporan);
     }
@@ -188,11 +188,11 @@ public class LaporanBencanaService {
         LaporanBencana laporan = ambilDetailLaporan(idLaporan);
         Petugas petugas = ambilPetugasAktif(emailPetugas);
 
-        if (laporan.getStatus_laporan() != StatusLaporan.terverifikasi) {
+        if (laporan.getStatusLaporan() != StatusLaporan.terverifikasi) {
             throw new IllegalStateException("Hanya laporan yang sudah terverifikasi yang dapat ditutup");
         }
 
-        laporan.setStatus_laporan(StatusLaporan.ditutup);
+        laporan.setStatusLaporan(StatusLaporan.ditutup);
         laporan.setPetugas(petugas);
         return laporanRepository.save(laporan);
     }
@@ -200,7 +200,7 @@ public class LaporanBencanaService {
         Petugas petugas = petugasRepository.findByEmail(emailPetugas)
                 .orElseThrow(() -> new RuntimeException("Akun petugas tidak ditemukan"));
 
-        if (petugas.getStatus_keaktifan() != StatusKeaktifan.aktif) {
+        if (petugas.getStatusKeaktifan() != StatusKeaktifan.aktif) {
             throw new RuntimeException("Akun petugas sedang dinonaktifkan");
         }
         return petugas;

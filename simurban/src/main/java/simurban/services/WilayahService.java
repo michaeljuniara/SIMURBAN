@@ -47,7 +47,7 @@ public class WilayahService {
     @Transactional
     public Provinsi simpanProvinsi(String idProvinsi, String nama) {
         Provinsi provinsi = Provinsi.builder()
-                .id_provinsi(idProvinsi.trim())
+                .idProvinsi(idProvinsi.trim())
                 .nama(nama.trim())
                 .build();
         return provinsiRepository.save(provinsi);
@@ -59,7 +59,7 @@ public class WilayahService {
                 .orElseThrow(() -> new RuntimeException("Provinsi tidak ditemukan"));
 
         Kabupaten kabupaten = Kabupaten.builder()
-                .id_kabupaten(idKabupaten.trim())
+                .idKabupaten(idKabupaten.trim())
                 .provinsi(provinsi)
                 .nama(nama.trim())
                 .build();
@@ -72,7 +72,7 @@ public class WilayahService {
                 .orElseThrow(() -> new RuntimeException("Kabupaten tidak ditemukan"));
 
         Kecamatan kecamatan = Kecamatan.builder()
-                .id_kecamatan(idKecamatan.trim())
+                .idKecamatan(idKecamatan.trim())
                 .kabupaten(kabupaten)
                 .nama(nama.trim())
                 .build();
@@ -85,7 +85,7 @@ public class WilayahService {
                 .orElseThrow(() -> new RuntimeException("Kecamatan tidak ditemukan"));
 
         Desa desa = Desa.builder()
-                .id_desa(idDesa.trim())
+                .idDesa(idDesa.trim())
                 .kecamatan(kecamatan)
                 .nama(nama.trim())
                 .build();

@@ -53,7 +53,7 @@ public class PengumumanService {
                 .judul(judul.trim())
                 .tanggal(LocalDate.now())
                 .deskripsi(deskripsi.trim())
-                .status_pengumuman(StatusPengumuman.aktif)
+                .statusPengumuman(StatusPengumuman.aktif)
                 .petugas(petugas)
                 .build();
 
@@ -76,7 +76,7 @@ public class PengumumanService {
         pengumuman.setDeskripsi(deskripsi.trim());
         pengumuman.setPetugas(petugas);
         if (status != null) {
-            pengumuman.setStatus_pengumuman(status);
+            pengumuman.setStatusPengumuman(status);
         }
 
         List<String> paths = fileStorageService.simpanBanyakFoto(fotoTambahan, "pengumuman");
@@ -92,7 +92,7 @@ public class PengumumanService {
                                            StatusPengumuman statusBaru) {
         ambilPetugasAktif(emailPetugas);
         Pengumuman pengumuman = ambilDetailPengumuman(idPengumuman);
-        pengumuman.setStatus_pengumuman(statusBaru);
+        pengumuman.setStatusPengumuman(statusBaru);
         return pengumumanRepository.save(pengumuman);
     }
 
@@ -115,7 +115,7 @@ public class PengumumanService {
         Petugas petugas = petugasRepository.findByEmail(emailPetugas)
                 .orElseThrow(() -> new RuntimeException("Akun petugas tidak ditemukan"));
 
-        if (petugas.getStatus_keaktifan() != StatusKeaktifan.aktif) {
+        if (petugas.getStatusKeaktifan() != StatusKeaktifan.aktif) {
             throw new RuntimeException("Akun petugas sedang dinonaktifkan");
         }
         return petugas;
