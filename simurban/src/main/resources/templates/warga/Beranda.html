@@ -1,57 +1,52 @@
 <!DOCTYPE html>
+<html lang="en">
 
 <head>
-    <title>Beranda</title>
-    <link rel="stylesheet" th:href="@{/css/Beranda.css}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIMURBAN</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
 </head>
 
 <body>
 
-    <header id="navbar">
-        <div id="navbar-isi">
-            <div id="brand-grup">
-                <span id="logo">SIMURBAN</span>
-            </div>
-            <a href="#popup-login" id="tombol-profil" aria-label="Profil Pengguna">
-                <img th:src="@{/img/Profile-icon.png}" alt="Profil">
-            </a>
-        </div>
+    <header>
+        <a id="logo" href="/warga/beranda">
+            SIMURBAN
+        </a>
+
+        <a href="/warga/profil">
+            <img id="acc-icon" th:src="@{/image/account.svg}" alt="Profil">
+        </a>
     </header>
 
-    <main id="container-utama">
-        <nav id="menu-navigasi">
-            <a th:href="@{warga/lapor-bencana}" class="tombol-menu">
-                <span>Lapor Bencana</span>
+    <main>
+        <section class="map-container">
+            <a href="/warga/lapor-bencana" id="report-button">
+                LAPOR BENCANA
             </a>
 
-            <a th:href="@{warga/riwayat-laporan}" class="tombol-menu">
-                <span>Riwayat Laporan</span>
-            </a>
-
-            <a th:href="@{warga/laporan-terverifikasi}" class="tombol-menu">
-                <span>Laporan Terverifikasi</span>
-            </a>
-            
-            <a th:href="@{/pengumuman}" class="tombol-menu">
-                <span>Pengumuman</span>
-            </a>
-        </nav>
-
-        <section id="container">
-            <div id="header">
-                <h2>Peta Keparahan Bencana</h2>
-            </div>
-
-            <div id="frame-peta">
-                <div id="kontrol-zoom">
-                    <button type="button" id="zoom-in" aria-label="Perbesar">+</button>
-                    <button type="button" id="zoom-out" aria-label="Perkecil">&minus;</button>
-                </div>
-                <img th:src="@{/img/map.svg}" alt="Peta Indonesia" id="gambar-peta">
-            </div>
+            <img id="map" th:src="@{/map/map.svg}" alt="Peta Bencana">
         </section>
 
-        <script th:src="@{/js/Beranda.js}"></script>
+
+        <!-- ============= MENU ============================== -->
+        <section class="nav-container">
+
+
+            <a href="/warga/laporan-terverifikasi" class="nav-button">
+                Laporan Terverifikasi
+            </a>
+
+            <a href="/warga/riwayat-laporan" class="nav-button">
+                Riwayat Laporan
+            </a>
+            <a href="/warga/pengumuman" class="nav-button">
+                Pengumuman
+            </a>
+        </section>
+    </main>
+
 </body>
 
 </html>

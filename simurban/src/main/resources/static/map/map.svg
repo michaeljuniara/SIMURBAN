@@ -84,73 +84,73 @@
   </circle>
  </g>
  <g id="label_points">
-  <circle class="North Kalimantan" cx="467.7" cy="70" id_provinsi="65">
+  <circle class="North Kalimantan" cx="467.7" cy="70" id="IDKU">
   </circle>
-  <circle class="Nusa Tenggara Timur" cx="560.4" cy="306" id_provinsi="53">
+  <circle class="Nusa Tenggara Timur" cx="560.4" cy="306" id="IDNT">
   </circle>
-  <circle class="Kalimantan Barat" cx="357" cy="139.9" id_provinsi="61">
+  <circle class="Kalimantan Barat" cx="357" cy="139.9" id="IDKB">
   </circle>
-  <circle class="Papua" cx="919.8" cy="213.1" id_provinsi="91">
+  <circle class="Papua" cx="919.8" cy="213.1" id="IDPA">
   </circle>
-  <circle class="Jawa Timur" cx="384.3" cy="284.9" id_provinsi="35">
+  <circle class="Jawa Timur" cx="384.3" cy="284.9" id="IDJI">
   </circle>
-  <circle class="Maluku" cx="728.9" cy="194.2" id_provinsi="81">
+  <circle class="Maluku" cx="728.9" cy="194.2" id="IDMA">
   </circle>
-  <circle class="Nusa Tenggara Barat" cx="487.1" cy="307.5" id_provinsi="52">
+  <circle class="Nusa Tenggara Barat" cx="487.1" cy="307.5" id="IDNB">
   </circle>
-  <circle class="Sulawesi Selatan" cx="538.9" cy="205.5" id_provinsi="73">
+  <circle class="Sulawesi Selatan" cx="538.9" cy="205.5" id="IDSN">
   </circle>
-  <circle class="Jawa Tengah" cx="338.4" cy="279.8" id_provinsi="33">
+  <circle class="Jawa Tengah" cx="338.4" cy="279.8" id="IDJT">
   </circle>
-  <circle class="Jawa Barat" cx="294.6" cy="270.4" id_provinsi="32">
+  <circle class="Jawa Barat" cx="294.6" cy="270.4" id="IDJB">
   </circle>
-  <circle class="Jakarta Raya" cx="279.6" cy="257" id_provinsi="31">
+  <circle class="Jakarta Raya" cx="279.6" cy="257" id="IDJK">
   </circle>
-  <circle class="Banten" cx="265" cy="262" id_provinsi="36">
+  <circle class="Banten" cx="265" cy="262" id="IDBT">
   </circle>
-  <circle class="Yogyakarta" cx="350.1" cy="290.6" id_provinsi="34">
+  <circle class="Yogyakarta" cx="350.1" cy="290.6" id="IDYO">
   </circle>
-  <circle class="Sulawesi Tenggara" cx="572.9" cy="203.6" id_provinsi="74">
+  <circle class="Sulawesi Tenggara" cx="572.9" cy="203.6" id="IDSG">
   </circle>
-  <circle class="Papua Barat" cx="792.6" cy="160.1" id_provinsi="92">
+  <circle class="Papua Barat" cx="792.6" cy="160.1" id="IDPB">
   </circle>
-  <circle class="Sulawesi Tengah" cx="571.3" cy="161" id_provinsi="72">
+  <circle class="Sulawesi Tengah" cx="571.3" cy="161" id="IDST">
   </circle>
-  <circle class="Maluku Utara" cx="693.2" cy="106" id_provinsi="82">
+  <circle class="Maluku Utara" cx="693.2" cy="106" id="IDMU">
   </circle>
-  <circle class="Kepulauan Riau" cx="306.5" cy="55.3" id_provinsi="21">
+  <circle class="Kepulauan Riau" cx="306.5" cy="55.3" id="IDKR">
   </circle>
-  <circle class="Riau" cx="176.1" cy="125.2" id_provinsi="14">
+  <circle class="Riau" cx="176.1" cy="125.2" id="IDRI">
   </circle>
-  <circle class="Gorontalo" cx="586.7" cy="118.9" id_provinsi="75">
+  <circle class="Gorontalo" cx="586.7" cy="118.9" id="IDGO">
   </circle>
-  <circle class="Sulawesi Utara" cx="624.1" cy="120" id_provinsi="71">
+  <circle class="Sulawesi Utara" cx="624.1" cy="120" id="IDSA">
   </circle>
-  <circle class="Sulawesi Barat" cx="524.1" cy="190.8" id_provinsi="76">
+  <circle class="Sulawesi Barat" cx="524.1" cy="190.8" id="IDSR">
   </circle>
-  <circle class="Jambi" cx="199.1" cy="167.3" id_provinsi="15">
+  <circle class="Jambi" cx="199.1" cy="167.3" id="IDJA">
   </circle>
-  <circle class="Sumatera Selatan" cx="223" cy="204.1" id_provinsi="16">
+  <circle class="Sumatera Selatan" cx="223" cy="204.1" id="IDSS">
   </circle>
-  <circle class="Lampung" cx="243.9" cy="229.4" id_provinsi="18">
+  <circle class="Lampung" cx="243.9" cy="229.4" id="IDLA">
   </circle>
-  <circle class="Bengkulu" cx="193.8" cy="204.9" id_provinsi="17">
+  <circle class="Bengkulu" cx="193.8" cy="204.9" id="IDBE">
   </circle>
-  <circle class="Sumatera Barat" cx="160.4" cy="151.3" id_provinsi="13">
+  <circle class="Sumatera Barat" cx="160.4" cy="151.3" id="IDSB">
   </circle>
-  <circle class="Sumatera Utara" cx="126.7" cy="83.9" id_provinsi="12">
+  <circle class="Sumatera Utara" cx="126.7" cy="83.9" id="IDSU">
   </circle>
-  <circle class="Aceh" cx="82.9" cy="45.8" id_provinsi="11">
+  <circle class="Aceh" cx="82.9" cy="45.8" id="IDAC">
   </circle>
-  <circle class="Kalimantan Tengah" cx="410.5" cy="168.6" id_provinsi="62">
+  <circle class="Kalimantan Tengah" cx="410.5" cy="168.6" id="IDKT">
   </circle>
-  <circle class="Kalimantan Selatan" cx="448.7" cy="193.7" id_provinsi="63">
+  <circle class="Kalimantan Selatan" cx="448.7" cy="193.7" id="IDKS">
   </circle>
-  <circle class="Bali" cx="445.2" cy="299.8" id_provinsi="51">
+  <circle class="Bali" cx="445.2" cy="299.8" id="IDBA">
   </circle>
-  <circle class="Bangka-Belitung" cx="262.9" cy="178" id_provinsi="19">
+  <circle class="Bangka-Belitung" cx="262.9" cy="178" id="IDBB">
   </circle>
-  <circle class="Kalimantan Timur" cx="469.2" cy="125.4" id_provinsi="64">
+  <circle class="Kalimantan Timur" cx="469.2" cy="125.4" id="IDKI">
   </circle>
  </g>
 </svg>
