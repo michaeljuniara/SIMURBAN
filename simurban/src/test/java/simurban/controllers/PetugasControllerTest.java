@@ -32,12 +32,12 @@ class PetugasControllerTest {
 
     @Test
     void getBeranda_mengembalikanDashboardDanDataKorbanHilang() throws Exception {
-        when(handlingService.ambilTotalKorbanHilangPerProvinsi()).thenReturn(Map.of("32", 3L));
+        when(handlingService.ambilTotalKorbanPerProvinsi()).thenReturn(Map.of("32", 3L));
         mockMvc.perform(get("/petugas/beranda"))
                 .andExpect(status().isOk())
                 .andExpect(view().name("petugas/beranda"))
                 .andExpect(model().attribute("korbanHilangMap", Map.of("32", 3L)));
-        verify(handlingService).ambilTotalKorbanHilangPerProvinsi();
+        verify(handlingService).ambilTotalKorbanPerProvinsi();
     }
 
     @Test
