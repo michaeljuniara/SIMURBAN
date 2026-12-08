@@ -33,8 +33,8 @@ public class AdminService {
         Warga warga = wargaRepository.findById(nikWarga)
                 .orElseThrow(() -> new RuntimeException("Data warga dengan NIK " + nikWarga + " tidak ditemukan"));
 
-        warga.setStatus_keaktifan(statusBaru);
-        warga.setUpdated_by_admin(admin);
+        warga.setStatusKeaktifan(statusBaru);
+        warga.setUpdatedByAdmin(admin);
         return wargaRepository.save(warga);
     }
 
@@ -44,8 +44,8 @@ public class AdminService {
         Petugas petugas = petugasRepository.findById(idPetugas)
                 .orElseThrow(() -> new RuntimeException("Data petugas tidak ditemukan"));
 
-        petugas.setStatus_keaktifan(statusBaru);
-        petugas.setUpdated_by_admin(admin);
+        petugas.setStatusKeaktifan(statusBaru);
+        petugas.setUpdatedByAdmin(admin);
         return petugasRepository.save(petugas);
     }
 

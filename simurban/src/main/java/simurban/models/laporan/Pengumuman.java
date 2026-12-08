@@ -27,7 +27,7 @@ public class Pengumuman {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_pengumuman")
-    private Integer id_pengumuman;
+    private Integer idPengumuman;
 
     @NotBlank
     @Size(max = 255)
@@ -48,7 +48,7 @@ public class Pengumuman {
     @JdbcType(PostgreSQLEnumJdbcType.class)
     @Column(name = "status_pengumuman", nullable = false, columnDefinition = "status_pengumuman_enum")
     @Builder.Default
-    private StatusPengumuman status_pengumuman = StatusPengumuman.aktif;
+    private StatusPengumuman statusPengumuman = StatusPengumuman.aktif;
 
     @NotNull
     @ManyToOne(optional = false, fetch = FetchType.LAZY)

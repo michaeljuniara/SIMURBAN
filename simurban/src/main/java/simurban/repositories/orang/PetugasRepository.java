@@ -15,21 +15,12 @@ public interface PetugasRepository extends JpaRepository<Petugas, Integer> {
 
     Optional<Petugas> findByEmail(String email);
 
-    boolean existsByEmail(String email);
+    @Query("SELECT CASE WHEN COUNT(p) > 0 THEN true ELSE false END FROM Petugas p WHERE p.email = :email")
+    boolean existsByEmail(@Param("email") String email);
 
-    @Query("""
-            SELECT COUNT(p) > 0
-            FROM Petugas p
-            WHERE p.no_telepon = :noTelepon
-            """)
+    @Query("SELECT COUNT(p) > 0 FROM Petugas p WHERE p.noTelepon = :noTelepon")
     boolean existsByNoTelepon(@Param("noTelepon") String noTelepon);
 
-    @Query("""
-            SELECT p
-            FROM Petugas p
-            WHERE p.status_keaktifan = :status
-            ORDER BY p.nama ASC
-            """)
     List<Petugas> findByStatusKeaktifan(@Param("status") StatusKeaktifan status);
 
     List<Petugas> findAllByOrderByNamaAsc();

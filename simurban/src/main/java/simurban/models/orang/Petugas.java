@@ -20,7 +20,7 @@ public class Petugas {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_petugas")
-    private Integer id_petugas;
+    private Integer idPetugas;
 
     @NotBlank
     @Size(max = 255)
@@ -41,16 +41,16 @@ public class Petugas {
     @Size(max = 15)
     @Pattern(regexp = "^08[0-9]{8,13}$", message = "Nomor telepon harus diawali 08 dan terdiri dari 10-15 digit")
     @Column(name = "no_telepon", length = 15, unique = true, columnDefinition = "VARCHAR(15)")
-    private String no_telepon;
+    private String noTelepon;
 
     @NotNull
     @Enumerated(EnumType.STRING)
     @JdbcType(PostgreSQLEnumJdbcType.class)
     @Column(name = "status_keaktifan", nullable = false, columnDefinition = "status_keaktifan_enum")
     @Builder.Default
-    private StatusKeaktifan status_keaktifan = StatusKeaktifan.aktif;
+    private StatusKeaktifan statusKeaktifan = StatusKeaktifan.aktif;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "updated_by_admin")
-    private Admin updated_by_admin;
+    private Admin updatedByAdmin;
 }

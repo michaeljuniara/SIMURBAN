@@ -17,49 +17,20 @@ public interface LaporanBencanaRepository extends JpaRepository<LaporanBencana, 
 
     List<LaporanBencana> findByTipe(TipeBencana tipe);
 
-    @Query("""
-            SELECT l
-            FROM LaporanBencana l
-            WHERE l.status_laporan = :status
-            ORDER BY l.tanggal DESC,
-                     l.waktu DESC
-            """)
+    @Query("SELECT l FROM LaporanBencana l WHERE l.statusLaporan = :status ORDER BY l.tanggal DESC, l.waktu DESC")
     List<LaporanBencana> findByStatusLaporan(@Param("status") StatusLaporan status);
 
-    @Query("""
-            SELECT l
-            FROM LaporanBencana l
-            WHERE l.nik.nik = :nik
-            ORDER BY l.tanggal DESC,
-                     l.waktu DESC
-            """)
+    @Query("SELECT l FROM LaporanBencana l WHERE l.warga.nik = :nik ORDER BY l.tanggal DESC, l.waktu DESC")
     List<LaporanBencana> findByNikWarga(@Param("nik") String nik);
 
-    @Query("""
-            SELECT l
-            FROM LaporanBencana l
-            WHERE l.id_desa.id_desa = :idDesa
-            ORDER BY l.tanggal DESC,
-                     l.waktu DESC
-            """)
+    @Query("SELECT l FROM LaporanBencana l WHERE l.desa.idDesa = :idDesa ORDER BY l.tanggal DESC, l.waktu DESC")
     List<LaporanBencana> findByIdDesa(@Param("idDesa") String idDesa);
 
-    @Query("""
-            SELECT l
-            FROM LaporanBencana l
-            WHERE l.id_desa.id_desa = :idDesa AND l.status_laporan = :status
-            ORDER BY l.tanggal DESC,
-                     l.waktu DESC
-            """)
+    @Query("SELECT l FROM LaporanBencana l WHERE l.desa.idDesa = :idDesa AND l.statusLaporan = :status ORDER BY l.tanggal DESC, l.waktu DESC")
     List<LaporanBencana> findByDesaAndStatus(@Param("idDesa") String idDesa, @Param("status") StatusLaporan status);
 
-    @Query("""
-            SELECT COUNT(l) > 0
-            FROM LaporanBencana l
-            WHERE l.id_desa.id_desa = :idDesa AND l.tipe = :tipe AND l.status_laporan IN :statuses
-            """)
-    boolean existsLaporanAktifDiDesaDanTipe(
-            @Param("idDesa") String idDesa,
-            @Param("tipe") TipeBencana tipe,
-            @Param("statuses") List<StatusLaporan> statuses);
+    @Query("SELECT COUNT(l) > 0 FROM LaporanBencana l WHERE l.desa.idDesa = :idDesa AND l.tipe = :tipe AND l.statusLaporan IN :statuses")
+    boolean existsLaporanAktifDiDesaDanTipe(@Param("idDesa") String idDesa,
+                                            @Param("tipe") TipeBencana tipe,
+                                            @Param("statuses") List<StatusLaporan> statuses);
 }

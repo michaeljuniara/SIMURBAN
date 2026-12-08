@@ -49,7 +49,7 @@ public class LaporanPenangananBencanaService {
         LaporanBencana laporan = laporanBencanaRepository.findById(idLaporanBencana)
                 .orElseThrow(() -> new RuntimeException("Laporan bencana tidak ditemukan"));
 
-        if (laporan.getStatus_laporan() != StatusLaporan.terverifikasi) {
+        if (laporan.getStatusLaporan() != StatusLaporan.terverifikasi) {
             throw new IllegalStateException("Penanganan hanya dapat dibuat untuk laporan yang sudah terverifikasi");
         }
 
@@ -66,9 +66,9 @@ public class LaporanPenangananBencanaService {
                 .petugas(petugas)
                 .tanggal(tanggal != null ? tanggal : LocalDate.now())
                 .deskripsi(deskripsi.trim())
-                .korban_luka(korbanLuka != null ? korbanLuka : 0)
-                .korban_meninggal(korbanMeninggal != null ? korbanMeninggal : 0)
-                .korban_hilang(korbanHilang != null ? korbanHilang : 0)
+                .korbanLuka(korbanLuka != null ? korbanLuka : 0)
+                .korbanMeninggal(korbanMeninggal != null ? korbanMeninggal : 0)
+                .korbanHilang(korbanHilang != null ? korbanHilang : 0)
                 .build();
 
         List<String> paths = fileStorageService.simpanBanyakFoto(fileFoto, "penanganan");
@@ -77,7 +77,7 @@ public class LaporanPenangananBencanaService {
         }
 
         if (langsungTutupLaporan) {
-            laporan.setStatus_laporan(StatusLaporan.ditutup);
+            laporan.setStatusLaporan(StatusLaporan.ditutup);
             laporan.setPetugas(petugas);
             laporanBencanaRepository.save(laporan);
         }
@@ -99,9 +99,9 @@ public class LaporanPenangananBencanaService {
         }
         penanganan.setPetugas(petugas);
         penanganan.setDeskripsi(deskripsi.trim());
-        penanganan.setKorban_luka(korbanLuka != null ? korbanLuka : 0);
-        penanganan.setKorban_meninggal(korbanMeninggal != null ? korbanMeninggal : 0);
-        penanganan.setKorban_hilang(korbanHilang != null ? korbanHilang : 0);
+        penanganan.setKorbanLuka(korbanLuka != null ? korbanLuka : 0);
+        penanganan.setKorbanMeninggal(korbanMeninggal != null ? korbanMeninggal : 0);
+        penanganan.setKorbanHilang(korbanHilang != null ? korbanHilang : 0);
 
         List<String> paths = fileStorageService.simpanBanyakFoto(fotoTambahan, "penanganan");
         for (String path : paths) {
@@ -123,7 +123,7 @@ public class LaporanPenangananBencanaService {
         Petugas petugas = petugasRepository.findByEmail(emailPetugas)
                 .orElseThrow(() -> new RuntimeException("Akun petugas tidak ditemukan"));
 
-        if (petugas.getStatus_keaktifan() != StatusKeaktifan.aktif) {
+        if (petugas.getStatusKeaktifan() != StatusKeaktifan.aktif) {
             throw new RuntimeException("Akun petugas sedang dinonaktifkan");
         }
         return petugas;

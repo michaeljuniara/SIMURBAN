@@ -23,8 +23,8 @@ class AdminServiceTest {
         when(warga.findById(w.getNik())).thenReturn(Optional.of(w));
         when(warga.save(w)).thenReturn(w);
         Warga result=service.ubahStatusWarga(w.getNik(),StatusKeaktifan.non_aktif,"admin@mail.com");
-        assertEquals(StatusKeaktifan.non_aktif,result.getStatus_keaktifan());
-        assertSame(a,result.getUpdated_by_admin());
+        assertEquals(StatusKeaktifan.non_aktif,result.getStatusKeaktifan());
+        assertSame(a,result.getUpdatedByAdmin());
     }
     @Test void ubahStatusWarga_adminTidakDitemukanGagal() {
         when(admins.findByEmail("x@mail.com")).thenReturn(Optional.empty());

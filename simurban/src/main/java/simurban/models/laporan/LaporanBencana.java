@@ -26,7 +26,7 @@ public class LaporanBencana {
     @Id
     @Column(name = "id_laporan_bencana")
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer id_laporan_bencana;
+    private Integer idLaporanBencana;
 
     @NotBlank
     @Size(max = 255)
@@ -57,27 +57,27 @@ public class LaporanBencana {
     @Enumerated(EnumType.STRING)
     @JdbcType(PostgreSQLEnumJdbcType.class)
     @Column(name = "tingkat_keparahan", nullable = false, columnDefinition = "tingkat_keparahan_enum")
-    private TingkatKeparahanBencana tingkat_keparahan;
+    private TingkatKeparahanBencana tingkatKeparahan;
 
     @NotNull
     @Enumerated(EnumType.STRING)
     @JdbcType(PostgreSQLEnumJdbcType.class)
     @Column(name = "status_laporan", nullable = false, columnDefinition = "status_laporan_enum")
     @Builder.Default
-    private StatusLaporan status_laporan = StatusLaporan.dikirim;
+    private StatusLaporan statusLaporan = StatusLaporan.dikirim;
 
     @Column(name = "catatan_penolakan", columnDefinition = "TEXT")
-    private String catatan_penolakan;
+    private String catatanPenolakan;
 
     @NotNull
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
-    @JoinColumn(name = "nik", nullable = false) // Otomatis merujuk ke @Id (nik) di Warga
-    private Warga nik;
+    @JoinColumn(name = "nik", nullable = false)
+    private Warga warga;
 
     @NotNull
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
-    @JoinColumn(name = "id_desa", nullable = false) // Otomatis merujuk ke @Id (id_desa) di Desa
-    private Desa id_desa;
+    @JoinColumn(name = "id_desa", nullable = false)
+    private Desa desa;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_petugas") // Otomatis merujuk ke @Id (id_petugas) di Petugas

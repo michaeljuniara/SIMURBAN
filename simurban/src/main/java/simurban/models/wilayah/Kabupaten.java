@@ -20,7 +20,7 @@ public class Kabupaten {
     @Size (min = 6, max = 6)
     @JdbcTypeCode(SqlTypes.CHAR)
     @Column(name = "id_kabupaten", length = 6, columnDefinition = "CHAR(6)")
-    private String id_kabupaten;
+    private String idKabupaten;
 
     @NotBlank
     @Size(max = 50)

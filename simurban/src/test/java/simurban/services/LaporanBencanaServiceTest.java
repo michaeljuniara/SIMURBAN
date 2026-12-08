@@ -33,7 +33,7 @@ class LaporanBencanaServiceTest {
     }
     @Test void buatLaporan_wargaNonaktifDitolak() {
         Warga w=Warga.builder().nik("3273010101010001").nama("Budi").email("b@mail.com").password("pw")
-            .status_keaktifan(StatusKeaktifan.non_aktif).build();
+            .statusKeaktifan(StatusKeaktifan.non_aktif).build();
         when(warga.findByEmail("b@mail.com")).thenReturn(Optional.of(w));
         assertThrows(org.springframework.security.access.AccessDeniedException.class,
             ()->service.buatLaporan("b@mail.com","3201010101001","Banjir",TipeBencana.banjir,TingkatKeparahanBencana.sedang,"Info",List.of()));

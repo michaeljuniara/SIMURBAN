@@ -23,7 +23,7 @@ public class LaporanPenangananBencana {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_laporan_penanganan_bencana")
-    private Integer id_laporan_penanganan_bencana;
+    private Integer idLaporanPenangananBencana;
 
     @NotNull
     @OneToOne(fetch = FetchType.LAZY, optional = false)
@@ -48,19 +48,19 @@ public class LaporanPenangananBencana {
     @Min(0)
     @Column(name = "korban_luka", nullable = false, columnDefinition = "INT")
     @Builder.Default
-    private Integer korban_luka = 0;
+    private Integer korbanLuka = 0;
 
     @NotNull
     @Min(0)
     @Column(name = "korban_meninggal", nullable = false, columnDefinition = "INT")
     @Builder.Default
-    private Integer korban_meninggal = 0;
+    private Integer korbanMeninggal = 0;
 
     @NotNull
     @Min(0)
     @Column(name = "korban_hilang", nullable = false)
     @Builder.Default
-    private Integer korban_hilang = 0;
+    private Integer korbanHilang = 0;
 
     @ManyToMany(fetch = FetchType.LAZY, cascade = { CascadeType.PERSIST, CascadeType.MERGE })
     @JoinTable(name = "foto_penanganan_bencana", joinColumns = @JoinColumn(name = "id_laporan_penanganan_bencana"), inverseJoinColumns = @JoinColumn(name = "id_foto"))

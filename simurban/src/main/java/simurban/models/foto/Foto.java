@@ -16,7 +16,7 @@ public class Foto {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_foto")
-    private Integer id_foto;
+    private Integer idFoto;
 
     @NotBlank
     @Column (name = "foto", nullable = false, columnDefinition = "TEXT")

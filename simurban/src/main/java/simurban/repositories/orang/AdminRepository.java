@@ -13,12 +13,9 @@ public interface AdminRepository extends JpaRepository<Admin, Integer> {
 
     Optional<Admin> findByEmail(String email);
 
-    boolean existsByEmail(String email);
+    @Query("SELECT CASE WHEN COUNT(a) > 0 THEN true ELSE false END FROM Admin a WHERE a.email = :email")
+    boolean existsByEmail(@Param("email") String email);
 
-    @Query("""
-            SELECT COUNT(a) > 0
-            FROM Admin a
-            WHERE a.no_telepon = :noTelepon
-            """)
+    @Query("SELECT COUNT(a) > 0 FROM Admin a WHERE a.noTelepon = :noTelepon")
     boolean existsByNoTelepon(@Param("noTelepon") String noTelepon);
 }
