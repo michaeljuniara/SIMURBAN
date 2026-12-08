@@ -31,12 +31,12 @@ class AdminControllerTest {
 
     @Test
     void getAdminRoot_mengembalikanDashboardDanDataKorbanHilang() throws Exception {
-        when(handlingService.ambilTotalKorbanHilangPerProvinsi()).thenReturn(Map.of("32", 2L));
+        when(handlingService.ambilTotalKorbanPerProvinsi()).thenReturn(Map.of("32", 2L));
         mockMvc.perform(get("/admin"))
                 .andExpect(status().isOk())
                 .andExpect(view().name("admin/Beranda"))
                 .andExpect(model().attribute("korbanHilangMap", Map.of("32", 2L)));
-        verify(handlingService).ambilTotalKorbanHilangPerProvinsi();
+        verify(handlingService).ambilTotalKorbanPerProvinsi();
     }
 
     @Test

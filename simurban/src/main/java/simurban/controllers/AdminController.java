@@ -16,7 +16,7 @@ public class AdminController {
 
     @GetMapping({ "/admin", "/admin/beranda" })
     public String berandaAdmin(Model model) {
-        model.addAttribute("korbanHilangMap", laporanPenangananService.ambilTotalKorbanHilangPerProvinsi());
+        model.addAttribute("korbanHilangMap", laporanPenangananService.ambilTotalKorbanPerProvinsi());
         return "admin/Beranda";
     }
 

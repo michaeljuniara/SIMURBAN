@@ -277,11 +277,11 @@ class LaporanPenangananBencanaServiceTest {
     @Test
     void ambilTotalKorbanHilangPerProvinsi_mengubahBarisQueryMenjadiMap() {
         // ARRANGE: Simulate one aggregation row containing a province ID and a numeric total.
-        when(penangananRepository.sumKorbanHilangTerverifikasiPerProvinsi())
+        when(penangananRepository.sumKorbanTerverifikasiPerProvinsi())
                 .thenReturn(List.<Object[]>of(new Object[]{"32", 7L}));
 
         // ACT: Convert the repository aggregation rows into the province-to-total map.
-        Map<String, Long> result = service.ambilTotalKorbanHilangPerProvinsi();
+        Map<String, Long> result = service.ambilTotalKorbanPerProvinsi();
 
         // ASSERT: The numeric value is converted to Long and stored under its province ID.
         assertEquals(1, result.size());
@@ -291,10 +291,10 @@ class LaporanPenangananBencanaServiceTest {
     @Test
     void ambilTotalKorbanHilangPerProvinsi_tidakAdaBarisMenghasilkanMapKosong() {
         // ARRANGE: The aggregation query returns no province rows.
-        when(penangananRepository.sumKorbanHilangTerverifikasiPerProvinsi()).thenReturn(List.of());
+        when(penangananRepository.sumKorbanTerverifikasiPerProvinsi()).thenReturn(List.of());
 
         // ACT: Ask the service to construct the map from an empty result.
-        Map<String, Long> result = service.ambilTotalKorbanHilangPerProvinsi();
+        Map<String, Long> result = service.ambilTotalKorbanPerProvinsi();
 
         // ASSERT: No rows means the resulting map is empty.
         assertTrue(result.isEmpty());

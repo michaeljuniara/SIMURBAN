@@ -24,7 +24,7 @@ public interface LaporanPenangananBencanaRepository extends JpaRepository<Lapora
     List<LaporanPenangananBencana> findAllByOrderByTanggalDesc();
 
     @Query(value = """
-            SELECT k.idProvinsi, COALESCE(SUM(lpb.korbanHilang), 0)
+            SELECT k.idProvinsi, COALESCE(SUM(lpb.korban), 0)
             FROM laporanPenangananBencana lpb
             JOIN laporanBencana lb ON lb.idLaporanBencana = lpb.idLaporanBencana
             JOIN desa d ON d.idDesa = lb.idDesa
@@ -33,5 +33,5 @@ public interface LaporanPenangananBencanaRepository extends JpaRepository<Lapora
             WHERE lb.statusLaporan = CAST('terverifikasi' AS status_laporan_enum)
             GROUP BY k.idProvinsi
             """, nativeQuery = true)
-    List<Object[]> sumKorbanHilangTerverifikasiPerProvinsi();
+    List<Object[]> sumKorbanTerverifikasiPerProvinsi();
 }

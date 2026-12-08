@@ -31,7 +31,7 @@ class WargaControllerTest {
 
     @Test
     void getBeranda_mengembalikanDashboardDanDataKorbanHilang() throws Exception {
-        when(handlingService.ambilTotalKorbanHilangPerProvinsi()).thenReturn(Map.of("32", 4L));
+        when(handlingService.ambilTotalKorbanPerProvinsi()).thenReturn(Map.of("32", 4L));
         mockMvc.perform(get("/warga/beranda"))
                 .andExpect(status().isOk())
                 .andExpect(view().name("warga/beranda"))
@@ -40,7 +40,7 @@ class WargaControllerTest {
 
     @Test
     void getProfil_mengembalikanViewDanDataKorbanHilang() throws Exception {
-        when(handlingService.ambilTotalKorbanHilangPerProvinsi()).thenReturn(Map.of("33", 1L));
+        when(handlingService.ambilTotalKorbanPerProvinsi()).thenReturn(Map.of("33", 1L));
         mockMvc.perform(get("/warga/profil"))
                 .andExpect(status().isOk())
                 .andExpect(view().name("warga/profil"))

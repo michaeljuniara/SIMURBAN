@@ -15,14 +15,8 @@ public class WargaController {
 
     @GetMapping("/warga/beranda")
     public String berandaWarga(Model model) {
-        model.addAttribute("korbanHilangMap", laporanPenangananService.ambilTotalKorbanHilangPerProvinsi());
+        model.addAttribute("korbanHilangMap", laporanPenangananService.ambilTotalKorbanPerProvinsi());
         return "warga/beranda";
-    }
-
-    @GetMapping("/warga/profil")
-    public String profilWarga(Model model) {
-        model.addAttribute("korbanHilangMap", laporanPenangananService.ambilTotalKorbanHilangPerProvinsi());
-        return "warga/profil";
     }
 
     @GetMapping("/warga/edit-profil")
