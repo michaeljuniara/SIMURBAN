@@ -103,7 +103,7 @@ label{
     font-weight: bold;
 }
 
-input{
+input, select{
     padding: 1.3vh;
     border-radius: 0.5rem;
     border-color: rgb(165, 181, 185);
