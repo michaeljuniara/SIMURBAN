@@ -20,34 +20,23 @@ public class AdminController {
         return "admin/Beranda";
     }
 
-    @GetMapping("/list-warga")
-    public String listWarga() {
-        return "admin/ListWarga";
+    @GetMapping("/admin/aktifkan-akun")
+    public String aktifkanAkun() {
+        return "admin/AktifkanAkun";
     }
 
-    @GetMapping("/list-petugas")
-    public String listPetugas() {
-        return "admin/ListPetugas";
+    @GetMapping("/admin/edit-profil")
+    public String editProfil() {
+        return "admin/EditProfil";
     }
 
-    @GetMapping("admin/daftar-akun-petugas")
-    public String daftarAkunPetugas() {
-        return "admin/DaftarPetugas";
+    @GetMapping("/admin/non-aktifkan-akun")
+    public String nonAktifkanAkun() {
+        return "admin/NonAktifkanAkun";
     }
 
-    @GetMapping("/admin/daftar-akun-warga")
-    public String daftarAkunWarga() {
-        return "admin/DaftarWarga";
+    @GetMapping("/admin/profil")
+    public String profil() {
+        return "admin/Profil";
     }
-
-    @GetMapping("/admin/daftar-akun-warga/detail-akun-warga")
-    public String detailAkunWarga() {
-        return "admin/DetailWarga";
-    }
-
-    @GetMapping("/admin/daftar-akun-warga/detail-akun-petugas")
-    public String detailAkunPetugas() {
-        return "admin/detailPetugas";
-    }
-
 }

@@ -4,7 +4,6 @@ import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.ui.Model;
 import simurban.services.LaporanPenangananBencanaService;
-    
 
 @Controller
 public class PetugasController {
@@ -21,39 +20,23 @@ public class PetugasController {
         return "petugas/beranda";
     }
 
-    @GetMapping("/petugas/laporan-bencana")
-    public String laporanBencana() {
-        return "petugas/LaporanBencana";
+    @GetMapping("/petugas/detail-laporan")
+    public String detailLaporan() {
+        return "petugas/DetailLaporan";
     }
 
-    @GetMapping("/petugas/pengumuman")
-    public String pengumuman() {
-        return "petugas/Pengumuman";
+    @GetMapping("/petugas/detail-laporan-terverivikasi")
+    public String detailLaporanTerverifikasi() {
+        return "petugas/DetailLaporanTerverifikasi";
     }
 
-    @GetMapping("/petugas/laporan-terverifikasi")
-    public String laporanTerverifikasi() {
-        return "petugas/LaporanTerverifikasi";
+    @GetMapping("/petugas/detail-pengumuman")
+    public String detailPengumuman() {
+        return "petugas/DetailPengumuman";
     }
 
-    @GetMapping("/petugas/laporan-penanganan")
-    public String laporanPenanganan() {
-        return "petugas/LaporanPenanganan";
+    @GetMapping("/petugas/edit-detail-pengumuman")
+    public String editDetailPengumuman() {
+        return "petugas/EditDetailPengumuman";
     }
-
-    @GetMapping("/petugas/form-laporan-penanganan")
-    public String tampilkanFormPenanganan() {
-        return "petugas/FormLaporanPenanganan";
-    }
-
-    @GetMapping("/petugas/verifikasi-laporan")
-    public String verfikasiLaporan() {
-        return "petugas/VerifikasiLaporan";
-    }
-
-    @GetMapping("/petugas/tolak-laporan")
-    public String tolakLaporan() {
-        return "petugas/TolakLaporan";
-    }
-
 }
