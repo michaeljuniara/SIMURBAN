@@ -11,6 +11,11 @@ import java.util.List;
 @Repository
 public interface KabupatenRepository extends JpaRepository<Kabupaten, String> {
 
-    @Query("SELECT k FROM Kabupaten k WHERE k.provinsi.id_provinsi = :idProvinsi ORDER BY k.nama ASC")
+    @Query("""
+            SELECT k
+            FROM Kabupaten k
+            WHERE k.provinsi.id_provinsi = :idProvinsi
+            ORDER BY k.nama ASC
+            """)
     List<Kabupaten> findByIdProvinsi(@Param("idProvinsi") String idProvinsi);
 }

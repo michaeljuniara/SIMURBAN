@@ -11,6 +11,11 @@ import java.util.List;
 @Repository
 public interface DesaRepository extends JpaRepository<Desa, String> {
 
-    @Query("SELECT d FROM Desa d WHERE d.kecamatan.id_kecamatan = :idKecamatan ORDER BY d.nama ASC")
+    @Query("""
+            SELECT d
+            FROM Desa d
+            WHERE d.kecamatan.id_kecamatan = :idKecamatan
+            ORDER BY d.nama ASC
+            """)
     List<Desa> findByIdKecamatan(@Param("idKecamatan") String idKecamatan);
 }
