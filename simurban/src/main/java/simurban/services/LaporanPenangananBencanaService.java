@@ -42,10 +42,10 @@ public class LaporanPenangananBencanaService {
 
     @Transactional
     public LaporanPenangananBencana buatPenanganan(Integer idLaporanBencana, String emailPetugas,
-                                                   LocalDate tanggal, String deskripsi,
-                                                   Integer korbanLuka, Integer korbanMeninggal,
-                                                   Integer korbanHilang, List<MultipartFile> fileFoto,
-                                                   boolean langsungTutupLaporan) {
+            LocalDate tanggal, String deskripsi,
+            Integer korbanLuka, Integer korbanMeninggal,
+            Integer korbanHilang, List<MultipartFile> fileFoto,
+            boolean langsungTutupLaporan) {
         LaporanBencana laporan = laporanBencanaRepository.findById(idLaporanBencana)
                 .orElseThrow(() -> new RuntimeException("Laporan bencana tidak ditemukan"));
 
@@ -87,9 +87,9 @@ public class LaporanPenangananBencanaService {
 
     @Transactional
     public LaporanPenangananBencana editPenanganan(Integer idPenanganan, String emailPetugas,
-                                                   LocalDate tanggal, String deskripsi,
-                                                   Integer korbanLuka, Integer korbanMeninggal,
-                                                   Integer korbanHilang, List<MultipartFile> fotoTambahan) {
+            LocalDate tanggal, String deskripsi,
+            Integer korbanLuka, Integer korbanMeninggal,
+            Integer korbanHilang, List<MultipartFile> fotoTambahan) {
         LaporanPenangananBencana penanganan = ambilDetailPenanganan(idPenanganan);
         Petugas petugas = ambilPetugasAktif(emailPetugas);
         validasiJumlahKorban(korbanLuka, korbanMeninggal, korbanHilang);
@@ -111,7 +111,6 @@ public class LaporanPenangananBencanaService {
         return penangananRepository.save(penanganan);
     }
 
-
     private void validasiJumlahKorban(Integer luka, Integer meninggal, Integer hilang) {
         if ((luka != null && luka < 0)
                 || (meninggal != null && meninggal < 0)
@@ -119,6 +118,7 @@ public class LaporanPenangananBencanaService {
             throw new IllegalArgumentException("Jumlah korban tidak boleh bernilai negatif");
         }
     }
+
     private Petugas ambilPetugasAktif(String emailPetugas) {
         Petugas petugas = petugasRepository.findByEmail(emailPetugas)
                 .orElseThrow(() -> new RuntimeException("Akun petugas tidak ditemukan"));
@@ -128,15 +128,16 @@ public class LaporanPenangananBencanaService {
         }
         return petugas;
     }
+
     @Transactional(readOnly = true)
-    public Map<String, Long> ambilTotalKorbanHilangPerProvinsi() {
-        List<Object[]> rows = penangananRepository.sumKorbanHilangTerverifikasiPerProvinsi();
+    public Map<String, Long> ambilTotalKorbanPerProvinsi() {
+        List<Object[]> rows = penangananRepository.sumKorbanTerverifikasiPerProvinsi();
         Map<String, Long> hasil = new HashMap<>();
 
         for (Object[] row : rows) {
-            String idProvinsi = (String) row[0];
-            Long totalHilang = ((Number) row[1]).longValue();
-            hasil.put(idProvinsi, totalHilang);
+            String idProvinsi = row[0].toString().trim();
+            Long totalKorban = ((Number) row[1]).longValue();
+            hasil.put(idProvinsi, totalKorban);
         }
         return hasil;
     }

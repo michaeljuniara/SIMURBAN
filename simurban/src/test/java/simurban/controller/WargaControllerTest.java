@@ -11,7 +11,7 @@ import static org.mockito.Mockito.*;
 class WargaControllerTest {
     @Test void berandaWarga_mengisiDataDanView() {
         LaporanPenangananBencanaService s=mock(LaporanPenangananBencanaService.class);
-        when(s.ambilTotalKorbanHilangPerProvinsi()).thenReturn(Map.of("32",4L));
+        when(s.ambilTotalKorbanPerProvinsi()).thenReturn(Map.of("32",4L));
         ExtendedModelMap m=new ExtendedModelMap();
         assertEquals("warga/beranda",new WargaController(s).berandaWarga(m));
         assertEquals(Map.of("32",4L),m.getAttribute("korbanHilangMap"));

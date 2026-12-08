@@ -17,11 +17,11 @@ class LaporanPenangananBencanaServiceTest {
     @InjectMocks LaporanPenangananBencanaService service;
 
     @Test void ambilTotalKorbanHilangPerProvinsi_mengubahBarisMenjadiMap() {
-        when(penanganan.sumKorbanHilangTerverifikasiPerProvinsi()).thenReturn(Collections.singletonList(new Object[]{"32", 7L}));
-        assertEquals(7L,service.ambilTotalKorbanHilangPerProvinsi().get("32"));
+        when(penanganan.sumKorbanTerverifikasiPerProvinsi()).thenReturn(Collections.singletonList(new Object[]{"32", 7L}));
+        assertEquals(7L,service.ambilTotalKorbanPerProvinsi().get("32"));
     }
     @Test void ambilTotalKorbanHilangPerProvinsi_tidakAdaDataMapKosong() {
-        when(penanganan.sumKorbanHilangTerverifikasiPerProvinsi()).thenReturn(List.of());
-        assertTrue(service.ambilTotalKorbanHilangPerProvinsi().isEmpty());
+        when(penanganan.sumKorbanTerverifikasiPerProvinsi()).thenReturn(List.of());
+        assertTrue(service.ambilTotalKorbanPerProvinsi().isEmpty());
     }
 }

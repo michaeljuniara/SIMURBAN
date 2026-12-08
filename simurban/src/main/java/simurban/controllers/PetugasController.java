@@ -16,7 +16,7 @@ public class PetugasController {
 
     @GetMapping("/petugas/beranda")
     public String berandaPetugas(Model model) {
-        model.addAttribute("korbanHilangMap", laporanPenangananService.ambilTotalKorbanHilangPerProvinsi());
+        model.addAttribute("korbanHilangMap", laporanPenangananService.ambilTotalKorbanPerProvinsi());
         return "petugas/beranda";
     }
 
