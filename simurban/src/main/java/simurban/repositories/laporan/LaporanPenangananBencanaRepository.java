@@ -11,14 +11,26 @@ import java.util.Optional;
 
 @Repository
 public interface LaporanPenangananBencanaRepository extends JpaRepository<LaporanPenangananBencana, Integer> {
-
-    @Query("SELECT p FROM LaporanPenangananBencana p WHERE p.laporanBencana.id_laporan_bencana = :idLaporan")
+    @Query("""
+            SELECT p
+            FROM LaporanPenangananBencana p
+            WHERE p.laporanBencana.id_laporan_bencana = :idLaporan
+            """)
     Optional<LaporanPenangananBencana> findByIdLaporanBencana(@Param("idLaporan") Integer idLaporan);
 
-    @Query("SELECT COUNT(p) > 0 FROM LaporanPenangananBencana p WHERE p.laporanBencana.id_laporan_bencana = :idLaporan")
+    @Query("""
+            SELECT COUNT(p) > 0
+            FROM LaporanPenangananBencana p
+            WHERE p.laporanBencana.id_laporan_bencana = :idLaporan
+            """)
     boolean existsByIdLaporanBencana(@Param("idLaporan") Integer idLaporan);
 
-    @Query("SELECT p FROM LaporanPenangananBencana p WHERE p.petugas.id_petugas = :idPetugas ORDER BY p.tanggal DESC")
+    @Query("""
+            SELECT p
+            FROM LaporanPenangananBencana p
+            WHERE p.petugas.id_petugas = :idPetugas
+            ORDER BY p.tanggal DESC
+            """)
     List<LaporanPenangananBencana> findByIdPetugas(@Param("idPetugas") Integer idPetugas);
 
     List<LaporanPenangananBencana> findAllByOrderByTanggalDesc();

@@ -15,6 +15,10 @@ public interface AdminRepository extends JpaRepository<Admin, Integer> {
 
     boolean existsByEmail(String email);
 
-    @Query("SELECT COUNT(a) > 0 FROM Admin a WHERE a.no_telepon = :noTelepon")
+    @Query("""
+            SELECT COUNT(a) > 0
+            FROM Admin a
+            WHERE a.no_telepon = :noTelepon
+            """)
     boolean existsByNoTelepon(@Param("noTelepon") String noTelepon);
 }

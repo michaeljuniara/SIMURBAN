@@ -17,10 +17,19 @@ public interface PetugasRepository extends JpaRepository<Petugas, Integer> {
 
     boolean existsByEmail(String email);
 
-    @Query("SELECT COUNT(p) > 0 FROM Petugas p WHERE p.no_telepon = :noTelepon")
+    @Query("""
+            SELECT COUNT(p) > 0
+            FROM Petugas p
+            WHERE p.no_telepon = :noTelepon
+            """)
     boolean existsByNoTelepon(@Param("noTelepon") String noTelepon);
 
-    @Query("SELECT p FROM Petugas p WHERE p.status_keaktifan = :status ORDER BY p.nama ASC")
+    @Query("""
+            SELECT p
+            FROM Petugas p
+            WHERE p.status_keaktifan = :status
+            ORDER BY p.nama ASC
+            """)
     List<Petugas> findByStatusKeaktifan(@Param("status") StatusKeaktifan status);
 
     List<Petugas> findAllByOrderByNamaAsc();
