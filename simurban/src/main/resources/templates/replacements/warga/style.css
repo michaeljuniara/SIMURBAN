@@ -119,6 +119,14 @@ input[type="image"]{
     border-width: 0.1rem;
 }
 
+select{
+    padding: 1.3vh;
+    border-radius: 0.5rem;
+    border-color: rgb(165, 181, 185);
+    border-style: solid;
+    border-width: 0.1rem;
+}
+
 textarea{
     padding: 1.3vh;
     border-radius: 0.5rem;
