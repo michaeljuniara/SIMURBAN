@@ -1,10 +1,10 @@
 /* referensi: MDN, slides kelas, SIMURBAN Figma Prototype, pengerjaan modul-modul Bayu sebelumnya dari PBW, RPL, maupun kelas lainnya. */
 @font-face {
     font-family: "Logo SIMURBAN";
-    src: url("Sansation-Bold.ttf");
+    src: url("/src/main/resources/static/font/Sansation-Bold.ttf");
 }
 
-:root{
+:root {
     --primary-brand-color: rgb(79, 53, 128);
     --primary-container-brand-color: rgb(241, 228, 243);
     --shadow-big-color: rgb(213, 213, 253);
@@ -16,22 +16,22 @@
 
 
 /* ======================= NAVBAR ATAS ===================================== */
-header{
+header {
     display: flex;
     justify-content: space-between;
     padding: 3vh;
     border-bottom: 1vh groove rgb(116, 116, 116);
     align-items: center;
 
-    #logo{
+    #logo {
         font-family: var(--logo-font);
-        font-size:xx-large;
+        font-size: xx-large;
         color: black;
         font-style: normal;
         text-decoration: none;
     }
 
-    #acc-icon{
+    #acc-icon {
         width: 3vw;
         position: relative;
         right: 1vw;
@@ -40,36 +40,38 @@ header{
 
 
 /* ======================= ISI HALAMAN ===================================== */
-main{
+main {
     /* margin: 1vw; */
     display: flex;
     flex-direction: column;
 
-    *{
+    * {
         margin: 1vh;
     }
 
-    >*{
+    >* {
         margin: 5vh;
     }
 
 
 }
 
-body{
+body {
     margin: 0;
     font-family: var(--content-font);
 }
 
-h1, h2, h3{
+h1,
+h2,
+h3 {
     font-family: var(--logo-font);
 }
 
-ol{
+ol {
     list-style-type: none;
 }
 
-li{
+li {
 
     flex-direction: column;
 }
@@ -78,12 +80,12 @@ li{
 
 /* ----General---- */
 
-.card{
+.card {
     display: flex;
     justify-content: center;
     align-items: center;
     /* max-width: fit-content; */
-    flex-direction:column;
+    flex-direction: column;
     flex-wrap: nowrap;
     align-self: center;
     max-width: max-content;
@@ -92,18 +94,19 @@ li{
     border-radius: 1vw;
     margin: 0px;
     padding: 3vh;
-    ul{
+
+    ul {
         margin: 0px;
         padding: 0;
     }
 }
 
 
-label{
+label {
     font-weight: bold;
 }
 
-input{
+input {
     padding: 1.3vh;
     border-radius: 0.5rem;
     border-color: rgb(165, 181, 185);
@@ -111,7 +114,7 @@ input{
     border-width: 0.1rem;
 }
 
-input[type="image"]{
+input[type="image"] {
     padding: 1.3vh;
     border-radius: 0.5rem;
     border-color: rgb(165, 181, 185);
@@ -119,7 +122,7 @@ input[type="image"]{
     border-width: 0.1rem;
 }
 
-select{
+select {
     padding: 1.3vh;
     border-radius: 0.5rem;
     border-color: rgb(165, 181, 185);
@@ -127,7 +130,7 @@ select{
     border-width: 0.1rem;
 }
 
-textarea{
+textarea {
     padding: 1.3vh;
     border-radius: 0.5rem;
     border-color: rgb(165, 181, 185);
@@ -137,28 +140,30 @@ textarea{
     height: 10vh;
 }
 
-.fraction{
+.fraction {
     display: flex;
     flex-direction: column;
 }
 
-.form-container{
+.form-container {
     display: flex;
     /* max-width: fit-content; */
     flex-direction: column;
     flex-wrap: nowrap;
     align-self: center;
     width: 50vw;
-    height:max-content;
+    height: max-content;
     box-shadow: 0px 0.5vh 1vh var(--shadow-big-color);
     border-radius: 1vw;
     padding: 5vh;
-    div{
+
+    div {
         display: flex;
         justify-content: space-between;
         padding: 0;
         gap: 0.5vw;
-        >*{
+
+        >* {
             flex-grow: 1;
             margin: 0;
         }
@@ -166,7 +171,7 @@ textarea{
 }
 
 
-.entry-card{
+.entry-card {
     display: flex;
     /* max-width: fit-content; */
     flex-direction: row;
@@ -178,33 +183,33 @@ textarea{
     border-radius: 0.4vw;
     font-family: var(--content-font);
     padding: 0.5vh;
-    justify-content:space-between;
+    justify-content: space-between;
 
-    div{
+    div {
         display: flex;
         flex-direction: col;
         font-size: small;
     }
 
-    img{
+    img {
         display: flex;
         /* width: 4vw; */
         /* max-width: fit-content; */
         justify-self: flex-end;
     }
-    
-    .date-verified{
-        
+
+    .date-verified {
+
         font-weight: bold;
     }
 }
 
-.button-h{
+.button-h {
     display: flex;
     width: 10vw;
     height: 5vh;
     border-radius: 0.5rem;
-    background-color:rgb(29, 85, 255);
+    background-color: rgb(29, 85, 255);
     border-style: none;
     color: white;
     font-weight: bolder;
@@ -216,21 +221,21 @@ textarea{
     justify-self: flex-end;
 }
 
-.button-l{
+.button-l {
     padding: 1.3vh;
     border-radius: 0.5rem;
     border-color: rgb(165, 181, 185);
     border-style: solid;
-    border-width: 0.1rem;  
-    justify-self: flex-end;  
+    border-width: 0.1rem;
+    justify-self: flex-end;
 }
 
 /* ----Beranda---- */
-#report-button{
+#report-button {
     display: flex;
     width: 20vw;
     height: 80%;
-    border-radius:0.5rem;
+    border-radius: 0.5rem;
     border-style: none;
     color: white;
     font-weight: bolder;
@@ -239,12 +244,12 @@ textarea{
     justify-content: center;
     align-items: center;
     text-decoration: none;
-    background-color: red; 
+    background-color: red;
     height: 8vh;
-    align-self:flex-end;
+    align-self: flex-end;
 }
 
-.map-container{
+.map-container {
     display: flex;
     justify-content: center;
     max-width: fit-content;
@@ -259,7 +264,7 @@ textarea{
 
 }
 
-.nav-container{
+.nav-container {
     display: flex;
     justify-content: center;
     /* max-width: fit-content; */
@@ -273,11 +278,11 @@ textarea{
     border-radius: 0.5vw;
 }
 
-.nav-button{
+.nav-button {
     display: flex;
     width: 10vw;
     height: 80%;
-    border-radius:5vw;
+    border-radius: 5vw;
     background-color: slateblue;
     border-style: none;
     color: white;
@@ -288,10 +293,10 @@ textarea{
     align-items: center;
     text-decoration: none;
 
-    
+
 }
 
-#map{
+#map {
     display: flex;
     justify-content: space-around;
     /* max-width: fit-content; */
@@ -303,16 +308,16 @@ textarea{
     height: max-content;
     box-shadow: 0px 0.5vh 1vh var(--shadow-big-color);
     border-radius: 1vw;
-    background-color:lightblue;
+    background-color: lightblue;
 }
 
 
 /* =========================== INDEX =======================*/
 /* TODO: jujur salah nama, mungkin akan direfactor menjadi .entry-container */
-.pagination-container{
+.pagination-container {
     display: flex;
     /* max-width: fit-content; */
-    flex-direction:column;
+    flex-direction: column;
     flex-wrap: nowrap;
     overflow-y: scroll;
     align-self: center;
@@ -325,13 +330,13 @@ textarea{
 
 
 /* ============= DETAIL APAPUN ==================== */
-.detail-card{
+.detail-card {
     display: flex;
     flex-grow: 1;
     justify-content: center;
     align-items: center;
     /* max-width: fit-content; */
-    flex-direction:column;
+    flex-direction: column;
     flex-wrap: nowrap;
     align-self: center;
     height: max-content;
@@ -339,30 +344,33 @@ textarea{
     border-radius: 1vw;
     margin: 0px;
     padding: 3vh;
-    ul{
+
+    ul {
         margin: 0px;
         padding: 0;
     }
 }
 
-.detail-card-container{
+.detail-card-container {
     display: flex;
     /* background-color: brown; */
     justify-content: space-between;
     gap: 2vw;
     margin-top: 0;
-    input{
+
+    input {
         padding: 0.2rem;
         margin: 0;
     }
-    label{
-        font-weight:normal;
+
+    label {
+        font-weight: normal;
         margin: 0;
         gap: 0;
     }
 }
 
-.detail-description-container{
+.detail-description-container {
     margin-top: 0;
     /* background-color: aqua; */
     overflow-y: scroll;
@@ -370,13 +378,16 @@ textarea{
     box-shadow: 0px 0.5vh 1vh var(--shadow-big-color);
     border-radius: 1vw;
     padding: 5vh;
-    h2{
+
+    h2 {
         margin: 4vh;
     }
-    img{
+
+    img {
         width: 50%;
     }
-    textarea{
+
+    textarea {
         padding: 1.3vh;
         border-radius: 0.5rem;
         border-color: rgb(165, 181, 185);
@@ -386,31 +397,34 @@ textarea{
         height: 20vh;
         width: 100%;
     }
-    input{
+
+    input {
         width: 20vw;
         height: 10vh;
     }
 }
 
-.detail-action-container{
+.detail-action-container {
     display: flex;
     justify-content: flex-end;
 }
 
 /* ================= PROFIL ===============*/
-.profile-information{
+.profile-information {
     display: flex;
-    flex-direction:column;
+    flex-direction: column;
     box-shadow: 0px 0.5vh 1vh var(--shadow-big-color);
     border-radius: 1vw;
-    img{
+
+    img {
         width: 5vw;
     }
 
-    div{
+    div {
         margin: 1vh;
     }
-    #main-info-container{
+
+    #main-info-container {
         display: flex;
         flex-direction: row;
     }
@@ -419,30 +433,32 @@ textarea{
 
 /* =========== KONFIRMASI ==================== */
 
-.confirmation-container{
+.confirmation-container {
     display: flex;
     /* max-width: fit-content; */
     flex-direction: column;
     flex-wrap: nowrap;
     align-self: center;
     width: 50vw;
-    height:max-content;
+    height: max-content;
     box-shadow: 0px 0.5vh 1vh var(--shadow-big-color);
     border-radius: 1vw;
     padding: 5vh;
     align-items: center;
-    div{
+
+    div {
         display: flex;
         justify-content: space-between;
         padding: 0;
         gap: 0.5vw;
-        >*{
+
+        >* {
             flex-grow: 1;
             margin: 0;
         }
     }
 }
 
-#confirmation-checkmark{
+#confirmation-checkmark {
     width: 10vw;
 }
