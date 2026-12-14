@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/AppFragment :: head('Detail Laporan')}"></head>
+<body>
+<header th:replace="~{fragments/AppFragment :: header(${backUrl})}"></header>
+
+<main>
+    <div class="page-header">
+        <h1>Detail Laporan Bencana</h1>
+        <a th:href="@{${backUrl}}" class="button-l">Kembali</a>
+    </div>
+
+    <p th:if="${successMessage}" th:text="${successMessage}" class="alert-success"></p>
+    <p th:if="${errorMessage}" th:text="${errorMessage}" class="alert-error"></p>
+
+    <section class="detail-card">
+        <h2 th:text="${laporanBencana.tipe}"></h2>
+        <p><strong>Status:</strong> <span th:text="${laporanBencana.statusLaporan}"></span></p>
+        <p><strong>Waktu:</strong> <span th:text="${laporanBencana.tanggal} + ' ' + ${laporanBencana.waktu}"></span></p>
+        <p><strong>Lokasi:</strong>
+            <span th:text="'Desa ' + ${laporanBencana.desa.nama} + ', Kec. ' + ${laporanBencana.desa.kecamatan.nama} + ', ' + ${laporanBencana.desa.kecamatan.kabupaten.nama} + ', ' + ${laporanBencana.desa.kecamatan.kabupaten.provinsi.nama}"></span>
+        </p>
+        <p><strong>Pelapor:</strong> <span th:text="${laporanBencana.warga.nama}"></span></p>
+        <p th:if="${laporanBencana.petugas != null}"><strong>Petugas:</strong> <span th:text="${laporanBencana.petugas.nama}"></span></p>
+        <p><strong>Deskripsi:</strong> <span th:text="${laporanBencana.deskripsi}"></span></p>
+
+        <p th:if="${laporanBencana.catatanPenolakan != null}" class="rejection-note">
+            <strong>Catatan Penolakan:</strong> <span th:text="${laporanBencana.catatanPenolakan}"></span>
+        </p>
+
+        <div th:if="${!#sets.isEmpty(laporanBencana.fotoSet)}">
+            <h3>Foto Laporan Bencana</h3>
+            <div class="foto-gallery">
+                <img th:each="f : ${laporanBencana.fotoSet}" th:src="${f.foto}" alt="Foto Bencana" class="foto-preview">
+            </div>
+        </div>
+    </section>
+
+    <section class="detail-card" th:if="${laporanPenanganan != null}">
+        <h2>Laporan Penanganan Bencana</h2>
+        <p><strong>Tanggal:</strong> <span th:text="${laporanPenanganan.tanggal}"></span> | <strong>Petugas:</strong> <span th:text="${laporanPenanganan.petugas.nama}"></span></p>
+        <p>
+            <strong>Korban Luka:</strong> <span th:text="${laporanPenanganan.korbanLuka}"></span> |
+            <strong>Meninggal:</strong> <span th:text="${laporanPenanganan.korbanMeninggal}"></span> |
+            <strong>Hilang:</strong> <span th:text="${laporanPenanganan.korbanHilang}"></span>
+        </p>
+        <p><strong>Deskripsi Penanganan:</strong> <span th:text="${laporanPenanganan.deskripsi}"></span></p>
+
+        <div th:if="${!#sets.isEmpty(laporanPenanganan.fotoSet)}">
+            <h3>Foto Penanganan</h3>
+            <div class="foto-gallery">
+                <img th:each="f : ${laporanPenanganan.fotoSet}" th:src="${f.foto}" alt="Foto Penanganan Bencana" class="foto-preview">
+            </div>
+        </div>
+    </section>
+
+    <div class="detail-action-container detail-action-bar"
+         th:if="${bisaBatalkan == true and laporanBencana.statusLaporan.name() == 'dikirim'}">
+        <form th:action="@{'/warga/riwayat/' + ${laporanBencana.idLaporanBencana} + '/batal'}"
+              method="post"
+              onsubmit="return confirm('Yakin ingin membatalkan laporan ini?');">
+            <button type="submit" class="button-h button-danger">Batalkan Laporan</button>
+        </form>
+    </div>
+
+    <section class="detail-card" th:if="${modePetugas and laporanBencana.statusLaporan.name() == 'dikirim'}">
+        <div class="detail-action-container detail-action-left">
+            <form th:action="@{'/petugas/laporan-bencana/' + ${laporanBencana.idLaporanBencana} + '/verifikasi'}" method="post">
+                <button type="submit" class="button-h button-success">Verifikasi</button>
+            </form>
+        </div>
+        <form th:action="@{'/petugas/laporan-bencana/' + ${laporanBencana.idLaporanBencana} + '/tolak'}" method="post" class="fraction">
+            <label for="catatanPenolakan">Catatan Penolakan</label>
+            <textarea name="catatanPenolakan" id="catatanPenolakan" required></textarea>
+            <button type="submit" class="button-h button-danger button-start">Tolak Laporan</button>
+        </form>
+    </section>
+
+    <div class="detail-action-container detail-action-bar"
+         th:if="${modePetugas and laporanBencana.statusLaporan.name() == 'terverifikasi'}">
+        <a th:href="@{'/petugas/penanganan/' + ${laporanBencana.idLaporanBencana}}" class="button-h"
+           th:text="${laporanPenanganan == null ? 'Buat Penanganan' : 'Edit Penanganan'}"></a>
+        <form th:action="@{'/petugas/laporan-terverifikasi/' + ${laporanBencana.idLaporanBencana} + '/tutup'}" method="post">
+            <button type="submit" class="button-h button-neutral">Tutup Laporan</button>
+        </form>
+    </div>
+</main>
+</body>
+</html>

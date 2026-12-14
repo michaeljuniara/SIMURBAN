@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/AppFragment :: head('Profil')}"></head>
+<body>
+<header th:replace="~{fragments/AppFragment :: header(${backUrl})}"></header>
+
+<main>
+    <section class="form-container" th:if="${!isLoggedIn}" style="text-align:center;">
+        <h1>Registrasi Terlebih Dahulu</h1>
+        <p>Silakan registrasi akun warga untuk melihat dan mengelola profil Anda.</p>
+        <div style="display:flex; justify-content:center; gap:0.8rem; flex-wrap:wrap;">
+            <a th:href="@{/register}" class="button-h">Registrasi</a>
+            <a th:href="@{/login}" class="button-l">Sudah Punya Akun? Login</a>
+            <a th:href="@{/}" class="button-l">Kembali</a>
+        </div>
+    </section>
+
+    <section class="form-container" th:if="${isLoggedIn}">
+        <div id="main-info-container">
+            <img th:src="@{/image/account.svg}" alt="Akun" style="width:3rem;">
+            <div>
+                <h1>Profil Akun</h1>
+                <p><strong th:text="${identifierLabel} + ': '"></strong><span th:text="${identifierValue}"></span></p>
+            </div>
+        </div>
+
+        <p th:if="${successMessage}" th:text="${successMessage}" style="color:green; font-weight:bold;"></p>
+
+        <form th:action="@{/profil/update}" method="post" class="fraction">
+            <label for="nama">Nama</label>
+            <input type="text" name="nama" id="nama" th:value="${nama}" required>
+
+            <label for="email">Email</label>
+            <input type="email" name="email" id="email" th:value="${email}" required>
+
+            <label for="noTelepon">No. Telepon</label>
+            <input type="text" name="noTelepon" id="noTelepon" th:value="${noTelepon}" pattern="08[0-9]{8,13}" maxlength="15">
+
+            <label for="passwordBaru">Password Baru (Opsional)</label>
+            <input type="password" name="passwordBaru" id="passwordBaru">
+
+            <div style="display:flex; gap:0.8rem; margin-top:0.8rem;">
+                <button type="submit" class="button-h">Simpan</button>
+                <a th:href="@{${backUrl}}" class="button-l">Kembali</a>
+            </div>
+        </form>
+
+        <form th:action="@{/logout}" method="post">
+            <button type="submit" class="button-h" style="background-color:#dc2626; width:100%;">Logout</button>
+        </form>
+    </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/AppFragment :: head('Pengumuman')}"></head>
+<body>
+<header th:replace="~{fragments/AppFragment :: header(${backUrl})}"></header>
+
+<main>
+    <div style="display:flex; justify-content:space-between; align-items:center; width:min(90vw,56rem); align-self:center;">
+        <h1>Pengumuman</h1>
+        <div style="display:flex; gap:0.6rem;">
+            <a th:if="${modePetugas}" th:href="@{/petugas/pengumuman/baru}" class="button-h">+ Buat Pengumuman</a>
+            <a th:href="@{${backUrl}}" class="button-l">Kembali</a>
+        </div>
+    </div>
+
+    <p th:if="${#lists.isEmpty(daftarPengumuman)}" style="align-self:center;">Belum ada pengumuman.</p>
+
+    <div class="entry-card" th:each="p : ${daftarPengumuman}">
+        <div>
+            <strong th:text="${p.judul}"></strong>
+            <span th:text="'Tanggal: ' + ${p.tanggal} + (${modePetugas} ? ' | Status: ' + ${p.statusPengumuman} : '')"></span>
+        </div>
+        <div style="flex-direction:row; gap:0.5rem;">
+            <form th:if="${modePetugas}" th:action="@{'/petugas/pengumuman/' + ${p.idPengumuman} + '/toggle-status'}" method="post">
+                <button type="submit" class="button-l" th:text="${p.statusPengumuman.name() == 'aktif' ? 'Nonaktifkan' : 'Aktifkan'}"></button>
+            </form>
+            <a th:href="@{(${modePetugas} ? '/petugas/pengumuman/' : '/pengumuman/') + ${p.idPengumuman}}" class="button-h">Detail</a>
+        </div>
+    </div>
+</main>
+</body>
+</html>

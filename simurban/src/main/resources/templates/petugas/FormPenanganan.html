@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/AppFragment :: head('Form Penanganan')}"></head>
+<body>
+<header th:replace="~{fragments/AppFragment :: header('/petugas/beranda')}"></header>
+
+<main>
+    <section class="form-container">
+        <h1>Laporan Penanganan Bencana</h1>
+        <p th:text="${laporanBencana.tipe} + ' - Desa ' + ${laporanBencana.desa.nama}"></p>
+
+        <form th:action="@{'/petugas/penanganan/' + ${laporanBencana.idLaporanBencana}}"
+              method="post"
+              enctype="multipart/form-data"
+              class="fraction">
+            <label for="korbanLuka">Korban Luka</label>
+            <input type="number" name="korbanLuka" id="korbanLuka" min="0" th:value="${penanganan.korbanLuka}" required>
+
+            <label for="korbanMeninggal">Korban Meninggal</label>
+            <input type="number" name="korbanMeninggal" id="korbanMeninggal" min="0" th:value="${penanganan.korbanMeninggal}" required>
+
+            <label for="korbanHilang">Korban Hilang</label>
+            <input type="number" name="korbanHilang" id="korbanHilang" min="0" th:value="${penanganan.korbanHilang}" required>
+
+            <label for="deskripsi">Deskripsi Penanganan</label>
+            <textarea name="deskripsi" id="deskripsi" th:text="${penanganan.deskripsi}" required></textarea>
+
+            <div th:if="${!#sets.isEmpty(penanganan.fotoSet)}">
+                <h3>Foto Penanganan Saat Ini</h3>
+                <div class="foto-gallery">
+                    <img th:each="f : ${penanganan.fotoSet}" th:src="${f.foto}" alt="Foto Penanganan" class="foto-preview">
+                </div>
+            </div>
+
+            <label for="fotoFiles">Tambah Foto Penanganan (Opsional, bisa lebih dari satu)</label>
+            <input type="file" name="fotoFiles" id="fotoFiles" accept="image/*" multiple>
+
+            <div class="form-actions">
+                <button type="submit" class="button-h">Simpan Penanganan</button>
+                <a th:href="@{'/petugas/laporan-terverifikasi/' + ${laporanBencana.idLaporanBencana}}" class="button-l">Batal</a>
+            </div>
+        </form>
+    </section>
+</main>
+</body>
+</html>
