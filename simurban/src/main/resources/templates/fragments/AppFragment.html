@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${title} + ' - SIMURBAN'">SIMURBAN</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<header th:fragment="header(homeUrl)">
+    <a id="logo" th:href="@{${homeUrl}}">SIMURBAN</a>
+    <a class="profile-link" th:href="@{/profil}">
+        <img id="acc-icon" th:src="@{/image/account.svg}" alt="Profil">
+        <span>Profil</span>
+    </a>
+</header>
+
+<section th:fragment="mapSection" class="map-container">
+    <h2>Peta Tingkat Keparahan Bencana</h2>
+    <div id="map"></div>
+    <div class="map-legend">
+        <span class="legend-item"><span class="legend-dot dot-aman"></span>Aman (0 korban)</span>
+        <span class="legend-item"><span class="legend-dot dot-ringan"></span>Ringan (1–10 korban)</span>
+        <span class="legend-item"><span class="legend-dot dot-sedang"></span>Sedang (11–50 korban)</span>
+        <span class="legend-item"><span class="legend-dot dot-berat"></span>Berat (&gt; 50 korban)</span>
+    </div>
+    <script>
+        (async () => {
+            const box = document.getElementById('map');
+            const [svgRes, dataRes] = await Promise.all([
+                fetch('/map/map.svg'),
+                fetch('/api/map/keparahan')
+            ]);
+
+            if (!svgRes.ok) {
+                box.textContent = 'Gagal memuat peta (/map/map.svg).';
+                return;
+            }
+
+            box.innerHTML = await svgRes.text();
+            const data = dataRes.ok ? await dataRes.json() : {};
+
+            const bpsToSvgId = {
+                '11': 'IDAC', '12': 'IDSU', '13': 'IDSB', '14': 'IDRI', '15': 'IDJA',
+                '16': 'IDSS', '17': 'IDBE', '18': 'IDLA', '19': 'IDBB', '21': 'IDKR',
+                '31': 'IDJK', '32': 'IDJB', '33': 'IDJT', '34': 'IDYO', '35': 'IDJI',
+                '36': 'IDBT', '51': 'IDBA', '52': 'IDNB', '53': 'IDNT', '61': 'IDKB',
+                '62': 'IDKT', '63': 'IDKS', '64': 'IDKI', '65': 'IDKU', '71': 'IDSA',
+                '72': 'IDST', '73': 'IDSN', '74': 'IDSG', '75': 'IDGO', '76': 'IDSR',
+                '81': 'IDMA', '82': 'IDMU', '91': 'IDPA', '92': 'IDPB'
+            };
+
+            const validLevels = new Set(['aman', 'ringan', 'sedang', 'berat']);
+
+            box.querySelectorAll('#features path[id]').forEach(path => {
+                path.classList.add('keparahan-aman');
+            });
+
+            Object.entries(data).forEach(([idProv, info]) => {
+                const svgId = bpsToSvgId[idProv.trim()];
+                if (!svgId) return;
+
+                const el = box.querySelector(`#features path[id="${svgId}"]`);
+                if (!el) return;
+
+                const level = validLevels.has(info.tingkatKeparahan) ? info.tingkatKeparahan : 'aman';
+                el.classList.remove('keparahan-aman', 'keparahan-ringan', 'keparahan-sedang', 'keparahan-berat');
+                el.classList.add(`keparahan-${level}`);
+
+                let titleEl = el.querySelector('title');
+                if (!titleEl) {
+                    titleEl = document.createElementNS('http://www.w3.org/2000/svg', 'title');
+                    el.appendChild(titleEl);
+                }
+                const namaProv = el.getAttribute('name') || idProv;
+                titleEl.textContent = `${namaProv} | Tingkat: ${level} | Korban: ${info.totalKorban} | Kasus: ${info.jumlahKasus}`;
+            });
+        })();
+    </script>
+</section>
+</body>
+</html>

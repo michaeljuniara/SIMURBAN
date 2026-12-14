@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lapor Bencana - SIMURBAN</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/BerandaFragment :: header('/', true)}"></div>
+
+<main>
+    <section class="form-container">
+        <h1>Form Lapor Bencana</h1>
+
+        <p th:if="${errorMessage}" th:text="${errorMessage}" style="color: red; font-weight: bold;"></p>
+
+        <form th:action="@{/warga/lapor}" method="post" enctype="multipart/form-data" class="fraction">
+            <label for="provinsi">Provinsi</label>
+            <select id="provinsi" required style="padding: 1.3vh; border-radius: 0.5rem;">
+                <option value="">-- Pilih Provinsi --</option>
+                <option th:each="provinsi : ${daftarProvinsi}"
+                        th:value="${provinsi.idProvinsi.trim()}"
+                        th:text="${provinsi.nama}"></option>
+            </select>
+
+            <label for="kabupaten">Kabupaten / Kota</label>
+            <select id="kabupaten" disabled required style="padding: 1.3vh; border-radius: 0.5rem;">
+                <option value="">-- Pilih Kabupaten / Kota --</option>
+            </select>
+
+            <label for="kecamatan">Kecamatan</label>
+            <select id="kecamatan" disabled required style="padding: 1.3vh; border-radius: 0.5rem;">
+                <option value="">-- Pilih Kecamatan --</option>
+            </select>
+
+            <label for="idDesa">Desa / Kelurahan</label>
+            <select name="idDesa" id="idDesa" disabled required style="padding: 1.3vh; border-radius: 0.5rem;">
+                <option value="">-- Pilih Desa / Kelurahan --</option>
+            </select>
+
+            <label for="tipe">Tipe Bencana</label>
+            <select name="tipe" id="tipe" required style="padding: 1.3vh; border-radius: 0.5rem;">
+                <option value="">-- Pilih Tipe Bencana --</option>
+                <option th:each="tipeBencana : ${daftarTipeBencana}"
+                        th:value="${tipeBencana.name()}"
+                        th:text="${#strings.capitalize(#strings.replace(tipeBencana.name(), '_', ' '))}"></option>
+            </select>
+
+            <label for="tanggal">Tanggal Kejadian</label>
+            <input type="date" name="tanggal" id="tanggal" th:value="${tanggalDefault}" required>
+
+            <label for="waktu">Waktu Kejadian</label>
+            <input type="time" name="waktu" id="waktu" th:value="${waktuDefault}" required>
+
+            <label for="deskripsi">Deskripsi Bencana</label>
+            <textarea name="deskripsi" id="deskripsi" required placeholder="Jelaskan kondisi bencana yang terjadi..."></textarea>
+
+            <label for="fotoFiles">Unggah Foto (Opsional, bisa lebih dari satu)</label>
+            <input type="file" name="fotoFiles" id="fotoFiles" accept="image/*" multiple>
+
+            <div style="margin-top: 1rem;">
+                <button type="submit" class="button-h">Kirim Laporan</button>
+                <a th:href="@{/}" class="button-l" style="text-decoration: none; color: black; text-align: center;">Batal</a>
+            </div>
+        </form>
+    </section>
+</main>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const provinsiSelect = document.getElementById("provinsi");
+        const kabupatenSelect = document.getElementById("kabupaten");
+        const kecamatanSelect = document.getElementById("kecamatan");
+        const desaSelect = document.getElementById("idDesa");
+
+        function resetSelect(selectElement, placeholder) {
+            selectElement.innerHTML = `<option value="">${placeholder}</option>`;
+            selectElement.disabled = true;
+        }
+
+        provinsiSelect.addEventListener("change", async function () {
+            resetSelect(kabupatenSelect, "-- Pilih Kabupaten / Kota --");
+            resetSelect(kecamatanSelect, "-- Pilih Kecamatan --");
+            resetSelect(desaSelect, "-- Pilih Desa / Kelurahan --");
+
+            const idProvinsi = this.value;
+            if (!idProvinsi) return;
+
+            const response = await fetch(`/api/wilayah/kabupaten/${encodeURIComponent(idProvinsi)}`);
+            const data = await response.json();
+            data.forEach(item => {
+                const option = document.createElement("option");
+                option.value = item.idKabupaten;
+                option.textContent = item.nama;
+                kabupatenSelect.appendChild(option);
+            });
+            kabupatenSelect.disabled = false;
+        });
+
+        kabupatenSelect.addEventListener("change", async function () {
+            resetSelect(kecamatanSelect, "-- Pilih Kecamatan --");
+            resetSelect(desaSelect, "-- Pilih Desa / Kelurahan --");
+
+            const idKabupaten = this.value;
+            if (!idKabupaten) return;
+
+            const response = await fetch(`/api/wilayah/kecamatan/${encodeURIComponent(idKabupaten)}`);
+            const data = await response.json();
+            data.forEach(item => {
+                const option = document.createElement("option");
+                option.value = item.idKecamatan;
+                option.textContent = item.nama;
+                kecamatanSelect.appendChild(option);
+            });
+            kecamatanSelect.disabled = false;
+        });
+
+        kecamatanSelect.addEventListener("change", async function () {
+            resetSelect(desaSelect, "-- Pilih Desa / Kelurahan --");
+
+            const idKecamatan = this.value;
+            if (!idKecamatan) return;
+
+            const response = await fetch(`/api/wilayah/desa/${encodeURIComponent(idKecamatan)}`);
+            const data = await response.json();
+            data.forEach(item => {
+                const option = document.createElement("option");
+                option.value = item.idDesa;
+                option.textContent = item.nama;
+                desaSelect.appendChild(option);
+            });
+            desaSelect.disabled = false;
+        });
+    });
+</script>
+</body>
+</html>

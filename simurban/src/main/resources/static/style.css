@@ -1,0 +1,355 @@
+@font-face {
+    font-family: "Logo SIMURBAN";
+    src: url("Sansation-Bold.ttf");
+}
+
+:root {
+    --primary-brand-color: rgb(79, 53, 128);
+    --primary-container-brand-color: rgb(241, 228, 243);
+    --shadow-big-color: rgb(213, 213, 253);
+    --shadow-brand-color: rgb(210, 198, 230);
+    --logo-font: "Logo SIMURBAN", Arial, sans-serif;
+    --content-font: Arial, Helvetica, sans-serif;
+    --warna-aman: #22c55e;
+    --warna-ringan: #facc15;
+    --warna-sedang: #f97316;
+    --warna-berat: #dc2626;
+}
+
+body {
+    margin: 0;
+    font-family: var(--content-font);
+}
+
+h1,
+h2,
+h3 {
+    font-family: var(--logo-font);
+    margin: 0.5rem 0;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2vh 3vw;
+    border-bottom: 0.4vh groove rgb(116, 116, 116);
+}
+
+#logo {
+    font-family: var(--logo-font);
+    font-size: xx-large;
+    color: black;
+    text-decoration: none;
+}
+
+.profile-link {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+    color: black;
+    font-weight: bold;
+}
+
+#acc-icon {
+    width: 2.5rem;
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 2rem 4vw;
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: min(90vw, 56rem);
+    align-self: center;
+}
+
+.alert-success {
+    color: #15803d;
+    font-weight: bold;
+    align-self: center;
+    margin: 0;
+}
+
+.alert-error {
+    color: #b91c1c;
+    font-weight: bold;
+    align-self: center;
+    margin: 0;
+}
+
+.empty-state {
+    align-self: center;
+}
+
+.rejection-note {
+    color: #b91c1c;
+}
+
+.foto-gallery {
+    display: flex;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+}
+
+.foto-preview {
+    max-width: 240px;
+    border-radius: 0.5rem;
+}
+
+.form-actions {
+    display: flex;
+    gap: 0.8rem;
+    margin-top: 0.8rem;
+    flex-wrap: wrap;
+}
+
+label {
+    font-weight: bold;
+    margin-top: 0.5rem;
+}
+
+input,
+select,
+textarea {
+    padding: 0.7rem;
+    border-radius: 0.5rem;
+    border: 0.1rem solid rgb(165, 181, 185);
+    font-family: var(--content-font);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 6rem;
+}
+
+.fraction {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.form-container,
+.detail-card {
+    display: flex;
+    flex-direction: column;
+    align-self: center;
+    width: min(90vw, 42rem);
+    gap: 0.8rem;
+    box-shadow: 0 0.5vh 1vh var(--shadow-big-color);
+    border-radius: 1vw;
+    padding: 2rem;
+}
+
+.detail-card {
+    width: min(90vw, 56rem);
+}
+
+.entry-card {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    align-self: center;
+    width: min(90vw, 56rem);
+    padding: 1rem 1.5rem;
+    background-color: var(--primary-container-brand-color);
+    box-shadow: 0 0.2vh 0.3vh var(--shadow-brand-color);
+    border-radius: 0.5rem;
+    gap: 1rem;
+}
+
+.entry-card div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    font-size: small;
+}
+
+.entry-card .entry-actions {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.button-h,
+.nav-button,
+#report-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0.7rem 1.2rem;
+    border-radius: 0.5rem;
+    border: none;
+    background-color: rgb(29, 85, 255);
+    color: white;
+    font-weight: bold;
+    font-size: small;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.button-success {
+    background-color: #16a34a;
+}
+
+.button-danger {
+    background-color: #dc2626;
+}
+
+.button-neutral {
+    background-color: #374151;
+}
+
+.button-start {
+    align-self: flex-start;
+}
+
+.nav-button {
+    border-radius: 2rem;
+    background-color: slateblue;
+}
+
+#report-button {
+    background-color: #dc2626;
+}
+
+.button-l {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0.65rem 1.1rem;
+    border-radius: 0.5rem;
+    border: 0.1rem solid rgb(165, 181, 185);
+    background: white;
+    color: black;
+    font-size: small;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.nav-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding: 0.8rem 1.5rem;
+    box-shadow: 0 0 1vh var(--shadow-big-color);
+    border-radius: 0.6rem;
+}
+
+.map-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+#map {
+    display: flex;
+    justify-content: center;
+    max-width: 90vw;
+    padding: 1rem;
+    box-shadow: 0 0.5vh 1vh var(--shadow-big-color);
+    border-radius: 1vw;
+    background-color: lightblue;
+}
+
+#map svg {
+    max-width: 100%;
+    height: auto;
+}
+
+#map svg #features path {
+    fill: var(--warna-aman);
+    transition: fill 0.2s ease, opacity 0.2s ease;
+    cursor: pointer;
+}
+
+#map svg #features path:hover {
+    opacity: 0.85;
+}
+
+#map svg #features path.keparahan-aman {
+    fill: var(--warna-aman);
+}
+
+#map svg #features path.keparahan-ringan {
+    fill: var(--warna-ringan);
+}
+
+#map svg #features path.keparahan-sedang {
+    fill: var(--warna-sedang);
+}
+
+#map svg #features path.keparahan-berat {
+    fill: var(--warna-berat);
+}
+
+.map-legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    font-size: small;
+}
+
+.legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.legend-dot {
+    width: 0.85rem;
+    height: 0.85rem;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.dot-aman {
+    background-color: var(--warna-aman);
+}
+
+.dot-ringan {
+    background-color: var(--warna-ringan);
+}
+
+.dot-sedang {
+    background-color: var(--warna-sedang);
+}
+
+.dot-berat {
+    background-color: var(--warna-berat);
+}
+
+.detail-action-container {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+}
+
+.detail-action-left {
+    justify-content: flex-start;
+}
+
+.detail-action-bar {
+    width: min(90vw, 56rem);
+    align-self: center;
+}
+
+#main-info-container {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}

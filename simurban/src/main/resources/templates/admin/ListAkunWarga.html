@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/AppFragment :: head('Akun Warga')}"></head>
+<body>
+<header th:replace="~{fragments/AppFragment :: header('/admin/beranda')}"></header>
+
+<main>
+    <div style="display:flex; justify-content:space-between; align-items:center; width:min(90vw,56rem); align-self:center;">
+        <h1>Daftar Akun Warga</h1>
+        <a th:href="@{/admin/beranda}" class="button-l">Kembali</a>
+    </div>
+
+    <div class="entry-card" th:each="w : ${daftarWarga}">
+        <div>
+            <strong th:text="${w.nama} + ' (' + ${w.nik} + ')'"></strong>
+            <span th:text="${w.email} + ' | Status: ' + ${w.statusKeaktifan}"></span>
+        </div>
+        <form th:action="@{'/admin/warga/' + ${w.nik.trim()} + '/toggle-status'}" method="post">
+            <button type="submit" class="button-h"
+                    th:style="${w.statusKeaktifan.name() == 'aktif' ? 'background-color:#dc2626;' : 'background-color:#16a34a;'}"
+                    th:text="${w.statusKeaktifan.name() == 'aktif' ? 'Nonaktifkan' : 'Aktifkan'}"></button>
+        </form>
+    </div>
+</main>
+</body>
+</html>

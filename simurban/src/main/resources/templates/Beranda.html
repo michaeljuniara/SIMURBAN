@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/AppFragment :: head('Beranda')}"></head>
+<body>
+<header th:replace="~{fragments/AppFragment :: header(${roleAktif == 'ADMIN' ? '/admin/beranda' : (roleAktif == 'PETUGAS' ? '/petugas/beranda' : '/')})}"></header>
+
+<main>
+    <nav class="nav-container" th:if="${roleAktif == 'WARGA'}">
+        <a id="report-button" th:href="@{/warga/lapor}">Lapor Bencana</a>
+        <a class="nav-button" th:href="@{/laporan-terverifikasi}">Laporan Terverifikasi</a>
+        <a class="nav-button" th:href="@{/pengumuman}">Pengumuman</a>
+        <a class="nav-button" th:href="@{/warga/riwayat}">Riwayat Laporan</a>
+    </nav>
+
+    <nav class="nav-container" th:if="${roleAktif == 'PETUGAS'}">
+        <a id="report-button" th:href="@{/petugas/laporan-bencana}">Laporan Bencana</a>
+        <a class="nav-button" th:href="@{/petugas/laporan-terverifikasi}">Laporan Terverifikasi</a>
+        <a class="nav-button" th:href="@{/petugas/pengumuman}">Pengumuman</a>
+        <a class="nav-button" th:href="@{/petugas/riwayat}">Riwayat Laporan</a>
+    </nav>
+
+    <nav class="nav-container" th:if="${roleAktif == 'ADMIN'}">
+        <a class="nav-button" th:href="@{/admin/warga}">Akun Warga</a>
+        <a class="nav-button" th:href="@{/admin/petugas}">Akun Petugas</a>
+    </nav>
+
+    <section th:replace="~{fragments/AppFragment :: mapSection}"></section>
+</main>
+</body>
+</html>

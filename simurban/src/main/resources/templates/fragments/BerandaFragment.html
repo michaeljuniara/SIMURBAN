@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<header th:fragment="header(homeUrl, showProfile)">
+    <a id="logo" th:href="@{${homeUrl}}">SIMURBAN</a>
+    <div style="display: flex; align-items: center; gap: 1rem;">
+        <a th:href="@{/profil}" title="Profil Akun"
+           style="display: flex; align-items: center; gap: 0.5rem; text-decoration: none; color: black; font-weight: bold;">
+            <img id="acc-icon" th:src="@{/image/account.svg}" alt="Profil">
+            <span>Profil</span>
+        </a>
+    </div>
+</header>
+</body>
+</html>
