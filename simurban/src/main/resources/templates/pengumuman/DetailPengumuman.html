@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/AppFragment :: head('Detail Pengumuman')}"></head>
+<body>
+<header th:replace="~{fragments/AppFragment :: header(${backUrl})}"></header>
+
+<main>
+    <div class="page-header">
+        <h1>Detail Pengumuman</h1>
+        <a th:href="@{${backUrl}}" class="button-l">Kembali</a>
+    </div>
+
+    <section class="detail-card">
+        <h2 th:text="${pengumuman.judul}"></h2>
+        <p><strong>Tanggal:</strong> <span th:text="${pengumuman.tanggal}"></span> | <strong>Oleh:</strong> <span th:text="${pengumuman.petugas.nama}"></span></p>
+        <p th:if="${modePetugas}"><strong>Status:</strong> <span th:text="${pengumuman.statusPengumuman}"></span></p>
+        <p th:text="${pengumuman.deskripsi}"></p>
+
+        <div th:if="${!#sets.isEmpty(pengumuman.fotoSet)}">
+            <h3>Lampiran Foto</h3>
+            <div class="foto-gallery">
+                <img th:each="f : ${pengumuman.fotoSet}" th:src="${f.foto}" alt="Foto Pengumuman" class="foto-preview">
+            </div>
+        </div>
+    </section>
+</main>
+</body>
+</html>

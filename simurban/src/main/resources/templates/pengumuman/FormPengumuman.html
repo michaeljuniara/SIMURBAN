@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/AppFragment :: head('Buat Pengumuman')}"></head>
+<body>
+<header th:replace="~{fragments/AppFragment :: header('/petugas/beranda')}"></header>
+
+<main>
+    <section class="form-container">
+        <h1>Buat Pengumuman</h1>
+        <form th:action="@{/petugas/pengumuman/baru}"
+              method="post"
+              enctype="multipart/form-data"
+              class="fraction">
+            <label for="judul">Judul Pengumuman</label>
+            <input type="text" name="judul" id="judul" maxlength="255" required>
+
+            <label for="deskripsi">Isi Pengumuman</label>
+            <textarea name="deskripsi" id="deskripsi" required></textarea>
+
+            <label for="fotoFiles">Lampiran Foto (Opsional, bisa lebih dari satu)</label>
+            <input type="file" name="fotoFiles" id="fotoFiles" accept="image/*" multiple>
+
+            <div class="form-actions">
+                <button type="submit" class="button-h">Publikasikan</button>
+                <a th:href="@{/petugas/pengumuman}" class="button-l">Batal</a>
+            </div>
+        </form>
+    </section>
+</main>
+</body>
+</html>

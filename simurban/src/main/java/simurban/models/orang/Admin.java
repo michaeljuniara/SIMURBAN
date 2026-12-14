@@ -15,6 +15,7 @@ import lombok.*;
 @AllArgsConstructor
 @Builder
 public class Admin {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_admin")

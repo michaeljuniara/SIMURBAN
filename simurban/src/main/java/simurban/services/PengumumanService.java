@@ -1,123 +1,72 @@
 package simurban.services;
 
-import simurban.models.enums.StatusKeaktifan;
-import simurban.models.enums.StatusPengumuman;
-import simurban.models.foto.Foto;
-import simurban.models.laporan.Pengumuman;
-import simurban.models.orang.Petugas;
-import simurban.repositories.foto.FotoRepository;
-import simurban.repositories.laporan.PengumumanRepository;
-import simurban.repositories.orang.PetugasRepository;
-import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
+import simurban.models.enums.StatusPengumuman;
+import simurban.models.foto.Foto;
+import simurban.models.laporan.Pengumuman;
+import simurban.repositories.laporan.PengumumanRepository;
+import simurban.repositories.orang.PetugasRepository;
 
+import java.io.IOException;
+import java.nio.file.*;
 import java.time.LocalDate;
 import java.util.List;
+import java.util.UUID;
 
 @Service
-@RequiredArgsConstructor
 public class PengumumanService {
 
-    private final PengumumanRepository pengumumanRepository;
-    private final FotoRepository fotoRepository;
-    private final FileStorageService fileStorageService;
-    private final PetugasRepository petugasRepository;
+    @Autowired private PengumumanRepository pengumumanRepo;
+    @Autowired private PetugasRepository petugasRepo;
 
-    // Metode Ambil
-    @Transactional(readOnly = true)
-    public List<Pengumuman> ambilPengumumanAktif() {
-        return pengumumanRepository.findByStatusPengumuman(StatusPengumuman.aktif);
+    public List<Pengumuman> listAktif() {
+        return pengumumanRepo.findByStatusPengumuman(StatusPengumuman.aktif);
     }
 
-    @Transactional(readOnly = true)
-    public List<Pengumuman> ambilSemuaPengumuman() {
-        return pengumumanRepository.findAll();
+    public List<Pengumuman> listSemua() {
+        return pengumumanRepo.findAll();
     }
 
-    @Transactional(readOnly = true)
-    public Pengumuman ambilDetailPengumuman(Integer idPengumuman) {
-        return pengumumanRepository.findById(idPengumuman)
-                .orElseThrow(() -> new RuntimeException("Pengumuman tidak ditemukan"));
+    public Pengumuman getById(Integer id) {
+        return pengumumanRepo.findById(id).orElseThrow();
     }
-
-    // CRUD Petugas
 
     @Transactional
-    public Pengumuman buatPengumuman(String emailPetugas, String judul, String deskripsi,
-                                     List<MultipartFile> fileFoto) {
-        Petugas petugas = ambilPetugasAktif(emailPetugas);
-
+    public void buat(String judul, String deskripsi, String emailPetugas,
+                     MultipartFile[] fotoFiles) throws IOException {
         Pengumuman pengumuman = Pengumuman.builder()
                 .judul(judul.trim())
-                .tanggal(LocalDate.now())
                 .deskripsi(deskripsi.trim())
+                .tanggal(LocalDate.now())
                 .statusPengumuman(StatusPengumuman.aktif)
-                .petugas(petugas)
+                .petugas(petugasRepo.findByEmail(emailPetugas).orElseThrow())
                 .build();
 
-        List<String> paths = fileStorageService.simpanBanyakFoto(fileFoto, "pengumuman");
-        for (String path : paths) {
-            pengumuman.getFotoSet().add(Foto.builder().foto(path).build());
+        if (fotoFiles != null) {
+            Path dir = Paths.get("uploads/pengumuman");
+            Files.createDirectories(dir);
+            for (MultipartFile f : fotoFiles) {
+                if (!f.isEmpty()) {
+                    String originalName = f.getOriginalFilename() != null
+                            ? Paths.get(f.getOriginalFilename()).getFileName().toString()
+                            : "foto.jpg";
+                    String name = UUID.randomUUID() + "_" + originalName;
+                    Files.copy(f.getInputStream(), dir.resolve(name), StandardCopyOption.REPLACE_EXISTING);
+                    pengumuman.getFotoSet().add(Foto.builder().foto("/uploads/pengumuman/" + name).build());
+                }
+            }
         }
 
-        return pengumumanRepository.save(pengumuman);
+        pengumumanRepo.save(pengumuman);
     }
 
-    @Transactional
-    public Pengumuman editPengumuman(Integer idPengumuman, String emailPetugas, String judul,
-                                     String deskripsi, StatusPengumuman status,
-                                     List<MultipartFile> fotoTambahan) {
-        Petugas petugas = ambilPetugasAktif(emailPetugas);
-        Pengumuman pengumuman = ambilDetailPengumuman(idPengumuman);
-
-        pengumuman.setJudul(judul.trim());
-        pengumuman.setDeskripsi(deskripsi.trim());
-        pengumuman.setPetugas(petugas);
-        if (status != null) {
-            pengumuman.setStatusPengumuman(status);
-        }
-
-        List<String> paths = fileStorageService.simpanBanyakFoto(fotoTambahan, "pengumuman");
-        for (String path : paths) {
-            pengumuman.getFotoSet().add(Foto.builder().foto(path).build());
-        }
-
-        return pengumumanRepository.save(pengumuman);
-    }
-
-    @Transactional
-    public Pengumuman ubahStatusPengumuman(Integer idPengumuman, String emailPetugas,
-                                           StatusPengumuman statusBaru) {
-        ambilPetugasAktif(emailPetugas);
-        Pengumuman pengumuman = ambilDetailPengumuman(idPengumuman);
-        pengumuman.setStatusPengumuman(statusBaru);
-        return pengumumanRepository.save(pengumuman);
-    }
-
-    @Transactional
-    public void hapusPengumuman(Integer idPengumuman, String emailPetugas) {
-        ambilPetugasAktif(emailPetugas);
-        Pengumuman pengumuman = ambilDetailPengumuman(idPengumuman);
-
-        for (Foto foto : pengumuman.getFotoSet()) {
-            fileStorageService.hapusFileFisik(foto.getFoto());
-        }
-        List<Foto> untukDihapus = List.copyOf(pengumuman.getFotoSet());
-        pengumuman.getFotoSet().clear();
-        fotoRepository.deleteAll(untukDihapus);
-
-        pengumumanRepository.delete(pengumuman);
-    }
-
-    private Petugas ambilPetugasAktif(String emailPetugas) {
-        Petugas petugas = petugasRepository.findByEmail(emailPetugas)
-                .orElseThrow(() -> new RuntimeException("Akun petugas tidak ditemukan"));
-
-        if (petugas.getStatusKeaktifan() != StatusKeaktifan.aktif) {
-            throw new RuntimeException("Akun petugas sedang dinonaktifkan");
-        }
-        return petugas;
+    public void toggleStatus(Integer id) {
+        Pengumuman p = getById(id);
+        p.setStatusPengumuman(p.getStatusPengumuman() == StatusPengumuman.aktif
+                ? StatusPengumuman.arsip : StatusPengumuman.aktif);
+        pengumumanRepo.save(p);
     }
 }

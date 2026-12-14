@@ -1,7 +1,7 @@
 package simurban.models.foto;
 
 import jakarta.persistence.*;
-import jakarta.validation.constraints.*;
+import jakarta.validation.constraints.NotBlank;
 import lombok.*;
 
 @Entity
@@ -12,13 +12,13 @@ import lombok.*;
 @AllArgsConstructor
 @Builder
 public class Foto {
-    
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_foto")
     private Integer idFoto;
 
     @NotBlank
-    @Column (name = "foto", nullable = false, columnDefinition = "TEXT")
+    @Column(name = "foto", nullable = false, columnDefinition = "TEXT")
     private String foto;
 }

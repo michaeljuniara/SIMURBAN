@@ -1,42 +1,55 @@
 package simurban.controllers;
 
+import jakarta.servlet.http.HttpSession;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
-import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.ui.Model;
-import simurban.services.LaporanPenangananBencanaService;
+import org.springframework.web.bind.annotation.*;
+import simurban.services.AdminService;
 
 @Controller
+@RequestMapping("/admin")
 public class AdminController {
 
-    private final LaporanPenangananBencanaService laporanPenangananService;
+    @Autowired private AdminService adminService;
 
-    public AdminController(LaporanPenangananBencanaService laporanPenangananService) {
-        this.laporanPenangananService = laporanPenangananService;
+    private boolean bukanAdmin(HttpSession s) {
+        return !"ADMIN".equals(s.getAttribute("loggedInRole"));
     }
 
-    @GetMapping({ "/admin", "/admin/beranda" })
-    public String berandaAdmin(Model model) {
-        model.addAttribute("korbanHilangMap", laporanPenangananService.ambilTotalKorbanPerProvinsi());
-        return "admin/Beranda";
+    @GetMapping("/beranda")
+    public String beranda(HttpSession s, Model model) {
+        if (bukanAdmin(s)) return "redirect:/login";
+        model.addAttribute("roleAktif", "ADMIN");
+        model.addAttribute("isLoggedIn", true);
+        return "Beranda";
     }
 
-    @GetMapping("/admin/aktifkan-akun")
-    public String aktifkanAkun() {
-        return "admin/AktifkanAkun";
+    @GetMapping("/warga")
+    public String listWarga(HttpSession s, Model model) {
+        if (bukanAdmin(s)) return "redirect:/login";
+        model.addAttribute("daftarWarga", adminService.listWarga());
+        return "admin/ListAkunWarga";
     }
 
-    @GetMapping("/admin/edit-profil")
-    public String editProfil() {
-        return "admin/EditProfil";
+    @PostMapping("/warga/{nik}/toggle-status")
+    public String toggleWarga(@PathVariable String nik, HttpSession s) {
+        if (bukanAdmin(s)) return "redirect:/login";
+        adminService.toggleWarga(nik, (String) s.getAttribute("loggedInEmail"));
+        return "redirect:/admin/warga";
     }
 
-    @GetMapping("/admin/non-aktifkan-akun")
-    public String nonAktifkanAkun() {
-        return "admin/NonAktifkanAkun";
+    @GetMapping("/petugas")
+    public String listPetugas(HttpSession s, Model model) {
+        if (bukanAdmin(s)) return "redirect:/login";
+        model.addAttribute("daftarPetugas", adminService.listPetugas());
+        return "admin/ListAkunPetugas";
     }
 
-    @GetMapping("/admin/profil")
-    public String profil() {
-        return "admin/Profil";
+    @PostMapping("/petugas/{id}/toggle-status")
+    public String togglePetugas(@PathVariable Integer id, HttpSession s) {
+        if (bukanAdmin(s)) return "redirect:/login";
+        adminService.togglePetugas(id, (String) s.getAttribute("loggedInEmail"));
+        return "redirect:/admin/petugas";
     }
 }

@@ -1,15 +1,14 @@
 package simurban.models.laporan;
 
-import java.time.LocalDate;
-import java.util.HashSet;
-import java.util.Set;
-
+import jakarta.persistence.*;
+import jakarta.validation.constraints.*;
+import lombok.*;
 import simurban.models.foto.Foto;
 import simurban.models.orang.Petugas;
 
-import jakarta.validation.constraints.*;
-import lombok.*;
-import jakarta.persistence.*;
+import java.time.LocalDate;
+import java.util.HashSet;
+import java.util.Set;
 
 @Entity
 @Table(name = "laporan_penanganan_bencana")
@@ -63,7 +62,11 @@ public class LaporanPenangananBencana {
     private Integer korbanHilang = 0;
 
     @ManyToMany(fetch = FetchType.LAZY, cascade = { CascadeType.PERSIST, CascadeType.MERGE })
-    @JoinTable(name = "foto_penanganan_bencana", joinColumns = @JoinColumn(name = "id_laporan_penanganan_bencana"), inverseJoinColumns = @JoinColumn(name = "id_foto"))
+    @JoinTable(
+            name = "foto_penanganan_bencana",
+            joinColumns = @JoinColumn(name = "id_laporan_penanganan_bencana"),
+            inverseJoinColumns = @JoinColumn(name = "id_foto")
+    )
     @Builder.Default
     private Set<Foto> fotoSet = new HashSet<>();
 }

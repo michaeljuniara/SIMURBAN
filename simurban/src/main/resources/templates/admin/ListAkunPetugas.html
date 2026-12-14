@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/AppFragment :: head('Akun Petugas')}"></head>
+<body>
+<header th:replace="~{fragments/AppFragment :: header('/admin/beranda')}"></header>
+
+<main>
+    <div style="display:flex; justify-content:space-between; align-items:center; width:min(90vw,56rem); align-self:center;">
+        <h1>Daftar Akun Petugas</h1>
+        <a th:href="@{/admin/beranda}" class="button-l">Kembali</a>
+    </div>
+
+    <div class="entry-card" th:each="p : ${daftarPetugas}">
+        <div>
+            <strong th:text="${p.nama} + ' (ID: ' + ${p.idPetugas} + ')'"></strong>
+            <span th:text="${p.email} + ' | Status: ' + ${p.statusKeaktifan}"></span>
+        </div>
+        <form th:action="@{'/admin/petugas/' + ${p.idPetugas} + '/toggle-status'}" method="post">
+            <button type="submit" class="button-h"
+                    th:style="${p.statusKeaktifan.name() == 'aktif' ? 'background-color:#dc2626;' : 'background-color:#16a34a;'}"
+                    th:text="${p.statusKeaktifan.name() == 'aktif' ? 'Nonaktifkan' : 'Aktifkan'}"></button>
+        </form>
+    </div>
+</main>
+</body>
+</html>

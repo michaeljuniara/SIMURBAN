@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/AppFragment :: head('Login')}"></head>
+<body>
+<header><a id="logo" th:href="@{/}">SIMURBAN</a></header>
+
+<main>
+    <section class="form-container">
+        <h1>Login</h1>
+        <p th:if="${errorMessage}" th:text="${errorMessage}" style="color:red; font-weight:bold;"></p>
+        <p th:if="${successMessage}" th:text="${successMessage}" style="color:green; font-weight:bold;"></p>
+
+        <form th:action="@{/login}" method="post" class="fraction">
+            <label for="email">Email</label>
+            <input type="email" name="email" id="email" required>
+
+            <label for="password">Password</label>
+            <input type="password" name="password" id="password" required>
+
+            <div style="display:flex; gap:0.8rem; margin-top:0.8rem;">
+                <button type="submit" class="button-h">Login</button>
+                <a th:href="@{/register}" class="button-l">Registrasi Warga</a>
+            </div>
+        </form>
+    </section>
+</main>
+</body>
+</html>

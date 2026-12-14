@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/AppFragment :: head(${judulHalaman})}"></head>
+<body>
+<header th:replace="~{fragments/AppFragment :: header(${backUrl})}"></header>
+
+<main>
+    <div class="page-header">
+        <h1 th:text="${judulHalaman}">Daftar Laporan</h1>
+        <a th:href="@{${backUrl}}" class="button-l">Kembali</a>
+    </div>
+
+    <p th:if="${successMessage}" th:text="${successMessage}" class="alert-success"></p>
+    <p th:if="${errorMessage}" th:text="${errorMessage}" class="alert-error"></p>
+
+    <p th:if="${#lists.isEmpty(daftarLaporan)}" class="empty-state">Belum ada laporan.</p>
+
+    <div class="entry-card" th:each="l : ${daftarLaporan}">
+        <div>
+            <strong th:text="${l.tipe} + ' - ' + ${l.desa.nama} + ', ' + ${l.desa.kecamatan.kabupaten.provinsi.nama}"></strong>
+            <span th:text="'Tanggal: ' + ${l.tanggal} + ' ' + ${l.waktu} + ' | Status: ' + ${l.statusLaporan}"></span>
+        </div>
+        <div class="entry-actions">
+            <a th:href="@{${baseDetailUrl} + ${l.idLaporanBencana}}" class="button-h">Detail</a>
+            <form th:if="${modeRiwayatWarga == true and l.statusLaporan.name() == 'dikirim'}"
+                  th:action="@{'/warga/riwayat/' + ${l.idLaporanBencana} + '/batal'}"
+                  method="post"
+                  onsubmit="return confirm('Yakin ingin membatalkan laporan ini?');">
+                <button type="submit" class="button-h button-danger">Batalkan</button>
+            </form>
+        </div>
+    </div>
+</main>
+</body>
+</html>

@@ -2,18 +2,16 @@ package simurban.models.laporan;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
-import java.time.LocalDate;
-import java.util.HashSet;
-import java.util.Set;
-
+import lombok.*;
 import org.hibernate.annotations.JdbcType;
 import org.hibernate.dialect.type.PostgreSQLEnumJdbcType;
-
 import simurban.models.enums.StatusPengumuman;
 import simurban.models.foto.Foto;
 import simurban.models.orang.Petugas;
 
-import lombok.*;
+import java.time.LocalDate;
+import java.util.HashSet;
+import java.util.Set;
 
 @Entity
 @Table(name = "pengumuman")
@@ -52,11 +50,15 @@ public class Pengumuman {
 
     @NotNull
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
-    @JoinColumn(name = "id_petugas", nullable = false) // Otomatis merujuk ke @Id (id_petugas) di Petugas
+    @JoinColumn(name = "id_petugas", nullable = false)
     private Petugas petugas;
 
     @ManyToMany(fetch = FetchType.LAZY, cascade = { CascadeType.PERSIST, CascadeType.MERGE })
-    @JoinTable(name = "foto_pengumuman", joinColumns = @JoinColumn(name = "id_pengumuman"), inverseJoinColumns = @JoinColumn(name = "id_foto"))
+    @JoinTable(
+            name = "foto_pengumuman",
+            joinColumns = @JoinColumn(name = "id_pengumuman"),
+            inverseJoinColumns = @JoinColumn(name = "id_foto")
+    )
     @Builder.Default
     private Set<Foto> fotoSet = new HashSet<>();
 }

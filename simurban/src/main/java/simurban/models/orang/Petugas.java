@@ -3,10 +3,8 @@ package simurban.models.orang;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
 import lombok.*;
-
 import org.hibernate.annotations.JdbcType;
 import org.hibernate.dialect.type.PostgreSQLEnumJdbcType;
-
 import simurban.models.enums.StatusKeaktifan;
 
 @Entity
@@ -17,6 +15,7 @@ import simurban.models.enums.StatusKeaktifan;
 @AllArgsConstructor
 @Builder
 public class Petugas {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_petugas")

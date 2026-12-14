@@ -3,12 +3,10 @@ package simurban.models.orang;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
 import lombok.*;
-
 import org.hibernate.annotations.JdbcType;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.dialect.type.PostgreSQLEnumJdbcType;
 import org.hibernate.type.SqlTypes;
-
 import simurban.models.enums.StatusKeaktifan;
 
 @Entity
@@ -19,6 +17,7 @@ import simurban.models.enums.StatusKeaktifan;
 @AllArgsConstructor
 @Builder
 public class Warga {
+
     @Id
     @NotBlank
     @Size(min = 16, max = 16)

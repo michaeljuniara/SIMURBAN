@@ -3,17 +3,19 @@ package simurban.models.laporan;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
 import lombok.*;
+import org.hibernate.annotations.JdbcType;
+import org.hibernate.dialect.type.PostgreSQLEnumJdbcType;
+import simurban.models.enums.StatusLaporan;
+import simurban.models.enums.TipeBencana;
+import simurban.models.foto.Foto;
+import simurban.models.orang.Petugas;
+import simurban.models.orang.Warga;
+import simurban.models.wilayah.Desa;
+
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.HashSet;
 import java.util.Set;
-
-import org.hibernate.annotations.JdbcType;
-import org.hibernate.dialect.type.PostgreSQLEnumJdbcType;
-import simurban.models.enums.*;
-import simurban.models.foto.Foto;
-import simurban.models.orang.*;
-import simurban.models.wilayah.Desa;
 
 @Entity
 @Table(name = "laporan_bencana")
@@ -23,15 +25,11 @@ import simurban.models.wilayah.Desa;
 @AllArgsConstructor
 @Builder
 public class LaporanBencana {
+
     @Id
     @Column(name = "id_laporan_bencana")
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer idLaporanBencana;
-
-    @NotBlank
-    @Size(max = 255)
-    @Column(name = "judul", length = 255, nullable = false, columnDefinition = "VARCHAR(255)")
-    private String judul;
 
     @NotNull
     @Column(name = "tanggal", nullable = false, columnDefinition = "DATE")
@@ -56,12 +54,6 @@ public class LaporanBencana {
     @NotNull
     @Enumerated(EnumType.STRING)
     @JdbcType(PostgreSQLEnumJdbcType.class)
-    @Column(name = "tingkat_keparahan", nullable = false, columnDefinition = "tingkat_keparahan_enum")
-    private TingkatKeparahanBencana tingkatKeparahan;
-
-    @NotNull
-    @Enumerated(EnumType.STRING)
-    @JdbcType(PostgreSQLEnumJdbcType.class)
     @Column(name = "status_laporan", nullable = false, columnDefinition = "status_laporan_enum")
     @Builder.Default
     private StatusLaporan statusLaporan = StatusLaporan.dikirim;
@@ -80,11 +72,15 @@ public class LaporanBencana {
     private Desa desa;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "id_petugas") // Otomatis merujuk ke @Id (id_petugas) di Petugas
+    @JoinColumn(name = "id_petugas")
     private Petugas petugas;
 
     @ManyToMany(fetch = FetchType.LAZY, cascade = { CascadeType.PERSIST, CascadeType.MERGE })
-    @JoinTable(name = "foto_laporan_bencana", joinColumns = @JoinColumn(name = "id_laporan_bencana"), inverseJoinColumns = @JoinColumn(name = "id_foto"))
+    @JoinTable(
+            name = "foto_laporan_bencana",
+            joinColumns = @JoinColumn(name = "id_laporan_bencana"),
+            inverseJoinColumns = @JoinColumn(name = "id_foto")
+    )
     @Builder.Default
     private Set<Foto> fotoSet = new HashSet<>();
 }

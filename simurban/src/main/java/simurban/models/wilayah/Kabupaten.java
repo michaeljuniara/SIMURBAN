@@ -1,13 +1,12 @@
 package simurban.models.wilayah;
 
-import org.hibernate.annotations.JdbcTypeCode;
-import org.hibernate.type.SqlTypes;
-
 import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
 import lombok.*;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 
-@Entity 
+@Entity
 @Table(name = "kabupaten")
 @Getter
 @Setter
@@ -15,9 +14,10 @@ import lombok.*;
 @AllArgsConstructor
 @Builder
 public class Kabupaten {
+
     @Id
-    @NotBlank   
-    @Size (min = 6, max = 6)
+    @NotBlank
+    @Size(min = 6, max = 6)
     @JdbcTypeCode(SqlTypes.CHAR)
     @Column(name = "id_kabupaten", length = 6, columnDefinition = "CHAR(6)")
     private String idKabupaten;
@@ -27,7 +27,7 @@ public class Kabupaten {
     @Column(name = "nama", length = 50, nullable = false, columnDefinition = "VARCHAR(50)")
     private String nama;
 
-    @NotNull    
+    @NotNull
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
     @JoinColumn(name = "id_provinsi", nullable = false)
     private Provinsi provinsi;

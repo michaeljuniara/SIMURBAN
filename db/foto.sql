@@ -1,5 +1,7 @@
 DROP TABLE IF EXISTS foto_penanganan_bencana;
 DROP TABLE IF EXISTS foto_laporan_bencana;
+DROP TABLE IF EXISTS foto_pengumuman;
+DROP TABLE IF EXISTS foto;
 
 CREATE TABLE foto ( 
     id_foto SERIAL PRIMARY KEY,
@@ -40,15 +42,16 @@ CREATE TABLE foto_pengumuman (
 );
 
 INSERT INTO foto (foto) VALUES
-    ('https://storage.simurban.go.id/laporan/semeru_supiturang_01.jpg'),
-    ('https://storage.simurban.go.id/laporan/semeru_supiturang_02.jpg'),
-    ('https://storage.simurban.go.id/laporan/mbg_gegerkalong_01.jpg'),
-    ('https://storage.simurban.go.id/laporan/rob_bitung_01.jpg'),
-    ('https://storage.simurban.go.id/penanganan/evakuasi_semeru_01.jpg'),
-    ('https://storage.simurban.go.id/penanganan/medis_gegerkalong_01.jpg'),
-    ('https://storage.simurban.go.id/penanganan/pompa_bitung_01.jpg'),
-    ('https://storage.simurban.go.id/pengumuman/infografis_cuaca_01.png'),
-    ('https://storage.simurban.go.id/pengumuman/peta_posko_02.png');
+    ('/uploads/laporan/banjir_cibunar_01.jpg'),
+    ('/uploads/laporan/banjir_cibunar_02.jpg'),
+    ('/uploads/laporan/mbg_cianjur_01.jpg'),
+    ('/uploads/laporan/erupsi_lewotobi_01.jpg'),
+    ('/uploads/penanganan/evakuasi_banjir_bogor_01.jpg'),
+    ('/uploads/penanganan/medis_mbg_cianjur_01.jpg'),
+    ('/uploads/penanganan/evakuasi_lewotobi_01.jpg'),
+    ('/uploads/pengumuman/infografis_banjir_jabodetabek_01.jpg'),
+    ('/uploads/pengumuman/status_awas_lewotobi_01.jgp');
+
 INSERT INTO foto_laporan_bencana (id_foto, id_laporan_bencana) VALUES
     (1, 1),
     (2, 1),

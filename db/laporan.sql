@@ -1,13 +1,11 @@
 DROP TABLE IF EXISTS laporan_penanganan_bencana;
 DROP TABLE IF EXISTS laporan_bencana;
 DROP TABLE IF EXISTS pengumuman;
-DROP TYPE IF EXISTS tingkat_keparahan_enum;
 DROP TYPE IF EXISTS tipe_bencana_enum;
 DROP TYPE IF EXISTS status_laporan_enum;
 DROP TYPE IF EXISTS status_pengumuman_enum;
 
 CREATE TYPE status_pengumuman_enum AS ENUM ('aktif', 'arsip');
-CREATE TYPE tingkat_keparahan_enum AS ENUM ('ringan', 'sedang', 'berat');
 CREATE TYPE tipe_bencana_enum AS ENUM (
     'gunung_meletus',
     'keracunan_mbg',
@@ -22,12 +20,10 @@ CREATE TYPE status_laporan_enum AS ENUM (
 );
 CREATE TABLE laporan_bencana (
     id_laporan_bencana SERIAL PRIMARY KEY,
-    judul VARCHAR(255) NOT NULL,
     tanggal DATE NOT NULL DEFAULT CURRENT_DATE,
     waktu TIME NOT NULL DEFAULT CURRENT_TIME,
     tipe tipe_bencana_enum NOT NULL,
     deskripsi TEXT NOT NULL,
-    tingkat_keparahan tingkat_keparahan_enum NOT NULL,
     status_laporan status_laporan_enum NOT NULL DEFAULT 'dikirim',
     catatan_penolakan TEXT,
     nik CHAR(16) NOT NULL,
@@ -77,80 +73,71 @@ CREATE UNIQUE INDEX uq_laporan_aktif_desa_tipe
     WHERE status_laporan IN ('dikirim', 'terverifikasi');
     
 INSERT INTO laporan_bencana (
-    judul, tanggal, waktu, tipe, deskripsi, tingkat_keparahan, status_laporan,
+    tanggal, waktu, tipe, deskripsi, status_laporan,
     catatan_penolakan, nik, id_desa, id_petugas) VALUES
-    -- ID 1: Ditutup (Sudah ada penanganan #1)
-    ('Erupsi Gunung Semeru & Hujan Abu Supiturang', '2026-04-08', '08:47:00', 'gunung_meletus',
-    'Erupsi Gunung Semeru disertai hujan abu vulkanik tebal di lereng selatan.',
-    'berat', 'ditutup', NULL, '2450262838189853', '35.08.12.2012', 1),
+    
+    ('2026-12-10', '17:00:00', 'banjir',
+    'Luapan Kali Cibunar memicu banjir yang merendam permukiman warga di Desa Cibunar, Kecamatan Parung Panjang.',
+    'ditutup', NULL, '2450262838189853', '32.01.20.2008', 1),
 
-    -- ID 2: Terverifikasi (Sudah ada penanganan #2)
-    ('Dugaan Keracunan MBG SDN Gegerkalong', '2026-06-13', '18:45:00', 'keracunan_mbg',
-    'Puluhan siswa SD mengalami mual dan pusing setelah menyantap paket makan bergizi gratis.',
-    'berat', 'terverifikasi', NULL, '9285302286657158', '32.73.01.1002', 2),
+    ('2025-04-21', '12:30:00', 'keracunan_mbg',
+    'Puluhan siswa MAN 1 Cianjur dan SMP PGRI 1 Cianjur mengalami mual, muntah, dan pusing setelah menyantap paket Makan Bergizi Gratis (MBG).',
+    'terverifikasi', NULL, '9285302286657158', '32.03.01.1010', 2),
 
-    -- ID 3: Ditolak (Dengan catatan penolakan petugas)
-    ('Laporan Dugaan Keracunan Penggilingan', '2026-11-20', '23:28:00', 'keracunan_mbg',
-    'Laporan dugaan keracunan makanan siang sekolah, namun hasil uji laboratorium negatif.',
-    'berat', 'ditolak',
-    'Hasil uji laboratorium sampel makanan negatif dan tidak ditemukan indikasi keracunan pangan.',
-    '3852790343881925', '31.75.06.1005', 3),
+    ('2025-04-29', '14:15:00', 'keracunan_mbg',
+    'Sejumlah siswa SMPN 35 Bandung di wilayah Coblong mengeluhkan mual dan diare usai mengonsumsi paket MBG di sekolah.',
+    'ditolak',
+    'Laporan duplikat; kejadian keracunan pangan di Kecamatan Coblong sudah tercatat dalam laporan resmi Dinas Kesehatan Kota Bandung.',
+    '3852790343881925', '32.73.02.1004', 3),
 
-    -- ID 4: Ditolak (Dengan catatan penolakan petugas)
-    ('Peningkatan Aktivitas Vulkanik Marapi', '2026-11-18', '13:25:00', 'gunung_meletus',
-    'Peningkatan aktivitas vulkanik Gunung Marapi dengan lontaran abu ringan.',
-    'sedang', 'ditolak',
-    'Laporan duplikat dengan rilis resmi pos pengamatan gunung api setempat.',
-    '5924868649012157', '13.06.07.2003', 4),
+    ('2023-12-03', '14:54:00', 'gunung_meletus',
+    'Gunung Marapi mengalami erupsi eksplosif dengan kolom abu vulkanik setinggi 3.000 meter dan hujan abu di Kecamatan Sungai Pua.',
+    'ditolak',
+    'Laporan duplikat dengan rilis darurat resmi Pos Pengamatan Gunung Api (PGA) Marapi dan BPBD Kabupaten Agam.',
+    '5924868649012157', '13.06.12.2004', 4),
 
-    -- ID 5: Dikirim (Belum diverifikasi petugas)
-    ('Awan Panas Guguran Gunung Merapi', '2026-02-22', '12:06:00', 'gunung_meletus',
-    'Aktivitas vulkanik Gunung Merapi mengeluarkan awan panas guguran sejauh 2 km.',
-    'sedang', 'dikirim', NULL, '0425151161520886', '34.04.16.2005', NULL),
+    ('2023-03-11', '12:12:00', 'gunung_meletus',
+    'Gunung Merapi meluncurkan awan panas guguran (APG) ke arah Kali Bebeng dan Kali Krasak disertai hujan abu vulkanik di wilayah lereng.',
+    'dikirim', NULL, '0425151161520886', '34.04.17.2003', NULL),
 
-    -- ID 6: Terverifikasi (Sudah ada penanganan #3)
-    ('Keracunan Massal Menu Siang SMP Sumampir', '2026-01-28', '18:52:00', 'keracunan_mbg',
-    'Siswa SMP mengalami gejala muntah massal pasca pembagian menu siang.',
-    'sedang', 'terverifikasi', NULL, '9955147143067216', '33.02.24.1004', 6),
+    ('2025-01-16', '10:30:00', 'keracunan_mbg',
+    'Sebanyak 40 siswa SDN Dukuh 03 Sukoharjo mengalami mual, pusing, dan muntah usai mengonsumsi menu ayam krispi dari paket MBG.',
+    'terverifikasi', NULL, '9955147143067216', '33.11.04.1011', 6),
 
-    -- ID 7: Dikirim (Belum diverifikasi petugas)
-    ('Luapan Sungai Citarum Margamukti', '2026-03-23', '23:25:00', 'banjir',
-    'Luapan Sungai Citarum merendam ratusan rumah warga dengan ketinggian air 1,5 meter.',
-    'berat', 'dikirim', NULL, '5866875416870827', '32.04.05.2002', NULL),
+    ('2025-03-04', '06:00:00', 'banjir',
+    'Luapan Kali Bekasi akibat hujan deras di wilayah hulu merendam permukiman warga dan jalan utama di Bekasi Timur hingga ketinggian 2 sampai 3 meter.',
+    'dikirim', NULL, '5866875416870827', '32.75.01.1002', NULL),
 
-    -- ID 8: Ditutup (Sudah ada penanganan #4)
-    ('Kebakaran Lahan Gambut Bukit Tunggal', '2026-08-06', '20:51:00', 'kebakaran_hutan',
-    'Titik api terdeteksi di lahan gambut kering seluas 3 hektar.',
-    'ringan', 'ditutup', NULL, '4821439564228418', '62.71.03.1003', 8),
+    ('2023-09-06', '11:30:00', 'kebakaran_hutan',
+    'Kebakaran hutan dan lahan melanda padang savana Bukit Teletubbies di kawasan Taman Nasional Bromo Tengger Semeru akibat percikan flare.',
+    'ditutup', NULL, '4821439564228418', '35.13.01.2001', 8),
 
-    -- ID 9: Ditutup (Sudah ada penanganan #5)
-    ('Keracunan Susu Kemasan Pelajar Karampuang', '2026-05-04', '03:19:00', 'keracunan_mbg',
-    'Beberapa siswa dilarikan ke puskesmas akibat sakit perut usai konsumsi susu kemasan.',
-    'berat', 'ditutup', NULL, '4703054999835732', '73.71.10.1005', 9),
+    ('2025-01-13', '11:00:00', 'keracunan_mbg',
+    'Puluhan siswa SDN 003 Nunukan Selatan mengalami mual dan diare setelah menyantap paket Makan Bergizi Gratis (MBG).',
+    'ditutup', NULL, '4703054999835732', '65.03.09.1002', 9),
 
-    -- ID 10: Terverifikasi (Sudah ada penanganan #6)
-    ('Banjir Rob Pesisir Winenet Satu', '2026-11-23', '22:47:00', 'banjir',
-    'Banjir rob disertai hujan lebat menggenangi permukiman pesisir.',
-    'ringan', 'terverifikasi', NULL, '2254561965602113', '71.72.04.1003', 5);
+    ('2024-11-03', '23:57:00', 'gunung_meletus',
+    'Erupsi eksplosif Gunung Lewotobi Laki-Laki melontarkan batu pijar dan material vulkanik panas ke permukiman warga di Desa Klatanlo dan sekitarnya.',
+    'terverifikasi', NULL, '2254561965602113', '53.06.01.2021', 5);
 
-INSERT INTO laporan_penanganan_bencana (id_laporan_bencana, id_petugas, tanggal, deskripsi, korban_luka, korban_meninggal, korban_hilang ) VALUES
-    (1, 1, '2026-04-09', 'BPBD Lumajang mengevakuasi 320 warga ke posko pengungsian dan membersihkan material abu vulkanik.', 4, 0, 0),
-    (2, 2, '2026-06-13', 'Dinas Kesehatan Kota Bandung mengevakuasi seluruh siswa terdampak ke RSUD dan mengamankan sampel pangan.', 28, 0, 0),
-    (6, 6, '2026-01-28', 'Tim medis Puskesmas Purwokerto Utara telah menangani seluruh siswa di ruang UGD dan kondisi berangsur pulih.', 15, 0, 0),
-    (8, 8, '2026-08-07', 'Manggala Agni bersama Damkar Palangka Raya berhasil memadamkan seluruh titik api lahan gambut.', 0, 0, 0),
-    (9, 9, '2026-05-04', 'Seluruh siswa telah mendapatkan penanganan medis dan distribusi batch produk susu kemasan terkait dihentikan.', 11, 0, 0),
-    (10, 5, '2026-11-24', 'Petugas BPBD Kota Bitung menyiagakan pompa penyedot air mobile dan mendistribusikan logistik darurat.', 0, 0, 0);
+INSERT INTO laporan_penanganan_bencana (id_laporan_bencana, id_petugas, tanggal, deskripsi, korban_luka, korban_meninggal, korban_hilang) VALUES
+    (1, 1, '2026-12-11', 'Badan Penanggulangan Bencana Daerah (BPBD) Kabupaten Bogor melaporkan wilayah terdampak banjir berada di Desa Cibunar (152 jiwa) dan Desa Lumpang (1.178 jiwa), Kecamatan Parung Panjang, dengan total 1.330 jiwa terdampak.', 0, 0, 0),
+    (2, 2, '2025-04-22', 'Pemkab Cianjur menetapkan status Kejadian Luar Biasa (KLB) keracunan pangan; Dinas Kesehatan mengevakuasi 78 siswa ke RSUD Sayang, RS Bhayangkara, dan puskesmas setempat serta mengamankan sampel makanan.', 78, 0, 0),
+    (6, 6, '2025-01-16', 'Tim medis Puskesmas Sukoharjo dan Dinas Kesehatan Kabupaten Sukoharjo menangani 40 siswa terdampak hingga seluruhnya pulih serta menarik sisa paket menu untuk pemeriksaan laboratorium.', 40, 0, 0),
+    (8, 8, '2023-09-14', 'Tim gabungan TNBTS, BPBD Kabupaten Probolinggo, TNI-Polri, dan BNPB memadamkan api melalui operasi darat dan water bombing setelah membakar sekitar 504 hektare savana tanpa korban jiwa.', 0, 0, 0),
+    (9, 9, '2025-01-14', 'Puskesmas Nunukan Selatan bersama Dinas Kesehatan Kabupaten Nunukan menangani 29 siswa terdampak dan menghentikan sementara distribusi dari dapur penyedia terkait untuk evaluasi higienitas.', 29, 0, 0),
+    (10, 5, '2024-11-05', 'BNPB, Basarnas, TNI-Polri, dan BPBD Flores Timur mengevakuasi ribuan warga ke posko pengungsian serta menangani korban luka dan meninggal dunia akibat lontaran material vulkanik di Kecamatan Wulanggitang.', 63, 9, 0);
 
 INSERT INTO pengumuman (judul, tanggal, deskripsi, status_pengumuman, id_petugas) VALUES
-    ('Peringatan Dini Cuaca Ekstrem & Potensi Banjir', '2026-11-20',
-    'Masyarakat di wilayah bantaran sungai dan pesisir diimbau meningkatkan kewaspadaan terhadap potensi hujan lebat.',
+    ('Peringatan Dini Cuaca Ekstrem & Potensi Banjir Jabodetabek', '2025-03-03',
+    'BMKG dan BPBD mengimbau warga di bantaran Kali Bekasi, Ciliwung, dan wilayah rawan genangan untuk mewaspadai hujan berintensitas lebat serta menyiapkan evakuasi mandiri.',
     'aktif', 2),
-    ('Layanan Posko Kesehatan & Ambulans Siaga 24 Jam', '2026-11-22',
-    'Posko kesehatan darurat dibuka di kantor kelurahan dan kecamatan setempat untuk layanan pemeriksaan warga terdampak.',
+    ('Penetapan Status Awas (Level IV) Gunung Lewotobi Laki-Laki', '2024-11-04',
+    'PVMBG Badan Geologi merekomendasikan masyarakat dan wisatawan tidak beraktivitas dalam radius 7 km dari pusat erupsi Gunung Lewotobi Laki-Laki serta mewaspadai potensi banjir lahar hujan.',
     'aktif', 6),
-    ('Himbauan Penggunaan Masker Wilayah Rawan Abu Vulkanik', '2026-04-10',
-    'Warga di radius terdampak hujan abu diimbau menggunakan masker N95 saat beraktivitas di luar ruangan.',
+    ('Penutupan Sementara Kawasan Wisata Bromo Akibat Karhutla Savana', '2023-09-07',
+    'Balai Besar Taman Nasional Bromo Tengger Semeru (TNBTS) menutup sementara seluruh akses wisata Gunung Bromo demi kelancaran pemadaman kebakaran di area Bukit Teletubbies.',
     'arsip', 1),
-    ('Larangan Pembukaan Lahan dengan Cara Membakar', '2026-08-08',
-    'Masyarakat diingatkan untuk tidak melakukan pembakaran lahan kering selama musim kemarau.',
+    ('Pengawasan Keamanan Pangan & Pelaporan Cepat Program MBG', '2025-04-22',
+    'Dinas Kesehatan meminta pihak sekolah dan penyedia dapur MBG memperketat standar higienitas pengolahan makanan serta segera melapor ke puskesmas terdekat jika siswa mengalami gejala mual atau muntah.',
     'aktif', 8);
